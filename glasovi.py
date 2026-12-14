@@ -15,15 +15,14 @@ NAČIN 2 – ElevenLabs (treba račun, API ključ i ID glasa):
 """
 import sys, os, asyncio
 
-SLOVA = ["A","B","C","Č","Ć","D","Dž","Đ","E","F","G","H","I","J","K",
-         "L","Lj","M","N","Nj","O","P","R","S","Š","T","U","V","Z","Ž"]
+SLOVA = "A Be Ce Če Će De Dže Đe E Fe Ge Ha I Je Ka Le Lje Me Ne Nje O Pe Re Se Še Te U Ve Ze Že".split()
 RIJECI = ("auto balon cvijet čarapa ćuk drvo džem đak ekran fudbal gljiva hljeb "
           "igračka jabuka kuća lav ljestve mačka nos njuška ovca pas riba sunce "
           "šešir torta uho voz zec žaba").split()
 
 TEKSTOVI = {}
 for i, (s, w) in enumerate(zip(SLOVA, RIJECI)):
-    TEKSTOVI[f"k{i}"] = f"{s}... kao {w}."   # "A, kao auto"
+    TEKSTOVI[f"k{i}"] = f"{s}, kao {w}."   # "A, kao auto"
     TEKSTOVI[f"w{i}"] = f"{w}."              # samo riječ
     TEKSTOVI[f"l{i}"] = f"{s}."              # samo slovo
 TEKSTOVI.update({
