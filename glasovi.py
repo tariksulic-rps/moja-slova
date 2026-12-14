@@ -40,6 +40,13 @@ TEKSTOVI.update({
     "star": "Zvjezdica! Dva polja naprijed!",
     "f0": "Pronađi crvenu boju!", "f1": "Pronađi plavu boju!", "f2": "Pronađi zelenu boju!",
     "f3": "Pronađi žutu boju!", "f4": "Pronađi narandžastu boju!", "f5": "Pronađi ljubičastu boju!",
+    "q7": "Napiši slovo",
+    "q8": "Nahrani me! Daj mi nešto što počinje slovom",
+    "yum": "Njam, njam! Hvala!",
+    "yuck": "Bljak! To ne počinje tim slovom.",
+    "mem": "Pronađi parove: slovo i sliku!",
+    "hi": "Zdravo! Hajde da se igramo slovima!",
+    "sleep": "Vrijeme je za odmor. Vidimo se kasnije!",
     "n1": "Jedan!", "n2": "Dva!", "n3": "Tri!", "n4": "Četiri!", "n5": "Pet!", "n6": "Šest!",
 })
 
