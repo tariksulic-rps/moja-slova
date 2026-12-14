@@ -8,9 +8,10 @@ NAČIN 1 – Microsoft Vesna (besplatno, bez računa):
     pip install edge-tts
     python glasovi.py
 
-NAČIN 2 – ElevenLabs (treba račun i API ključ):
+NAČIN 2 – ElevenLabs (treba račun, API ključ i ID glasa):
     pip install requests
     python glasovi.py eleven TVOJ_API_KLJUC ID_GLASA
+    (opcionalno model na kraju, npr. eleven_multilingual_v2; zadano je eleven_v3 koji podržava bosanski)
 """
 import sys, os, asyncio
 
@@ -60,22 +61,35 @@ async def edge():
         print("✓", ime, tekst)
 
 
-def eleven(kljuc, glas):
-    import requests
+def eleven(kljuc, glas, model="eleven_v3"):
+    import requests, time
+    url = f"https://api.elevenlabs.io/v1/text-to-speech/{glas}?output_format=mp3_44100_128"
+    jezik = True
     for ime, tekst in TEKSTOVI.items():
-        r = requests.post(
-            f"https://api.elevenlabs.io/v1/text-to-speech/{glas}",
-            headers={"xi-api-key": kljuc},
-            json={"text": tekst, "model_id": "eleven_multilingual_v2",
-                  "voice_settings": {"stability": 0.6, "similarity_boost": 0.8}},
-        )
-        r.raise_for_status()
+        for pokusaj in range(3):
+            body = {"text": tekst, "model_id": model,
+                    "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}
+            if jezik:
+                body["language_code"] = "bs"
+            r = requests.post(url, headers={"xi-api-key": kljuc}, json=body, timeout=60)
+            if r.status_code in (400, 422) and jezik and "language" in r.text.lower():
+                jezik = False          # model ne prima language_code: pokušaj bez njega
+                continue
+            if r.status_code == 429:
+                time.sleep(3); continue
+            break
+        if r.status_code == 401:
+            sys.exit("Greška: API ključ nije ispravan ili nema dozvolu za Text to Speech.")
+        if r.status_code == 404:
+            sys.exit("Greška: ID glasa nije pronađen. Dodajte glas u My Voices i kopirajte njegov Voice ID.")
+        if not r.ok:
+            sys.exit(f"Greška {r.status_code}: {r.text[:300]}")
         open(f"a/{ime}.mp3", "wb").write(r.content)
         print("✓", ime, tekst)
 
 
 if len(sys.argv) >= 4 and sys.argv[1] == "eleven":
-    eleven(sys.argv[2], sys.argv[3])
+    eleven(sys.argv[2], sys.argv[3], *(sys.argv[4:5]))
 else:
     asyncio.run(edge())
 print("Gotovo! Folder 'a' ima nove glasove.")
