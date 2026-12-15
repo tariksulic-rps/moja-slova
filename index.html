@@ -150,7 +150,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 <section class="v" id="trace">
   <div class="top"><button class="back" data-go="home">← Nazad</button><span class="tl" id="tLabel"></span><div class="stars" data-stars>⭐ 0</div></div>
   <div class="tbox"><svg id="tsvg" aria-label="Prati slovo prstom"></svg></div>
-  <div class="nav"><button id="tPrev" aria-label="Prethodno slovo">‹</button><button class="pill" id="tShow">👆 Pokaži</button><button id="tNext" aria-label="Sljedeće slovo">›</button></div>
+  <div class="nav"><button id="tPrev" aria-label="Prethodno slovo">‹</button><span style="display:flex;gap:10px"><button class="pill" id="tShow">👆 Pokaži</button><button class="pill" id="tCase" aria-label="Velika ili mala slova">abc</button></span><button id="tNext" aria-label="Sljedeće slovo">›</button></div>
   <p class="hint">Kreni od zelene tačke i prati sivu liniju prstom.</p>
 </section>
 
@@ -372,6 +372,23 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   <div class="alb-top"><span id="albBuddy"></span><div class="nextbar"><b id="albCount">0/36</b> stikera<br><span id="albNext"></span><div><i id="albBar"></i></div></div></div>
   <div class="album" id="albGrid"></div>
   <p class="hint">Stikeri sa 👕 mogu se obući na drugara. Dodirni ih!</p>
+  <p style="text-align:center"><button class="btn go" data-go="scene">🖼️ Slaži stikere u scenu</button></p>
+</section>
+
+<style>
+.scwrap{display:grid;grid-template-columns:minmax(0,1fr) 84px;gap:10px;align-items:start}
+.scstage{position:relative;width:100%;aspect-ratio:16/10;border-radius:30px;overflow:hidden;touch-action:none;box-shadow:0 8px 0 rgba(0,0,0,.15)}
+.sdec,.sitem{position:absolute;transform:translate(-50%,-50%);line-height:1}
+.sdec{pointer-events:none;opacity:.95}
+.sitem{touch-action:none;cursor:grab;filter:drop-shadow(0 4px 3px rgba(0,0,0,.25))}
+#scTray button{font-size:46px}
+#scTabs button{font-size:17px}
+</style>
+<section class="v" id="scene">
+  <div class="top"><button class="back" data-go="album">← Nazad</button><div class="segs" id="scTabs"></div><button class="btn go" id="scSave">💾 Spremi</button></div>
+  <div class="scwrap"><div class="scstage" id="scStage"></div><button class="trash" id="scTrash" aria-label="Kanta">🗑️</button></div>
+  <div class="tray" id="scTray"></div>
+  <p class="hint" id="scMsg">Odvuci stikere na sliku. Dodirni stiker da bude veći ili manji. Odvuci ga u kantu da ga skloniš.</p>
 </section>
 
 <style>
@@ -402,6 +419,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 .segs{display:flex;flex-wrap:wrap;gap:8px}
 .segs button{background:#f3f5fa;border-radius:16px;padding:8px 16px;font-weight:700;min-height:48px;border:3px solid transparent}
 .segs button.sel{border-color:var(--ok);background:#e6f8ee}
+.lbtn{background:#f3f5fa;border-radius:16px;padding:8px 16px;font-weight:700;min-height:48px;display:inline-grid;place-items:center;cursor:pointer}
 .prog2{display:flex;flex-wrap:wrap;gap:6px}
 .prog2 span{border-radius:12px;padding:6px 10px;font-weight:700;min-width:46px;text-align:center}
 .lg{font-size:14px;opacity:.75;margin-top:8px}
@@ -431,8 +449,12 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   <div class="panel"><h3>Vrijeme igranja dnevno</h3><div class="segs" id="sLimit"></div><p class="lg" id="sUsed"></p></div>
   <div class="panel"><h3>Napredak po slovima</h3><div class="prog2" id="sProg"></div><p class="lg">Zeleno: zna dobro · Žuto: uči · Crveno: teško · Sivo: još nije vježbano. Teža slova se automatski češće pojavljuju, a broj ponuđenih odgovora raste kad ide dobro (sada: <b id="sLvl">3</b>).</p></div>
   <div class="panel"><h3>Glasovi, riječi i sličice</h3><button class="btn" data-go="par">🎤 Snimi svoj glas / promijeni riječi ▶</button></div>
+  <div class="panel"><h3>Zvuk</h3><div class="segs" id="sSnd"></div><p class="lg">Glas aplikacije se uvijek čuje; ovo uključuje zvučne efekte i tihu muziku u pozadini.</p></div>
+  <div class="panel"><h3>Sigurnosna kopija</h3><p class="lg" style="margin-top:0">Spremite zvjezdice, stikere, napredak, postavke i vaše snimke u jedan fajl. Fajl možete vratiti na ovom ili novom tabletu.</p>
+    <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
+    <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 3.2</p>
+  <p class="ver">Moja slova · verzija 4.0</p>
 </section>
 
 <section class="v" id="par">
@@ -468,7 +490,7 @@ const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+
 let edits=ld("slova-edit",{})||{};
 for(const k in edits){const e=edits[k];if(L[k]&&e){if(e.w)L[k][2]=e.w;if(e.e)L[k][3]=e.e}}
 const hadPrefs=ld("slova-prefs",null)!==null;
-let P=Object.assign({name:"",char:"🦄",bg:"#ffd23f",limit:0},ld("slova-prefs",{}));
+let P=Object.assign({name:"",char:"🦄",bg:"#ffd23f",limit:0,sfx:true,music:false},ld("slova-prefs",{}));
 let stars=+ld("slova-stars",0)||0,owned=ld("slova-stickers",[])||[],wear=ld("slova-wear","")||"",stats=ld("slova-stats",{})||{},recent=ld("slova-recent",[])||[],usage=ld("slova-usage",null)||{d:"",s:0,extra:0};
 let recs={},db=null,streak=0;
 const on=id=>$(id).classList.contains("on");
@@ -494,8 +516,8 @@ function seq(list){
     const next=()=>{
       if(my!==tok)return;
       const n=q.shift();
-      if(!n){curRes=null;curA=null;res(true);return}
-      const a=aud(n);curA=a;let done=false,t=0;
+      if(!n){curRes=null;curA=null;duck(false);res(true);return}
+      const a=aud(n);curA=a;let done=false,t=0;duck(true);
       const fin=()=>{if(done)return;done=true;clearTimeout(t);a.onended=a.onerror=null;if(my===tok)setTimeout(next,120)};
       a.onended=fin;a.onerror=fin;t=setTimeout(fin,15000);
       try{a.currentTime=0}catch(e){}
@@ -505,6 +527,47 @@ function seq(list){
   });
 }
 const praise=()=>"p"+rnd(4);
+
+/* ================= sound effects and soft music (made in the browser, no files) ================= */
+const SND={ctx:null,fx:null,mg:null,timer:0,step:0};
+function ac(){
+  if(!SND.ctx){try{const A=window.AudioContext||window.webkitAudioContext;SND.ctx=new A();SND.fx=SND.ctx.createGain();SND.fx.gain.value=.55;SND.fx.connect(SND.ctx.destination);SND.mg=SND.ctx.createGain();SND.mg.gain.value=0;SND.mg.connect(SND.ctx.destination)}catch(e){return null}}
+  if(SND.ctx.state==="suspended")SND.ctx.resume().catch(()=>{});return SND.ctx;
+}
+function tone(f,t0,d,type,vol,f2,dest){const c=ac();if(!c)return;const t=c.currentTime+t0,o=c.createOscillator(),g=c.createGain();o.type=type||"sine";o.frequency.setValueAtTime(f,t);if(f2)o.frequency.exponentialRampToValueAtTime(f2,t+d);g.gain.setValueAtTime(.0001,t);g.gain.exponentialRampToValueAtTime(vol||.2,t+.012);g.gain.exponentialRampToValueAtTime(.0001,t+d);o.connect(g);g.connect(dest||SND.fx);o.start(t);o.stop(t+d+.05)}
+function noise(t0,d,vol,hp){const c=ac();if(!c)return;const n=Math.max(1,Math.floor(c.sampleRate*d)),b=c.createBuffer(1,n,c.sampleRate),a=b.getChannelData(0);for(let i=0;i<n;i++)a[i]=(Math.random()*2-1)*(1-i/n);const s=c.createBufferSource(),f=c.createBiquadFilter(),g=c.createGain();s.buffer=b;f.type="highpass";f.frequency.value=hp||800;g.gain.value=vol||.2;s.connect(f);f.connect(g);g.connect(SND.fx);s.start(c.currentTime+t0)}
+const SFX={
+  tap:()=>tone(700,0,.05,"sine",.08),
+  good:()=>{tone(523,0,.16,"triangle",.22);tone(784,.1,.28,"triangle",.22)},
+  bad:()=>tone(240,0,.22,"sine",.16,170),
+  star:()=>[1047,1319,1568].forEach((f,i)=>tone(f,i*.07,.2,"sine",.12)),
+  pop:()=>{noise(0,.09,.35,1400);tone(900,0,.08,"sine",.12,260)},
+  chomp:()=>[0,.2].forEach(t=>{noise(t,.07,.22,350);tone(170,t,.09,"square",.06,90)}),
+  flip:()=>{noise(0,.06,.14,2600);tone(500,0,.07,"sine",.06,850)},
+  dice:()=>{for(let i=0;i<7;i++)noise(i*.075,.045,.22,1600)},
+  hop:()=>tone(440,0,.1,"sine",.1,700),
+  fanfare:()=>[523,659,784,1047].forEach((f,i)=>tone(f,i*.11,.26,"triangle",.18)),
+  whoosh:()=>noise(0,.3,.12,500),
+  place:()=>tone(330,0,.08,"sine",.12,520)
+};
+function sfx(n){if(P.sfx===false)return;try{SFX[n]&&SFX[n]()}catch(e){}}
+const MEL=[4,5,4,2,1,2,4,-1,2,4,5,7,5,4,2,-1,4,5,4,2,1,0,1,-1,2,1,0,1,2,4,2,-1];
+const SCALE=[262,294,330,392,440,523,587,659];
+function startMusic(){
+  const c=ac();if(!c||SND.timer||!P.music)return;
+  SND.mg.gain.setTargetAtTime(.06,c.currentTime,.6);
+  SND.timer=setInterval(()=>{
+    if(document.hidden||!P.music)return;
+    const n=MEL[SND.step%MEL.length];if(n>=0)tone(SCALE[n],0,.7,"triangle",.5,0,SND.mg);
+    if(SND.step%8===0)tone(SCALE[[0,3,4,0][(SND.step/8|0)%4]]/2,0,2.4,"sine",.45,0,SND.mg);
+    SND.step++;
+  },400);
+}
+function stopMusic(){clearInterval(SND.timer);SND.timer=0;if(SND.mg)SND.mg.gain.setTargetAtTime(0,SND.ctx.currentTime,.3)}
+function duck(on){if(SND.mg&&SND.timer)SND.mg.gain.setTargetAtTime(on?.018:.06,SND.ctx.currentTime,.15)}
+document.addEventListener("pointerdown",()=>{ac();if(P.music)startMusic()},{passive:true});
+document.addEventListener("click",e=>{if(e.target.closest(".game,.tile,.back,.btn,.pill,.gear,[data-pl],.chars button,.segs button,.pal button"))sfx("tap")});
+document.addEventListener("visibilitychange",()=>{if(document.hidden)stopMusic();else if(P.music&&SND.ctx)startMusic()});
 
 /* ================= adaptive difficulty ================= */
 function track(i,ok){
@@ -537,13 +600,13 @@ function rain(set){const r=$("rain");for(let k=0;k<26;k++){const s=document.crea
 function addStar(){
   stars++;sv("slova-stars",stars);showStars();
   const bu=$("burst");bu.classList.remove("go");void bu.offsetWidth;bu.classList.add("go");
-  anim("dance");
-  if(stars%5===0){const left=STICK.filter(s=>!owned.includes(s));if(left.length){const s=left[rnd(left.length)];owned.push(s);sv("slova-stickers",owned);setTimeout(()=>{toast(s,"Novi stiker!");rain([s,"⭐"])},500)}}
+  anim("dance");setTimeout(()=>sfx("star"),220);
+  if(stars%5===0){const left=STICK.filter(s=>!owned.includes(s));if(left.length){const s=left[rnd(left.length)];owned.push(s);sv("slova-stickers",owned);setTimeout(()=>{toast(s,"Novi stiker!");rain([s,"⭐"]);sfx("fanfare")},500)}}
 }
-function right(i){if(i!=null&&i>=0)track(i,true);streak++;addStar();if(streak%3===0)setTimeout(surprise,700)}
-function wrong(i){if(i!=null&&i>=0)track(i,false);streak=0;anim("sad")}
+function right(i){if(i!=null&&i>=0)track(i,true);streak++;sfx("good");addStar();if(streak%3===0)setTimeout(surprise,700)}
+function wrong(i){if(i!=null&&i>=0)track(i,false);streak=0;anim("sad");sfx("bad")}
 function surprise(){
-  const k=rnd(4);
+  const k=rnd(4);sfx("fanfare");
   if(k===0)rain(["🎉","🎊","⭐","✨"]);
   else if(k===1){anim("spin");rain(["🌈","☁️","✨"])}
   else if(k===2)rain(["🎈","🎈","🎈","🎁"]);
@@ -555,7 +618,7 @@ $("buddy").onclick=()=>{anim("dance");seq(["ime","hi"])};
 $("helloBtn").onclick=()=>{anim("dance");seq(["ime","hi"])};
 
 /* ================= views ================= */
-const NOBUDDY=["home","welcome","set","par","feed","album","studio"];
+const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene"];
 function go(v){
   if(v!=="bal")stopBal();
   if(v!=="dice")closeModal();
@@ -564,21 +627,23 @@ function go(v){
   scrollTo(0,0);
   if(v==="home")drawBuddies();
 }
-const GAMES=[["tr","✏️","Piši prstom","#ff5d5d"],["wr","🖍️","Napiši sam","#e5383b"],["g1","🍎","Koje je prvo slovo?","#3a86ff"],["g2","🔍","Pronađi isto slovo","#8338ec"],["dice","🎲","Igra s kockom","#2bb673"],["bal","🎈","Baloni","#fb8500"],["memo","🃏","Memorija","#06a2b5"],["feed","🍽️","Nahrani drugara","#d81b80"],["studio","🎨","Moja slika","#7b61ff"],["album","📒","Moji stikeri","#1d8a99"]];
+const GAMES=[["tr","✏️","Piši prstom","#ff5d5d"],["trl","✍️","Mala slova","#f15bb5"],["g3","🔠","Veliko i malo slovo","#0f9d8a"],["wr","🖍️","Napiši sam","#e5383b"],["g1","🍎","Koje je prvo slovo?","#3a86ff"],["g2","🔍","Pronađi isto slovo","#8338ec"],["dice","🎲","Igra s kockom","#2bb673"],["bal","🎈","Baloni","#fb8500"],["memo","🃏","Memorija","#06a2b5"],["feed","🍽️","Nahrani drugara","#d81b80"],["studio","🎨","Moja slika","#7b61ff"],["album","📒","Moji stikeri","#1d8a99"]];
 $("games").innerHTML=GAMES.map(g=>`<button class="game" data-go="${g[0]}" style="background:${g[3]}"><b>${g[1]}</b>${g[2]}</button>`).join("");
 document.addEventListener("click",e=>{
   const gt=e.target.closest("[data-gate]");if(gt){gate(()=>{renderSet();go("set")});return}
   const b=e.target.closest("[data-go]");if(!b)return;
   const g=b.dataset.go;hush();
-  if(g==="g1"||g==="g2"){mode=g;go("game");round()}
+  if(g==="g1"||g==="g2"||g==="g3"){mode=g;go("game");round()}
   else if(g==="dice"){drawBuddies();$("setup").hidden=false;$("play").hidden=true;go("dice")}
-  else if(g==="tr")openTrace(pickLetter(),true);
+  else if(g==="tr")openTrace(pickLetter(),true,false);
+  else if(g==="trl")openTrace(pickLetter(),true,true);
   else if(g==="wr"){go("write");newWrite()}
   else if(g==="bal"){go("bal");startBal()}
   else if(g==="memo"){go("memo");newMemo()}
   else if(g==="feed"){go("feed");newFeed()}
   else if(g==="studio"){go("studio");initStudio()}
   else if(g==="album"){renderAlbum();go("album")}
+  else if(g==="scene"){go("scene");renderScene()}
   else if(g==="par"){renderGroups();go("par")}
   else if(g==="set"){renderSet();go("set")}
   else go(g);
@@ -614,10 +679,12 @@ function renderSet(){
   const mc=["#e9ecf2","#ffb3b3","#ffe08a","#9be3b9"];
   $("sProg").innerHTML=L.map((l,i)=>`<span style="background:${mc[mastery(i)]}">${l[0]}</span>`).join("");
   $("sLvl").textContent=level();
+  $("sSnd").innerHTML=`<button data-snd="sfx" class="${P.sfx!==false?"sel":""}">🔔 Zvučni efekti: ${P.sfx!==false?"uključeni":"isključeni"}</button><button data-snd="music" class="${P.music?"sel":""}">🎵 Muzika: ${P.music?"uključena":"isključena"}</button>`;
 }
 $("sName").addEventListener("input",()=>{P.name=$("sName").value.trim();sv("slova-prefs",P);drawBuddies()});
 $("sChars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;P.char=b.dataset.ch;sv("slova-prefs",P);drawBuddies();renderSet()});
 $("sPal").addEventListener("click",e=>{const b=e.target.closest("[data-bg]");if(!b)return;P.bg=b.dataset.bg;sv("slova-prefs",P);applyBg();renderSet()});
+$("sSnd").addEventListener("click",e=>{const b=e.target.closest("[data-snd]");if(!b)return;const k=b.dataset.snd;P[k]=k==="sfx"?P.sfx===false:!P.music;sv("slova-prefs",P);if(k==="music"){if(P.music)startMusic();else stopMusic()}else sfx("good");renderSet()});
 $("sLimit").addEventListener("click",e=>{const b=e.target.closest("[data-lim]");if(!b)return;P.limit=+b.dataset.lim;usage.extra=0;sv("slova-usage",usage);sv("slova-prefs",P);renderSet()});
 let resetArm=false;
 $("sReset").onclick=()=>{
@@ -692,6 +759,38 @@ Z:[60,[[0,0],[60,0],[0,100],[60,100]]],
 Ž:[60,[[0,0],[60,0],[0,100],[60,100]],car(30)]
 };
 const shift=(s,dx)=>s.map(p=>[p[0]+dx,p[1]]);
+/* small letters: baseline 100, x-height 45, tall letters from 0, tails to 140 */
+const carL=x=>[[x-9,20],[x,34],[x+9,20]],acL=x=>[[x+7,18],[x-5,34]];
+const oA=arc(22,72.5,22,27.5,-20,-380),cA=arc(25,72.5,25,27.5,-45,-315),sA=cat(arc(19,59,17,13.75,-20,-270),arc(19,86.25,19,13.75,-90,160));
+const GL={
+a:[44,oA,[[44,45],[44,100]]],
+b:[44,[[0,0],[0,100]],arc(22,72.5,22,27.5,-180,180)],
+c:[43,cA],č:[43,cA,carL(24)],ć:[43,cA,acL(24)],
+d:[44,oA,[[44,0],[44,100]]],đ:[56,oA,[[44,0],[44,100]],[[30,16],[56,16]]],
+e:[44,cat([[1,72.5],[44,72.5]],arc(22,72.5,22,27.5,0,-310))],
+f:[41,cat(arc(28,15,13,15,-30,-180),[[15,15],[15,100]]),[[2,45],[30,45]]],
+g:[44,oA,cat([[44,45],[44,115]],arc(22,115,22,22,0,150))],
+h:[40,[[0,0],[0,100]],cat(arc(20,65,20,20,180,360),[[40,65],[40,100]])],
+i:[1,[[0,45],[0,100]],[[0,22],[0,26]]],
+j:[20,cat([[20,45],[20,120]],arc(4,120,16,18,0,160)),[[20,22],[20,26]]],
+k:[38,[[0,0],[0,100]],[[36,45],[2,76],[38,100]]],
+l:[1,[[0,0],[0,100]]],
+m:[64,[[0,45],[0,100]],cat(arc(16,63,16,18,180,360),[[32,63],[32,100]]),cat(arc(48,63,16,18,180,360),[[64,63],[64,100]])],
+n:[40,[[0,45],[0,100]],cat(arc(20,65,20,20,180,360),[[40,65],[40,100]])],
+o:[44,arc(22,72.5,22,27.5,-90,-450)],
+p:[44,[[0,45],[0,140]],arc(22,72.5,22,27.5,-180,180)],
+r:[32,[[0,45],[0,100]],arc(20,68,20,22,180,300)],
+s:[38,sA],š:[38,sA,carL(19)],
+t:[26,[[12,15],[12,100]],[[0,45],[26,45]]],
+u:[40,cat([[0,45],[0,78]],arc(20,78,20,22,180,0)),[[40,45],[40,100]]],
+v:[40,[[0,45],[20,100],[40,45]]],
+z:[40,[[0,45],[38,45],[0,100],[40,100]]],ž:[40,[[0,45],[38,45],[0,100],[40,100]],carL(20)]
+};
+function shapeL(lo){
+  if(GL[lo])return GL[lo];
+  const a=GL[lo[0]],b=GL[lo.slice(1)],dx=a[0]+18;
+  return [dx+b[0],...a.slice(1),...b.slice(1).map(s=>shift(s,dx))];
+}
 function shape(up){
   if(G[up])return G[up];
   const a=G[up[0]],b=G[up[1].toUpperCase()],dx=a[0]+22;
@@ -710,12 +809,14 @@ const pts=a=>a.map(p=>p[0].toFixed(1)+","+p[1].toFixed(1)).join(" ");
 /* ================= tracing ================= */
 const svg=$("tsvg");
 let T={i:0,st:[],s:0,p:0,done:false},drawing=false,demo=0;
-function openTrace(i,speak){
+function openTrace(i,speak,low){
+  if(low!==undefined)T.low=!!low;
   T.i=(i+L.length)%L.length;T.s=0;T.p=0;T.done=false;
-  const sh=shape(L[T.i][0].toUpperCase()),w=sh[0];
+  const sh=T.low?shapeL(L[T.i][1]):shape(L[T.i][0].toUpperCase()),w=sh[0];
   T.st=sh.slice(1).map(s=>resample(s));
-  svg.setAttribute("viewBox",`${-22} -42 ${w+44} 160`);
-  $("tLabel").textContent=L[T.i][0]+" "+L[T.i][1];
+  svg.setAttribute("viewBox",T.low?`${-24} -8 ${w+48} 162`:`${-22} -42 ${w+44} 160`);
+  $("tCase").textContent=T.low?"ABC":"abc";
+  $("tLabel").textContent=T.low?L[T.i][1]:L[T.i][0];
   drawTrace();go("trace");
   if(speak)seq(["q3","k"+T.i]);
 }
@@ -756,6 +857,7 @@ svg.addEventListener("pointerdown",e=>{e.preventDefault();drawing=true;try{svg.s
 svg.addEventListener("pointermove",e=>{if(drawing)traceMove(e)});
 ["pointerup","pointercancel"].forEach(t=>svg.addEventListener(t,()=>{drawing=false}));
 $("tPrev").onclick=()=>openTrace(T.i-1,true);
+$("tCase").onclick=()=>openTrace(T.i,true,!T.low);
 $("tNext").onclick=()=>openTrace(T.i+1,true);
 $("tShow").onclick=()=>{
   if(T.done)return;
@@ -796,44 +898,65 @@ wCan.addEventListener("pointermove",e=>{if(!W.cur)return;const evs=e.getCoalesce
 $("wClear").onclick=()=>{if(W.busy)return;W.strokes=[];wRedraw()};
 $("wHelp").onclick=()=>{ghost(true);setTimeout(()=>ghost(false),1800)};
 $("wModel").onclick=()=>seq(["l"+W.i,"k"+W.i]);
-function grid(points,N){
-  let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of points){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}
-  const s=Math.max(x1-x0,y1-y0)||1,ox=(s-(x1-x0))/2,oy=(s-(y1-y0))/2,g=new Uint8Array(N*N);
-  for(const [x,y] of points){const gx=Math.min(N-1,Math.floor((x-x0+ox)/s*N)),gy=Math.min(N-1,Math.floor((y-y0+oy)/s*N));g[gy*N+gx]=1}
-  return g;
+/* Letter check: the body of the letter is compared with every letter's body,
+   and marks (háček, accent, Đ bar) are found separately and must match too. */
+const RMARK={"Č":["C","v"],"Ć":["C","/"],"Đ":["D","-"],"Š":["S","v"],"Ž":["Z","v"],"Dž":["DZ","v"]};
+const rBase=l=>(RMARK[l]?RMARK[l][0]:l.toUpperCase()),rMark=l=>(RMARK[l]?RMARK[l][1]:"");
+const RBASES=[...new Set(L0.map(l=>rBase(l[0])))];
+function rDensify(strokes,step){const out=[];for(const s of strokes){if(s.length===1){out.push(s[0]);continue}for(let k=1;k<s.length;k++){const a=s[k-1],b=s[k],d=Math.hypot(b[0]-a[0],b[1]-a[1]),n=Math.max(1,Math.ceil(d/step));for(let j=0;j<n;j++)out.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}out.push(s[s.length-1])}return out}
+function rBox(p){let x0=1e9,y0=1e9,x1=-1e9,y1=-1e9;for(const [x,y] of p){x0=Math.min(x0,x);y0=Math.min(y0,y);x1=Math.max(x1,x);y1=Math.max(y1,y)}return{x0,y0,x1,y1,w:x1-x0,h:y1-y0}}
+function rNorm(p){const b=rBox(p),s=Math.max(b.w,b.h)||1,cx=(b.x0+b.x1)/2,cy=(b.y0+b.y1)/2;return p.map(([x,y])=>[(x-cx)/s,(y-cy)/s])}
+function rPick(p,n){if(p.length<=n)return p;const o=[];for(let i=0;i<n;i++)o.push(p[Math.floor(i*p.length/n)]);return o}
+function rDir(A,B){const d=new Float32Array(A.length);for(let i=0;i<A.length;i++){let m=1e9;const ax=A[i][0],ay=A[i][1];for(const q of B){const dx=ax-q[0],dy=ay-q[1],v=dx*dx+dy*dy;if(v<m)m=v}d[i]=Math.sqrt(m)}return d}
+const rMean=a=>{let s=0;for(const x of a)s+=x;return s/a.length};
+const rPct=(a,p)=>{const s=Array.from(a).sort((x,y)=>x-y);return s[Math.min(s.length-1,Math.floor(p*s.length))]};
+function rDist(U,T){const ut=rDir(U,T),tu=rDir(T,U);return .5*rMean(ut)+.5*rMean(tu)+.7*rPct(tu,.9)+.35*rPct(ut,.9)}
+const RTPL={};
+function rBody(b){if(RTPL[b])return RTPL[b];const st=shape(b).slice(1).filter(s=>!s.every(p=>p[1]<0));return RTPL[b]=rPick(rNorm(rDensify(st,1.2)),200)}
+function rSplit(strokes){
+  const all=rBox(strokes.flat()),H=Math.max(all.w,all.h);
+  const small=strokes.map(s=>{const b=rBox(s);return Math.hypot(b.w,b.h)<.46*H});
+  const bodyS=strokes.filter((s,i)=>!small[i]);if(!bodyS.length)return{body:strokes,marks:[]};
+  const bb=rBox(bodyS.flat()),marks=[],rest=[...bodyS];
+  strokes.forEach((s,i)=>{if(!small[i])return;const b=rBox(s),cy=(b.y0+b.y1)/2;
+    if(b.y1<bb.y0+.06*bb.h&&b.h<.4*bb.h&&b.w<.7*bb.w)marks.push({t:"up",s,b});
+    else if(b.w>1.6*Math.max(b.h,1)&&cy>bb.y0+.25*bb.h&&cy<bb.y0+.75*bb.h&&b.x0<bb.x0-.06*bb.w&&b.x1>bb.x0)marks.push({t:"bar",s,b});
+    else rest.push(s)});
+  return{body:rest,marks};
 }
-function dilate(g,N,r){const o=new Uint8Array(N*N);for(let y=0;y<N;y++)for(let x=0;x<N;x++)if(g[y*N+x])for(let dy=-r;dy<=r;dy++)for(let dx=-r;dx<=r;dx++){const X=x+dx,Y=y+dy;if(X>=0&&Y>=0&&X<N&&Y<N)o[Y*N+X]=1}return o}
-function score(userStrokes,letter){
-  const N=20,up=[];
-  for(const s of userStrokes){for(let k=1;k<s.length;k++){const a=s[k-1],b=s[k],n=Math.max(1,Math.ceil(Math.hypot(b[0]-a[0],b[1]-a[1])/3));for(let j=0;j<=n;j++)up.push([a[0]+(b[0]-a[0])*j/n,a[1]+(b[1]-a[1])*j/n])}if(s.length===1)up.push(s[0])}
-  const tp=[];shape(letter.toUpperCase()).slice(1).forEach(s=>tp.push(...resample(s,1.5)));
-  if(up.length<8)return{rec:0,pre:0};
-  const gu=grid(up,N),gt=grid(tp,N),du=dilate(gu,N,2),dt=dilate(gt,N,2);
-  let t=0,th=0,u=0,uh=0;for(let k=0;k<N*N;k++){if(gt[k]){t++;if(du[k])th++}if(gu[k]){u++;if(dt[k])uh++}}
-  return{rec:th/t,pre:uh/u};
+function rUp(ms){if(ms.length>=2)return "v";const s=ms[0].s,b=ms[0].b;if(s.length<3)return "/";const lo=Math.max(s[0][1],s[s.length-1][1]);let mid=-1e9;for(let i=1;i<s.length-1;i++)mid=Math.max(mid,s[i][1]);return(mid-lo>.3*Math.max(b.h,1)&&Math.abs(s[0][1]-s[s.length-1][1])<.6*b.h)?"v":"/"}
+function rMarkType(m){const up=m.filter(x=>x.t==="up"),bar=m.filter(x=>x.t==="bar");if(bar.length&&!up.length)return "-";if(up.length)return rUp(up);return ""}
+function recognize(strokes,target){
+  strokes=strokes.filter(s=>s.length);
+  if(rDensify(strokes,2).length<6)return{ok:false};
+  const sp=rSplit(strokes),U=rPick(rNorm(rDensify(sp.body,2)),200);
+  const sc=RBASES.map(b=>[b,rDist(U,rBody(b))]).sort((a,b)=>a[1]-b[1]);
+  const tb=rBase(target),t=sc.find(x=>x[0]===tb)[1],best=sc[0],mk=rMarkType(sp.marks);
+  const bodyOk=t<=(tb.length>1?.28:.24)&&(best[0]===tb||t<=best[1]*1.06);
+  return{ok:bodyOk&&mk===rMark(target),score:t,best:best[0],mark:mk};
 }
-const passes=s=>s.rec>=.62&&s.pre>=.6;
 $("wDone").onclick=async()=>{
   if(W.busy)return;
   if(!W.strokes.length){seq(["q7","l"+W.i]);return}
-  const s=score(W.strokes,L[W.i][0]);
+  const r=recognize(W.strokes,L[W.i][0]);
   W.busy=true;ghost(true);
-  if(passes(s)){right(W.i);const r=await seq([praise(),"k"+W.i]);if(r&&on("write"))newWrite()}
-  else{wrong(W.i);await seq(["no"]);await wait(900);ghost(false);W.strokes=[];wRedraw();W.busy=false}
+  if(r.ok){right(W.i);const ok=await seq([praise(),"k"+W.i]);if(ok&&on("write"))newWrite()}
+  else{wrong(W.i);await seq(["no"]);await wait(1300);ghost(false);W.strokes=[];wRedraw();W.busy=false}
 };
-window.__score=(st,l)=>{const s=score(st,l);return{...s,ok:passes(s)}};
+window.__rec=recognize;
 
 /* ================= quick games ================= */
 let mode="",target=-1,locked=false;
 function round(){
   locked=false;target=pickLetter(target);
-  const n=mode==="g1"?level():Math.min(4,level()+1),opts=pickOthers(target,n);
+  const n=mode==="g2"?Math.min(4,level()+1):level(),opts=pickOthers(target,n);
   $("opts").style.setProperty("--n",n);
   if(mode==="g1"){$("askPic").textContent=L[target][3];$("askQ").textContent="Kojim slovom počinje?";seq(["q1","w"+target])}
+  else if(mode==="g3"){$("askPic").innerHTML=`<span style="color:${col(target)};font-weight:700">${L[target][0]}</span>`;$("askQ").textContent="Pronađi malo slovo!";seq(["q2","l"+target])}
   else{$("askPic").innerHTML=`<span style="color:${col(target)};font-weight:700">${L[target][0]}</span>`;$("askQ").textContent="Pronađi isto slovo!";seq(["q2"])}
-  $("opts").innerHTML=opts.map((o,k)=>`<button class="opt" data-i="${o}" style="background:${col(o+k+3)}">${L[o][0]}</button>`).join("");
+  $("opts").innerHTML=opts.map((o,k)=>`<button class="opt" data-i="${o}" style="background:${col(o+k+3)}">${mode==="g3"?L[o][1]:L[o][0]}</button>`).join("");
 }
-$("askBtn").onclick=()=>seq(mode==="g1"?["w"+target]:["q2"]);
+$("askBtn").onclick=()=>seq(mode==="g1"?["w"+target]:mode==="g3"?["l"+target]:["q2"]);
 $("opts").addEventListener("click",async e=>{
   const b=e.target.closest(".opt");if(!b||locked)return;
   if(+b.dataset.i===target){
@@ -873,7 +996,7 @@ document.addEventListener("click",e=>{const b=e.target.closest("[data-pl]");if(b
 $("die").onclick=async()=>{
   if(B.busy)return;B.busy=true;$("die").disabled=true;hush();
   const d=$("die");d.classList.remove("spin");void d.offsetWidth;d.classList.add("spin");
-  for(let k=0;k<7;k++){face(1+rnd(6));await wait(80)}
+  sfx("dice");for(let k=0;k<7;k++){face(1+rnd(6));await wait(80)}
   const n=1+rnd(6);B.roll=n;face(n);
   await seq(["n"+n]);
   if(!on("dice"))return;
@@ -881,7 +1004,9 @@ $("die").onclick=async()=>{
 };
 const dieMini=n=>`<span class="roll">🎲 ${n}</span>`;
 function makeQ(){
-  const type=rnd(5),t=pickLetter(),n=level();
+  const type=rnd(6),t=pickLetter(),n=level();
+  if(type===5){const o=pickOthers(t,n);return{ans:t,li:t,prompt:["q2","l"+t],after:["k"+t],n:o.length,
+    html:`<div class="mw">Pronađi malo slovo!</div><button class="ml" data-rep style="color:${col(t)}">${L[t][0]}</button><div class="pics">${o.map((x,k)=>`<button class="ans" data-ans="${x}" style="background:${col(x+k+4)}">${L[x][1]}</button>`).join("")}</div>`}}
   if(type===0){const o=pickOthers(t,n);return{ans:t,li:t,prompt:["q1","w"+t],after:["k"+t],n:o.length,
     html:`<div class="mw">Kojim slovom počinje?</div><button class="mp" data-rep>${L[t][3]}</button><div class="pics">${o.map((x,k)=>`<button class="ans" data-ans="${x}" style="background:${col(x+k+2)}">${L[x][0]}</button>`).join("")}</div>`}}
   if(type===1){const o=pickOthers(t,n,x=>L[x][2][0].toLowerCase()!==L[t][2][0].toLowerCase());return{ans:t,li:t,prompt:["q4","l"+t],after:["k"+t],n:o.length,
@@ -899,7 +1024,7 @@ async function hop(n){
   const p=B.pl[B.turn];
   for(let k=1;k<=n&&p.pos<N-1;k++){
     if(!on("dice"))return;
-    p.pos++;placeAll();
+    p.pos++;placeAll();sfx("hop");
     await Promise.all([seq(["n"+k]),wait(380)]);
   }
 }
@@ -963,11 +1088,11 @@ $("bTarget").onclick=()=>seq(["l"+BL.t,"k"+BL.t]);
 $("sky").addEventListener("pointerdown",async e=>{
   const b=e.target.closest(".balloon");if(!b||b.classList.contains("boom")||BL.busy)return;
   if(+b.dataset.i===BL.t){
-    b.classList.add("boom");BL.hits++;
+    b.classList.add("boom");sfx("pop");BL.hits++;
     $("bProg").querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k<BL.hits));
     if(BL.hits>=GOAL){right(BL.t);BL.busy=true;const t=BL.t;await seq([praise(),"k"+t]);if(on("bal")&&BL.t===t&&BL.busy)newTarget()}
     else seq(["l"+BL.t]);
-  }else{b.classList.add("no");setTimeout(()=>b.remove(),500);track(BL.t,false);streak=0;seq(["no"])}
+  }else{b.classList.add("no");setTimeout(()=>b.remove(),500);track(BL.t,false);streak=0;sfx("bad");seq(["no"])}
 });
 
 /* ================= memory cards ================= */
@@ -983,7 +1108,7 @@ function newMemo(){
 $("memNew").onclick=newMemo;
 $("mem").addEventListener("click",async e=>{
   const b=e.target.closest(".mc");if(!b||M.lock||b.classList.contains("up")||b.classList.contains("done"))return;
-  const n=+b.dataset.n,m=M.cards[n];b.classList.add("up");M.up.push(n);
+  const n=+b.dataset.n,m=M.cards[n];b.classList.add("up");sfx("flip");M.up.push(n);
   seq([m.k==="l"?"l"+m.i:"w"+m.i]);
   if(M.up.length<2)return;
   M.lock=true;const [a,c]=M.up;M.up=[];
@@ -992,7 +1117,7 @@ $("mem").addEventListener("click",async e=>{
     await wait(500);ea.classList.add("done");ec.classList.add("done");M.left--;right(M.cards[a].i);
     await seq(["k"+M.cards[a].i]);M.lock=false;
     if(M.left===0&&on("memo")){rain(["🃏","⭐","🎉"]);await seq([praise()]);if(on("memo"))newMemo()}
-  }else{await wait(1100);ea.classList.remove("up");ec.classList.remove("up");M.lock=false;streak=0}
+  }else{await wait(1100);ea.classList.remove("up");ec.classList.remove("up");sfx("flip");M.lock=false;streak=0}
 });
 
 /* ================= feed the buddy ================= */
@@ -1009,7 +1134,7 @@ function newFeed(keep){
 async function feed(x,el){
   if(F.busy)return;
   if(x===F.t){
-    F.busy=true;el.classList.add("gone");anim("chomp");F.hits++;right(F.t);
+    F.busy=true;el.classList.add("gone");anim("chomp");sfx("chomp");F.hits++;right(F.t);
     $("fProg").querySelectorAll("i").forEach((d,k)=>d.classList.toggle("on",k<F.hits));
     await seq(["yum","k"+x]);
     if(!on("feed"))return;
@@ -1086,19 +1211,69 @@ $("stSave").onclick=()=>{
   c.fillStyle="#fff";c.fillRect(0,0,out.width,out.height);c.drawImage(stCan,0,0,out.width,out.height);
   c.textAlign="center";c.textBaseline="middle";
   document.querySelectorAll("#stage .item").forEach(it=>{c.font=`700 ${parseFloat(it.style.fontSize)*k}px Andika, "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji", sans-serif`;c.fillStyle=it.dataset.c||"#000";c.fillText(it.textContent,parseFloat(it.style.left)*k,parseFloat(it.style.top)*k)});
-  const name=`moja-slika-${today()}.png`;
-  out.toBlob(async blob=>{
-    if(!blob){$("stMsg").textContent="Slika se nije mogla spremiti.";return}
-    try{
-      const f=new File([blob],name,{type:"image/png"});
-      if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:"Moja slika"});$("stMsg").textContent="Slika je spremljena ✓";return}
-    }catch(err){if(err&&err.name==="AbortError")return}
-    try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();$("stMsg").textContent="Slika je spremljena u Preuzimanja (Downloads) ✓"}
-    catch(err){$("stMsg").textContent="Spremanje ovdje ne radi. Radi u instaliranoj aplikaciji."}
-  },"image/png");
+  out.toBlob(blob=>saveBlob(blob,`moja-slika-${today()}.png`,"stMsg","Moja slika"),"image/png");
   rain(["📸","✨"]);
 };
 window.addEventListener("resize",()=>{if(on("studio"))stRedraw();if(on("write"))wRedraw()});
+
+async function saveBlob(blob,name,msgId,title){
+  const msg=t=>{const m=$(msgId);if(m)m.textContent=t};
+  if(!blob){msg("Nije se moglo spremiti.");return}
+  sfx("whoosh");
+  try{const f=new File([blob],name,{type:blob.type});
+    if(navigator.canShare&&navigator.canShare({files:[f]})){await navigator.share({files:[f],title:title||name});msg("Spremljeno ✓");return}
+  }catch(err){if(err&&err.name==="AbortError")return}
+  try{const a=document.createElement("a");a.href=URL.createObjectURL(blob);a.download=name;document.body.appendChild(a);a.click();a.remove();msg("Spremljeno u Preuzimanja (Downloads) ✓")}
+  catch(err){msg("Spremanje ovdje ne radi. Radi u instaliranoj aplikaciji.")}
+}
+
+/* ================= sticker scenes ================= */
+const SCENES=[
+  {id:"livada",name:"Livada",sky:["#8fd3ff","#dff3ff"],ground:["#7ccf5a",.32],decor:[["☀️",86,13,15],["☁️",22,12,11],["☁️",56,20,9],["🌳",10,60,24],["🏡",80,60,20],["🌼",32,86,6],["🌷",60,90,6],["🌼",92,90,6]]},
+  {id:"more",name:"More",sky:["#5ec4ff","#c9ecff"],ground:["#2f8fd8",.45],decor:[["☀️",12,14,14],["⛵",72,48,14],["🐚",18,92,7],["🪸",86,88,12],["🫧",45,72,6],["🫧",52,80,5]]},
+  {id:"svemir",name:"Svemir",sky:["#0b1033","#2b1d5c"],ground:["#6b5bb8",.1],decor:[["🌙",84,16,16],["⭐",14,16,5],["⭐",42,9,4],["✨",62,30,5],["🪐",22,46,16],["⭐",92,50,4]]},
+  {id:"suma",name:"Šuma",sky:["#a7e3c4","#ecfaf2"],ground:["#4f9e3c",.3],decor:[["🌲",8,54,26],["🌲",90,50,28],["🌲",70,58,18],["🍄",30,86,7],["🌿",52,90,7],["☁️",40,12,11]]}
+];
+let SC={id:"livada",data:ld("slova-scenes",{})||{},drag:null};
+const SIZES=[9,14,20];
+function sceneItems(){return SC.data[SC.id]||(SC.data[SC.id]=[])}
+function renderScene(){
+  const sc=SCENES.find(x=>x.id===SC.id),st=$("scStage"),h=st.clientHeight||300;
+  $("scTabs").innerHTML=SCENES.map(x=>`<button data-sc="${x.id}" class="${x.id===SC.id?"sel":""}">${x.name}</button>`).join("");
+  st.style.background=`linear-gradient(${sc.sky[0]},${sc.sky[1]})`;
+  st.innerHTML=`<div style="position:absolute;left:0;right:0;bottom:0;height:${sc.ground[1]*100}%;background:${sc.ground[0]}"></div>`+
+    sc.decor.map(d=>`<span class="sdec" style="left:${d[1]}%;top:${d[2]}%;font-size:${d[3]*h/100}px">${d[0]}</span>`).join("")+
+    sceneItems().map((it,i)=>`<span class="sitem" data-k="${i}" style="left:${it.x}%;top:${it.y}%;font-size:${it.z*h/100}px">${esc(it.s)}</span>`).join("");
+  $("scTray").innerHTML=owned.length?owned.map(s=>`<button data-st="${esc(s)}">${esc(s)}</button>`).join(""):`<p style="margin:10px">Još nemaš stikera. Skupljaj zvjezdice! ⭐</p>`;
+}
+function scPos(e){const r=$("scStage").getBoundingClientRect();return[Math.max(0,Math.min(100,(e.clientX-r.left)/r.width*100)),Math.max(0,Math.min(100,(e.clientY-r.top)/r.height*100))]}
+$("scTabs").addEventListener("click",e=>{const b=e.target.closest("[data-sc]");if(!b)return;SC.id=b.dataset.sc;renderScene()});
+$("scTray").addEventListener("pointerdown",e=>{const b=e.target.closest("[data-st]");if(!b)return;e.preventDefault();const [x,y]=scPos(e);sceneItems().push({s:b.dataset.st,x,y,z:SIZES[1]});renderScene();const k=sceneItems().length-1;SC.drag={k,moved:true,x0:e.clientX,y0:e.clientY}});
+$("scStage").addEventListener("pointerdown",e=>{const it=e.target.closest(".sitem");if(!it)return;e.preventDefault();SC.drag={k:+it.dataset.k,moved:false,x0:e.clientX,y0:e.clientY}});
+window.addEventListener("pointermove",e=>{
+  const d=SC.drag;if(!d)return;if(Math.hypot(e.clientX-d.x0,e.clientY-d.y0)>8)d.moved=true;
+  const [x,y]=scPos(e),it=sceneItems()[d.k];if(!it)return;it.x=x;it.y=y;
+  const el=$("scStage").querySelector(`[data-k="${d.k}"]`);if(el){el.style.left=x+"%";el.style.top=y+"%"}
+  const t=$("scTrash").getBoundingClientRect();$("scTrash").classList.toggle("hot",e.clientX>t.left&&e.clientX<t.right&&e.clientY>t.top&&e.clientY<t.bottom);
+});
+window.addEventListener("pointerup",e=>{
+  const d=SC.drag;if(!d)return;SC.drag=null;const items=sceneItems(),it=items[d.k];
+  const t=$("scTrash").getBoundingClientRect(),inT=e.clientX>t.left&&e.clientX<t.right&&e.clientY>t.top&&e.clientY<t.bottom;
+  const r=$("scStage").getBoundingClientRect(),inS=e.clientX>=r.left&&e.clientX<=r.right&&e.clientY>=r.top&&e.clientY<=r.bottom;
+  $("scTrash").classList.remove("hot");
+  if(it){if(inT||(!inS&&d.moved))items.splice(d.k,1);else if(!d.moved)it.z=SIZES[(SIZES.indexOf(it.z)+1)%SIZES.length];else sfx("place")}
+  sv("slova-scenes",SC.data);renderScene();
+});
+$("scSave").onclick=()=>{
+  const sc=SCENES.find(x=>x.id===SC.id),W=1600,H=1000,c=document.createElement("canvas");c.width=W;c.height=H;const x=c.getContext("2d");
+  const g=x.createLinearGradient(0,0,0,H);g.addColorStop(0,sc.sky[0]);g.addColorStop(1,sc.sky[1]);x.fillStyle=g;x.fillRect(0,0,W,H);
+  x.fillStyle=sc.ground[0];x.fillRect(0,H*(1-sc.ground[1]),W,H*sc.ground[1]);
+  x.textAlign="center";x.textBaseline="middle";
+  const em=(t,px,py,sz)=>{x.font=`${sz*H/100}px "Apple Color Emoji","Segoe UI Emoji","Noto Color Emoji",sans-serif`;x.fillText(t,px*W/100,py*H/100)};
+  sc.decor.forEach(d=>em(d[0],d[1],d[2],d[3]));sceneItems().forEach(it=>em(it.s,it.x,it.y,it.z));
+  c.toBlob(b=>saveBlob(b,`moja-scena-${sc.id}-${today()}.png`,"scMsg","Moja scena"),"image/png");
+};
+new ResizeObserver(()=>{if(on("scene"))renderScene()}).observe($("scStage"));
 
 /* ================= sticker album ================= */
 function renderAlbum(){
@@ -1141,6 +1316,32 @@ function renderGroups(){
 }
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("slova",1);r.onupgradeneeded=()=>r.result.createObjectStore("rec");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
 function store(k,blob){return new Promise(res=>{if(!db)return res();const tx=db.transaction("rec","readwrite");blob?tx.objectStore("rec").put(blob,k):tx.objectStore("rec").delete(k);tx.oncomplete=res;tx.onerror=res})}
+function dbAll(){return new Promise(res=>{if(!db)return res([]);const out=[];const req=db.transaction("rec").objectStore("rec").openCursor();req.onsuccess=()=>{const c=req.result;if(c){out.push([c.key,c.value]);c.continue()}else res(out)};req.onerror=()=>res(out)})}
+const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
+$("bkSave").onclick=async()=>{
+  $("bkMsg").textContent="Pripremam kopiju…";
+  const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("slova-"))ls[k]=localStorage.getItem(k)}
+  const rec={};for(const [k,v] of await dbAll()){const d=await toData(v);if(d)rec[k]=d}
+  const blob=new Blob([JSON.stringify({app:"moja-slova",version:4,date:new Date().toISOString(),ls,rec})],{type:"application/json"});
+  saveBlob(blob,`moja-slova-kopija-${today()}.json`,"bkMsg","Moja slova kopija");
+};
+let bkPending=null;
+$("bkFile").addEventListener("change",async e=>{
+  const f=e.target.files&&e.target.files[0];e.target.value="";if(!f)return;
+  try{const d=JSON.parse(await f.text());if(d.app!=="moja-slova")throw 0;bkPending=d;
+    $("bkMsg").textContent=`Kopija od ${new Date(d.date).toLocaleDateString("bs-BA")}: ${Object.keys(d.rec||{}).length} snimaka. Ovo zamjenjuje trenutni napredak.`;$("bkGo").hidden=false}
+  catch(err){bkPending=null;$("bkGo").hidden=true;$("bkMsg").textContent="Ovo nije ispravna kopija aplikacije Moja slova."}
+});
+$("bkGo").onclick=async()=>{
+  const d=bkPending;if(!d)return;$("bkGo").hidden=true;$("bkMsg").textContent="Vraćam kopiju…";
+  try{
+    for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith("slova-"))localStorage.removeItem(k)}
+    for(const k in d.ls)localStorage.setItem(k,d.ls[k]);
+    for(const [k] of await dbAll())await store(k,null);
+    for(const k in d.rec||{}){const b=await (await fetch(d.rec[k])).blob();await store(k,b)}
+    $("bkMsg").textContent="Gotovo ✓ Aplikacija se ponovo pokreće…";setTimeout(()=>location.reload(),900);
+  }catch(err){$("bkMsg").textContent="Vraćanje nije uspjelo."}
+};
 async function loadRecs(){
   try{
     db=await openDB();
