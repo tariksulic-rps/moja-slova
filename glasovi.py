@@ -12,6 +12,7 @@ NAČIN 2 – ElevenLabs (treba račun, API ključ i ID glasa):
     pip install requests
     python glasovi.py eleven TVOJ_API_KLJUC ID_GLASA
     (opcionalno model na kraju, npr. eleven_multilingual_v2; zadano je eleven_v3 koji podržava bosanski)
+    Samo novi glasovi iz verzije 6.1:  python glasovi.py eleven KLJUC ID_GLASA eleven_v3 nove
 """
 import sys, os, asyncio
 
@@ -50,6 +51,41 @@ TEKSTOVI.update({
     "n1": "Jedan!", "n2": "Dva!", "n3": "Tri!", "n4": "Četiri!", "n5": "Pet!", "n6": "Šest!",
 })
 
+# Verzija 6.1: nova uputstva i riječi s ostrva (samo ovi: python glasovi.py eleven KLJUC GLAS [model] nove)
+NOVI = {
+    "q9": "Koje slovo čuješ?",
+    "q10": "Pronađi sva ova slova!",
+    "q11": "Pronađi parove: veliko i malo slovo!",
+    "q12": "Pronađi malo slovo!",
+    "q13": "Pronađi veliko slovo!",
+    "q14": "Napiši ovo slovo bez pomoći. Imaš tri pokušaja.",
+    "q15": "Dodirni slova jedno po jedno.",
+    "q16": "Složi riječ!",
+    "q17": "Koja riječ ide uz sliku?",
+    "q18": "Stigli smo do dvorca! Pokaži šta znaš.",
+    "q19": "Završni ispit! Pokaži sva slova koja znaš.",
+    "o1": "Ostrvo je završeno! Bravo!",
+    "o2": "Most je spušten! Idemo dalje!",
+    "o3": "Ispit je položen! Sva slova su tvoja!",
+    "o4": "Skoro! Još malo vježbe, pa probaj ponovo.",
+    "o5": "Novo ostrvo te čeka sutra!",
+    "o6": "Iznenađenje! Dodirni poklon!",
+    "o7": "Novi stiker!",
+    "o8": "Nova kartica za tvoju kolekciju!",
+    "o9": "Dnevni poklon! Bravo što učiš svaki dan!",
+    "o10": "Riječ je pročitana! Bravo!",
+    "o11": "Zlatna kartica! Znaš i malo slovo!",
+    "o12": "Otvoren je novi paket stikera!",
+    "o13": "Paket je pun! Novi pehar!",
+    "r0": "mama.",
+    "r1": "babo.",
+    "r2": "nena.",
+    "r3": "Alma.",
+    "r4": "dedo.",
+    "r5": "beba.",
+}
+TEKSTOVI.update(NOVI)
+
 os.makedirs("a", exist_ok=True)
 
 
@@ -60,11 +96,11 @@ async def edge():
         print("✓", ime, tekst)
 
 
-def eleven(kljuc, glas, model="eleven_v3"):
+def eleven(kljuc, glas, model="eleven_v3", samo=None):
     import requests, time
     url = f"https://api.elevenlabs.io/v1/text-to-speech/{glas}?output_format=mp3_44100_128"
     jezik = True
-    for ime, tekst in TEKSTOVI.items():
+    for ime, tekst in (samo or TEKSTOVI).items():
         for pokusaj in range(3):
             body = {"text": tekst, "model_id": model,
                     "voice_settings": {"stability": 0.5, "similarity_boost": 0.8}}
@@ -88,7 +124,8 @@ def eleven(kljuc, glas, model="eleven_v3"):
 
 
 if len(sys.argv) >= 4 and sys.argv[1] == "eleven":
-    eleven(sys.argv[2], sys.argv[3], *(sys.argv[4:5]))
+    args = [a for a in sys.argv[4:] if a != "nove"]
+    eleven(sys.argv[2], sys.argv[3], *(args[:1]), samo=NOVI if "nove" in sys.argv[4:] else None)
 else:
     asyncio.run(edge())
 print("Gotovo! Folder 'a' ima nove glasove.")
