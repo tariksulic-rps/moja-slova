@@ -64,6 +64,7 @@ input{font:inherit}
 </style>
 <button id="buddy" aria-label="Moj drugar" hidden></button>
 <div class="toast" id="toast"></div>
+<button id="gift" hidden aria-label="Iznenađenje">🎁<small>Dodirni!</small></button>
 <div class="rain" id="rain"></div>
 <div class="burst" id="burst">⭐</div>
 
@@ -135,6 +136,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <div class="stars" data-stars>⭐ 0</div>
     <button class="gear" data-gate="set" aria-label="Postavke za roditelje">⚙️</button>
   </header>
+  <div class="rtabs" id="rTabs"></div>
   <div class="mapwrap"><div class="sea" id="sea"><div class="seain" id="seain"></div></div></div>
   <div class="maptop"><button class="playbtn" data-go="play">🎪 Igraonica</button><button class="playbtn" style="background:#1d8a99" data-go="album">📒 Stikeri</button><div class="mapnote" id="mapNote"></div></div>
   <button class="parent" data-gate="set">Za roditelje: postavke, glasovi i napredak</button>
@@ -177,6 +179,65 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   <div class="pwrap"><div id="pBig"></div><div class="ppal" id="pPal"></div></div>
   <div class="prow"><button class="pill" id="pClear">↺ Ispočetka</button><button class="pill" id="pSave">💾 Spremi sliku</button><button class="pill" id="pNext" style="background:var(--ok);color:#fff">Nova slika ➜</button></div>
   <p class="hint" id="pMsg"></p>
+</section>
+<style>
+.rtabs{display:flex;gap:10px;margin:0 0 12px;flex-wrap:wrap}
+.rtabs button{flex:1 1 0;min-width:96px;background:var(--card);border-radius:24px;padding:8px 10px;font-size:19px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.14);display:flex;gap:8px;align-items:center;justify-content:center;min-height:56px}
+.rtabs button b{font-size:24px}
+.rtabs button.sel{background:var(--ink);color:#fff}
+.rtabs button.locked{opacity:.55}
+.isl.word{width:150px;height:92px;border-radius:46px;background:radial-gradient(ellipse at 50% 45%,#7ed957 0 58%,#f4d58d 59% 72%,transparent 73%);font-size:22px}
+.isl.word b{width:auto;height:auto;padding:4px 12px;border-radius:18px;font-size:24px;letter-spacing:2px;background:#fff!important;color:var(--ink)}
+.isl.word.lock b{color:#888}
+.isl.final{background:radial-gradient(circle at 50% 40%,#ffd166 0 54%,#f4d58d 55% 70%,transparent 71%);font-size:50px}
+.hgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:620px;margin:14px auto 0}
+.hgrid button{aspect-ratio:1;border-radius:24px;color:#fff;font-size:clamp(40px,9vw,72px);font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.16);transition:transform .2s,opacity .3s}
+.hgrid button.got{background:var(--ok)!important;transform:scale(.88)}
+.hgrid button.no{animation:shake .45s}
+.htarget{display:flex;align-items:center;justify-content:center;gap:16px;background:var(--card);border-radius:30px;padding:10px 20px;font-size:22px;font-weight:700;max-width:620px;margin:0 auto;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.htarget b{font-size:60px;line-height:1}
+.pgrid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;max-width:620px;margin:14px auto 0}
+.pcard{aspect-ratio:3/4;border-radius:22px;background:#3a86ff;color:#fff;font-size:clamp(40px,9vw,70px);font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.16);position:relative}
+.pcard span{display:none}
+.pcard.up,.pcard.ok{background:#fff;color:var(--ink)}
+.pcard.up span,.pcard.ok span{display:inline}
+.pcard.up::after,.pcard.ok::after{content:none}
+.pcard::after{content:"?";font-size:.8em;opacity:.8}
+.pcard.ok{background:#d8f5e5;transform:scale(.94)}
+.wtiles{display:flex;gap:12px;justify-content:center;flex-wrap:wrap;margin:16px 0}
+.wtile{min-width:84px;height:100px;padding:0 10px;border-radius:24px;color:#fff;font-size:64px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.16);display:grid;place-items:center}
+.wtile.next{animation:pl 1.2s ease-in-out infinite}
+.wtile.read{background:var(--ok)!important}
+.wtile.no{animation:shake .45s}
+.wslot{min-width:84px;height:100px;border-radius:24px;border:4px dashed #b8c2d6;background:#fff;font-size:64px;font-weight:700;display:grid;place-items:center;color:var(--ink)}
+.wpic{display:table;margin:0 auto;font-size:min(30vw,170px);line-height:1;background:var(--card);border-radius:32px;padding:14px 22px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.wopts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap;margin-top:16px}
+.wopts button{background:var(--card);border-radius:26px;padding:14px 24px;font-size:42px;font-weight:700;letter-spacing:3px;box-shadow:0 5px 0 rgba(0,0,0,.14)}
+.wopts button.good{background:var(--ok);color:#fff}
+.wopts button.bad{animation:shake .45s;background:#ffd6d6}
+#gift{position:fixed;right:18px;bottom:110px;z-index:11;font-size:84px;line-height:1;background:none;animation:wig 1s ease-in-out infinite;display:grid;justify-items:center;filter:drop-shadow(0 6px 4px rgba(0,0,0,.25))}
+#gift small{font-size:18px;font-weight:700;background:#fff;border-radius:12px;padding:2px 10px;margin-top:-6px}
+#gift[hidden]{display:none}
+@keyframes wig{0%,100%{transform:rotate(-8deg)}50%{transform:rotate(8deg) scale(1.08)}}
+.bigsnd{font-size:1em}
+.skipbox{display:grid;gap:14px;text-align:center}
+.skipbox .mw{font-size:22px}
+.skipbox .row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
+@media(max-width:600px){.rtabs button{font-size:16px;min-height:48px}.rtabs button b{font-size:19px}.wtile,.wslot{min-width:62px;height:76px;font-size:46px}.wopts button{font-size:30px;padding:10px 16px}}
+</style>
+<section class="v" id="hunt">
+  <div class="top"><button class="back" data-go="home">← Nazad</button><p class="ttl">Pronađi sva slova</p><div class="stars" data-stars>⭐ 0</div></div>
+  <button class="htarget" id="hT"></button>
+  <div class="hgrid" id="hGrid"></div>
+</section>
+<section class="v" id="pairs">
+  <div class="top"><button class="back" data-go="home">← Nazad</button><p class="ttl">Veliko i malo</p><div class="stars" data-stars>⭐ 0</div></div>
+  <p class="hint" style="margin:0">Pronađi parove: veliko i malo slovo.</p>
+  <div class="pgrid" id="pGrid"></div>
+</section>
+<section class="v" id="wordv">
+  <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="wvTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
+  <div id="wvBody"></div>
 </section>
 <section class="v" id="island">
   <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="iTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
@@ -529,6 +590,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   <div class="panel"><h3>Glasovi, riječi i sličice</h3><button class="btn" data-go="par">🎤 Snimi svoj glas / promijeni riječi ▶</button></div>
   <div class="panel"><h3>Mapa ostrva</h3>
     <p class="lg" style="margin-top:0">Nova ostrva dnevno:</p><div class="segs" id="sPace"></div>
+    <p class="lg">Mala slova:</p><div class="segs" id="sRoute"></div>
     <p class="lg">Redoslijed slova:</p><div class="segs" id="sOrder"></div>
     <p class="lg">Ostalo:</p><div class="segs"><button id="sUnlock"></button><button class="danger" id="sMapReset">Mapa ispočetka</button></div><p class="lg" id="sMapMsg"></p></div>
   <div class="panel"><h3>Zvuk</h3><div class="segs" id="sSnd"></div><p class="lg">Glas aplikacije se uvijek čuje; ovo uključuje zvučne efekte i tihu muziku u pozadini.</p></div>
@@ -536,7 +598,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
     <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 5.5</p>
+  <p class="ver">Moja slova · verzija 6.0</p>
 </section>
 
 <section class="v" id="par">
@@ -591,6 +653,7 @@ COLORS.forEach((c,i)=>FIXED["f"+i]=`Pronađi ${c[0]} boju!`);
 function clipText(n){
   const m=/^([klw])(\d+)$/.exec(n);
   if(m){const l=L[+m[2]];return m[1]==="k"?`${l[0]}, kao ${l[2]}`:m[1]==="l"?`${l[0]} (samo slovo)`:l[2]}
+  if(/^r\d$/.test(n))return WORDS[+n[1]].w.toLowerCase();
   return FIXED[n]||n;
 }
 const cache={};let curA=null,curRes=null,tok=0;
@@ -663,34 +726,59 @@ function track(i,ok){
   recent.push(ok?1:0);if(recent.length>12)recent.shift();
   sv("slova-stats",stats);sv("slova-recent",recent);
 }
-/* ================= islands: order, progress, allowed letters ================= */
+/* ================= islands: chains (VELIKA slova, mala slova), words ================= */
 const SCHOOL=["A","M","B","O","I","E","N","S","L","U","D","T","J","V","R","K","Z","P","G","H","C","Č","Ć","Š","Ž","F","Đ","Dž","Lj","Nj"];
 let MAP=Object.assign({done:{},st:{},castle:{},started:{},warm:""},ld("slova-map",{}));
+/* v1 stations were [meet, trace, play]; v2 are [trace, write, game]. Finished islands stay finished. */
+if(!MAP.v){for(const i in MAP.st){if(!MAP.done[i]){const o=MAP.st[i]||[];MAP.st[i]=[!!o[1],false,!!o[2]]}}MAP.v=2}
+MAP.low=Object.assign({done:{},st:{},castle:{},started:{}},MAP.low||{});
+MAP.wd=Object.assign({done:{},st:{}},MAP.wd||{});
+MAP.fin=MAP.fin||{};MAP.lastG=MAP.lastG||[];MAP.reg=MAP.reg||"cap";
 const saveMap=()=>sv("slova-map",MAP);
 function ORD(){return P.order==="abc"?L0.map((_,i)=>i):SCHOOL.map(c=>L0.findIndex(l=>l[0]===c))}
 const groupOf=k=>Math.floor(k/5);
-function islandState(k){ // k = position on the map
-  const o=ORD(),i=o[k],g=groupOf(k);
-  if(MAP.done[i])return "done";
+const SPLIT=()=>P.route!=="together";
+const CH=r=>r==="low"?MAP.low:MAP;
+const lowOpen=()=>SPLIT()&&!!(P.unlockAll||MAP.fin.cap||MAP.castle[5]);
+function REG(){const r=MAP.reg;return r==="low"&&!SPLIT()?"cap":r}
+const startedToday=()=>[...Object.values(MAP.started),...Object.values(MAP.low.started)].filter(d=>d===today()).length;
+function islandState(k,r=REG()){
+  const c=CH(r),o=ORD(),i=o[k],g=groupOf(k);
+  if(c.done[i])return "done";
+  if(r==="low"&&!lowOpen())return "lock";
   if(!P.unlockAll){
-    if(k>0&&!MAP.done[o[k-1]])return "lock";
-    if(g>0&&!MAP.castle[g-1])return "lock";
-    if(!MAP.started[i]&&P.pace>0&&Object.values(MAP.started).filter(d=>d===today()).length>=P.pace)return "moon";
+    if(k>0&&!c.done[o[k-1]])return "lock";
+    if(g>0&&!c.castle[g-1])return "lock";
+    if(!c.started[i]&&P.pace>0&&startedToday()>=P.pace)return "moon";
   }
   return "open";
 }
-function curIsland(){const o=ORD();for(let k=0;k<o.length;k++){const st=islandState(k);if(st==="open"||st==="moon")return k}return -1}
+function curIsland(r=REG()){if(r==="words")return -1;const o=ORD();for(let k=0;k<o.length;k++){const st=islandState(k,r);if(st==="open"||st==="moon")return k}return -1}
 function learnedSet(){return ORD().filter(i=>MAP.done[i])}
 function allowed(){
   if(P.unlockAll)return L.map((_,i)=>i);
-  const s=new Set(learnedSet()),k=curIsland(),o=ORD();if(k>=0)s.add(o[k]);
+  const s=new Set(learnedSet()),k=curIsland("cap"),o=ORD();if(k>=0)s.add(o[k]);
   for(let j=0;s.size<3&&j<o.length;j++)s.add(o[j]);
   return [...s];
 }
 function pool(n){const a=allowed(),o=ORD();for(let j=0;a.length<n+2&&j<o.length;j++)if(!a.includes(o[j]))a.push(o[j]);return a}
+/* letter case shown in games: small letters on the "mala slova" chain */
+const CASE=()=>MISSION&&MISSION.r==="low"?1:0;
+const WPIC={"mama": "<path d=\"M20 60Q16 22 50 20Q84 22 80 60L82 92Q66 96 60 86L40 86Q34 96 18 92Z\" fill=\"#8d5a3b\"/><circle cx=\"50\" cy=\"56\" r=\"28\" fill=\"#ffd6a5\"/><circle cx=\"40\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"60\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"34\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><circle cx=\"66\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><path d=\"M23 50Q26 28 50 27Q72 28 77 50Q66 36 50 38Q34 38 23 50Z\" fill=\"#8d5a3b\"/><path d=\"M43 69Q50 75 57 69\" fill=\"none\"/><circle cx=\"22\" cy=\"64\" r=\"3\" fill=\"#ffd166\"/><circle cx=\"78\" cy=\"64\" r=\"3\" fill=\"#ffd166\"/>", "babo": "<circle cx=\"50\" cy=\"56\" r=\"28\" fill=\"#ffd6a5\"/><circle cx=\"40\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"60\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"34\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><circle cx=\"66\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><path d=\"M22 50Q20 24 50 22Q80 24 78 50Q74 38 64 36Q50 42 36 36Q26 38 22 50Z\" fill=\"#3d405b\"/><path d=\"M38 69Q44 63 50 67Q56 63 62 69Q56 72 50 69Q44 72 38 69Z\" fill=\"#3d405b\"/><path d=\"M44 76Q50 79 56 76\" fill=\"none\"/>", "nena": "<circle cx=\"50\" cy=\"22\" r=\"11\" fill=\"#dee2e6\"/><circle cx=\"50\" cy=\"56\" r=\"28\" fill=\"#ffd6a5\"/><circle cx=\"40\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"60\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"34\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><circle cx=\"66\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><path d=\"M22 52Q22 28 50 27Q78 28 78 52Q70 38 50 38Q30 38 22 52Z\" fill=\"#dee2e6\"/><circle cx=\"40\" cy=\"56\" r=\"7\" fill=\"none\" stroke-width=\"2\" class=\"k\"/><circle cx=\"60\" cy=\"56\" r=\"7\" fill=\"none\" stroke-width=\"2\" class=\"k\"/><path d=\"M47 56L53 56\" fill=\"none\" stroke-width=\"2\"/><path d=\"M42 70Q50 76 58 70\" fill=\"none\"/>", "alma": "<circle cx=\"18\" cy=\"52\" r=\"10\" fill=\"#f4a261\"/><circle cx=\"82\" cy=\"52\" r=\"10\" fill=\"#f4a261\"/><path d=\"M14 46L24 44M76 44L86 46\" fill=\"none\" stroke=\"#f15bb5\" stroke-width=\"4\"/><circle cx=\"50\" cy=\"56\" r=\"28\" fill=\"#ffd6a5\"/><circle cx=\"40\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"60\" cy=\"56\" r=\"3.4\" fill=\"#1d3557\" class=\"k\"/><circle cx=\"34\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><circle cx=\"66\" cy=\"66\" r=\"4.5\" fill=\"#ffb3c6\" stroke=\"none\"/><path d=\"M22 54Q20 26 50 25Q80 26 78 54Q72 40 62 42Q60 34 52 38Q44 34 40 42Q30 40 22 54Z\" fill=\"#f4a261\"/><path d=\"M43 69Q50 75 57 69\" fill=\"none\"/>"};
+const WORDS=[{w:"MAMA",p:"mama",a:"r0"},{w:"BABO",p:"babo",a:"r1"},{w:"NENA",p:"nena",a:"r2"},{w:"NOS",p:18,a:"w18"},{w:"ALMA",p:"alma",a:"r3"}];
+function wLetters(w){const out=[];let s=w;while(s){let m=L0.findIndex(l=>l[0].length===2&&l[0].toUpperCase()===s.slice(0,2));if(m<0)m=L0.findIndex(l=>l[0]===s[0]);out.push(m);s=s.slice(L0[m][0].length)}return out}
+const wordPic=k=>{const p=WORDS[k].p;return typeof p==="number"?picH(p):`<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${WPIC[p]}</g></svg>`};
+function wordClips(k){const a=WORDS[k].a;return a[0]==="r"&&!recs[a]?[]:[a]}
+function wordState(k){
+  if(MAP.wd.done[k])return "done";
+  if(P.unlockAll)return "open";
+  if(k>0&&!MAP.wd.done[k-1])return "lock";
+  if(!wLetters(WORDS[k].w).every(i=>MAP.done[i]))return "letters";
+  return "open";
+}
 function weight(i){const s=stats[i];if(!s||s.c+s.w===0)return 2.2;return Math.max(.25,1+s.w*1.2/(1+s.c*.3)-Math.min(s.s,5)*.18)}
 function pickLetter(not){
-  if(MISSION)return MISSION.i;
+  if(MISSION&&MISSION.i!=null)return MISSION.i;
   const al=allowed(),cand=al.length>1?al.filter(i=>i!==not):al;
   let tot=0;const w=cand.map(i=>{const x=weight(i);tot+=x;return x});
   let r=Math.random()*tot;for(let k=0;k<w.length;k++){r-=w[k];if(r<=0)return cand[k]}return cand[rnd(cand.length)];
@@ -699,7 +787,26 @@ function level(){if(recent.length<5)return 3;const a=recent.reduce((x,y)=>x+y,0)
 function mastery(i){const s=stats[i];if(!s||s.c+s.w===0)return 0;if(s.s>=3&&s.c>=4)return 3;if(s.w>s.c)return 1;return 2}
 
 /* ================= buddy, rewards, surprises ================= */
-const buddyHTML=()=>`<span class="bd"><span>${chH(P.char)}</span>${wear?`<span class="ba">${wear}</span>`:""}</span>`;
+/* worn stickers are drawn to fit each character: t = top of head, e = eye line [y, half gap], s = side clip spot, r = head half width */
+const ANC={"🦄":{t:[33,31],rot:-28,tc:[50,25],e:[58,12],s:[76,40],r:35},"🐰":{t:[50,38],e:[60,11],s:[73,44],r:32},"🐻":{t:[50,24],e:[52,13],s:[72,30],r:36},"🐱":{t:[50,27],e:[54,13],s:[70,32],r:36},
+ "🐶":{t:[50,25],e:[50,13],s:[70,30],r:32},"🦊":{t:[50,24],e:[56,13],s:[72,30],r:35},"🐼":{t:[50,24],e:[52,13],s:[72,30],r:36},"🐯":{t:[50,25],e:[50,13],s:[72,30],r:37},
+ "🐸":{t:[50,22],e:[33,20],s:[84,40],r:40},"🐧":{t:[50,10],e:[40,10],s:[70,16],r:33}};
+const WEARSVG={
+ "👑":a=>`<g transform="translate(${a.t[0]} ${a.t[1]+3})${a.rot?` rotate(${a.rot})`:""}"><path d="M-15 0L-17 -17L-8 -9L0 -21L8 -9L17 -17L15 0Z" fill="#ffd166"/><circle cx="0" cy="-6" r="2.6" fill="#ff5d5d"/></g>`,
+ "🎩":a=>`<g transform="translate(${a.t[0]} ${a.t[1]+3})${a.rot?` rotate(${a.rot})`:""}"><rect x="-12" y="-24" width="24" height="24" rx="2" fill="#3d405b"/><rect x="-12" y="-8" width="24" height="5" fill="#e63946"/><ellipse cx="0" cy="0" rx="19" ry="4.5" fill="#3d405b"/></g>`,
+ "🧢":a=>`<g transform="translate(${a.t[0]} ${a.t[1]+5})${a.rot?` rotate(${a.rot})`:""}"><path d="M-18 0Q-18 -20 0 -20Q18 -20 18 0Z" fill="#3a86ff"/><path d="M10 -1Q26 -4 30 2L10 3Z" fill="#3a86ff"/><circle cx="0" cy="-20" r="2.5" fill="#ffd166"/></g>`,
+ "🌈":a=>`<g transform="translate(${(a.tc||a.t)[0]} ${(a.tc||a.t)[1]+10})" fill="none" stroke-linecap="round"><path d="M-26 0A26 26 0 0 1 26 0" stroke="#ff5d5d" stroke-width="5"/><path d="M-20 0A20 20 0 0 1 20 0" stroke="#ffd166" stroke-width="5"/><path d="M-14 0A14 14 0 0 1 14 0" stroke="#3a86ff" stroke-width="5"/></g>`,
+ "⭐":a=>`<g transform="translate(${a.s[0]} ${a.s[1]})"><path d="M0 -10L3 -3L10 -3L4.5 1.5L6.5 9L0 4.5L-6.5 9L-4.5 1.5L-10 -3L-3 -3Z" fill="#ffd166"/></g>`,
+ "🎀":a=>`<g transform="translate(${a.s[0]} ${a.s[1]})"><path d="M0 0L-12 -8L-12 8Z" fill="#f15bb5"/><path d="M0 0L12 -8L12 8Z" fill="#f15bb5"/><circle r="4" fill="#ff8fc8"/></g>`,
+ "🌸":a=>`<g transform="translate(${a.s[0]} ${a.s[1]})">${[0,72,144,216,288].map(d=>`<circle cx="${(6*Math.cos(d*Math.PI/180)).toFixed(1)}" cy="${(6*Math.sin(d*Math.PI/180)).toFixed(1)}" r="4.6" fill="#ffc2d1"/>`).join("")}<circle r="3.4" fill="#ffd166"/></g>`,
+ "🦋":a=>`<g transform="translate(${a.s[0]} ${a.s[1]})"><ellipse cx="-6" cy="-4" rx="6" ry="7" fill="#8ecae6"/><ellipse cx="6" cy="-4" rx="6" ry="7" fill="#8ecae6"/><ellipse cx="-5" cy="6" rx="4.5" ry="5" fill="#9b5de5"/><ellipse cx="5" cy="6" rx="4.5" ry="5" fill="#9b5de5"/><path d="M0 -8L0 10" fill="none"/></g>`,
+ "🕶️":a=>{const y=a.e[0],d=a.e[1],w=Math.max(12,d*1.25),h=w*.72;return `<g><rect x="${50-d-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2.4}" fill="#1d3557"/><rect x="${50+d-w/2}" y="${y-h/2}" width="${w}" height="${h}" rx="${h/2.4}" fill="#1d3557"/><path d="M${50-d+w/2} ${y-1}L${50+d-w/2} ${y-1}" fill="none"/><path d="M${50-d-w/4} ${y-h/5}l3 -2M${50+d-w/4} ${y-h/5}l3 -2" stroke="#fff" fill="none" stroke-width="1.8" class="k"/></g>`},
+ "🎧":a=>{const y=a.e[0]+2,r=a.r+2,top=(a.tc||a.t)[1]-4;return `<g><path d="M${50-r+3} ${y}Q${50-r} ${top} 50 ${top}Q${50+r} ${top} ${50+r-3} ${y}" fill="none" stroke-width="5"/><rect x="${50-r-4}" y="${y-9}" width="10" height="18" rx="4" fill="#ff5d5d"/><rect x="${50+r-6}" y="${y-9}" width="10" height="18" rx="4" fill="#ff5d5d"/></g>`},
+ "🍭":a=>`<g><path d="M86 98L94 70" fill="none" stroke-width="3"/><circle cx="95" cy="64" r="10" fill="#f15bb5"/><path d="M95 64m-5 0a5 5 0 1 0 5 -5" fill="none" stroke="#fff" stroke-width="2.4" class="k"/></g>`,
+ "🎈":a=>`<g><path d="M84 98Q96 80 90 62Q86 50 92 40" fill="none" stroke-width="1.8"/><ellipse cx="93" cy="28" rx="10" ry="12" fill="#ff5d5d"/><path d="M90 40L96 40L93 36Z" fill="#ff5d5d"/></g>`
+};
+function chW(c,w){const a=ANC[c],f=w&&WEARSVG[w];if(!CHARSVG[c])return c;return `<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true" style="overflow:visible">${PG}${CHARSVG[c]}${a&&f?f(a):""}</g></svg>`}
+const buddyHTML=()=>`<span class="bd"><span>${chW(P.char,wear)}</span></span>`;
 const otherChar=()=>P.char==="🐻"?"🐰":"🐻";
 function drawBuddies(){
   ["buddy","homeBuddy","fBuddy","albBuddy","sleepBuddy"].forEach(id=>{const e=$(id);if(e)e.innerHTML=buddyHTML()});
@@ -719,20 +826,22 @@ function addStar(){
 }
 function right(i){if(i!=null&&i>=0)track(i,true);streak++;sfx("good");addStar();if(streak%3===0)setTimeout(surprise,700)}
 function wrong(i){if(i!=null&&i>=0)track(i,false);streak=0;anim("sad");sfx("bad")}
-function surprise(){
-  const k=rnd(4);sfx("fanfare");
-  if(k===0)rain(["🎉","🎊","⭐","✨"]);
-  else if(k===1){anim("spin");rain(["🌈","☁️","✨"])}
-  else if(k===2)rain(["🎈","🎈","🎈","🎁"]);
-  else{anim("spin");rain([P.char,"💖","⭐"])}
-  toast("🎁",P.name?`Iznenađenje, ${P.name}!`:"Iznenađenje!");
-}
+/* surprise: after 3 right answers in a row a gift box appears; tapping it gives a real reward */
+let gifts=+ld("slova-gifts",0)||0;
+function surprise(){const g=$("gift");if(!g.hidden)return;g.hidden=false;sfx("flip");anim("spin");clearTimeout(g.t);g.t=setTimeout(()=>{g.hidden=true},12000)}
+$("gift").onclick=async()=>{
+  const g=$("gift");g.hidden=true;clearTimeout(g.t);gifts++;sv("slova-gifts",gifts);
+  sfx("fanfare");anim("dance");
+  const left=STICK.filter(s=>!owned.includes(s));
+  if(gifts%3===0&&left.length){const s=left[rnd(left.length)];owned.push(s);sv("slova-stickers",owned);rain([s,"🎉","✨"]);toast(s,"Poklon: novi stiker!")}
+  else{rain(["⭐","🎉","✨"]);toast("⭐","Poklon: dvije zvjezdice!");addStar();await wait(450);addStar()}
+};
 const showStars=()=>document.querySelectorAll("[data-stars]").forEach(s=>s.textContent="⭐ "+stars);
 $("buddy").onclick=()=>{anim("dance");seq(["ime","hi"])};
 $("helloBtn").onclick=()=>{anim("dance");seq(["ime","hi"])};
 
 /* ================= views ================= */
-const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint"];
+const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv"];
 let HUB="home",MISSION=null;
 function go(v){
   if(v!=="bal")stopBal();
@@ -741,10 +850,12 @@ function go(v){
   $("buddy").hidden=NOBUDDY.includes(v);
   scrollTo(0,0);
   if(v==="home"){drawBuddies();renderMap()}
+  if(v!=="write"&&v!=="quiz"&&W.exam){W.exam=null;$("wHelp").hidden=false}
+  if(v!=="quiz"&&v!=="write"&&QZ&&QZ.kind!=="warm"&&v!=="home")QZ=null;
   if(v==="play")renderGrid();
   $("lNav").hidden=!!MISSION&&v==="letter";$("lMission").hidden=!(MISSION&&v==="letter");
 }
-const GAMES=[["tr","✏️","Piši prstom","#ff5d5d"],["trl","✍️","Mala slova","#f15bb5"],["g3","🔠","Veliko i malo slovo","#0f9d8a"],["wr","🖍️","Napiši sam","#e5383b"],["g1","🍎","Koje je prvo slovo?","#3a86ff"],["g2","🔍","Pronađi isto slovo","#8338ec"],["dice","🎲","Igra s kockom","#2bb673"],["bal","🎈","Baloni","#fb8500"],["memo","🃏","Memorija","#06a2b5"],["feed","🍽️","Nahrani drugara","#d81b80"],["studio","🎨","Moja slika","#7b61ff"],["paint","🖌️","Bojanka","#2a9d8f"],["album","📒","Moji stikeri","#1d8a99"]];
+const GAMES=[["tr","✏️","Piši prstom","#ff5d5d"],["trl","✍️","Mala slova","#f15bb5"],["g3","🔠","Veliko i malo slovo","#0f9d8a"],["wr","🖍️","Napiši sam","#e5383b"],["g1","🍎","Koje je prvo slovo?","#3a86ff"],["g2","🔍","Pronađi isto slovo","#8338ec"],["dice","🎲","Igra s kockom","#2bb673"],["bal","🎈","Baloni","#fb8500"],["memo","🃏","Memorija","#06a2b5"],["feed","🍽️","Nahrani drugara","#d81b80"],["studio","🎨","Moja slika","#7b61ff"],["hunt","🔎","Pronađi sva slova","#ef476f"],["pairs","🎴","Veliko i malo: parovi","#118ab2"],["paint","🖌️","Bojanka","#2a9d8f"],["album","📒","Moji stikeri","#1d8a99"]];
 $("games").innerHTML=GAMES.map(g=>`<button class="game" data-go="${g[0]}" style="background:${g[3]}"><b>${g[1]}</b>${g[2]}</button>`).join("");
 document.addEventListener("click",e=>{
   const gt=e.target.closest("[data-gate]");if(gt){gate(()=>{renderSet();go("set")});return}
@@ -765,6 +876,8 @@ document.addEventListener("click",e=>{
   else if(g==="album"){renderAlbum();go("album")}
   else if(g==="play"){go("play")}
   else if(g==="paint"){go("paint");newPaint()}
+  else if(g==="hunt"){go("hunt");newHunt()}
+  else if(g==="pairs"){go("pairs");newPairs()}
   else if(g==="scene"){go("scene");renderScene()}
   else if(g==="par"){renderGroups();go("par")}
   else if(g==="set"){renderSet();go("set")}
@@ -802,6 +915,7 @@ function renderSet(){
   $("sProg").innerHTML=L.map((l,i)=>`<span style="background:${mc[mastery(i)]}">${l[0]}</span>`).join("");
   $("sLvl").textContent=level();
   $("sPace").innerHTML=[[1,"1"],[2,"2"],[3,"3"],[0,"Bez ograničenja"]].map(p=>`<button data-pace="${p[0]}" class="${P.pace===p[0]?"sel":""}">${p[1]}</button>`).join("");
+  $("sRoute").innerHTML=[["split","Prvo velika, pa mala slova"],["together","Veliko i malo zajedno"]].map(p=>`<button data-route="${p[0]}" class="${(P.route||"split")===p[0]?"sel":""}">${p[1]}</button>`).join("");
   $("sOrder").innerHTML=[["school","Školski redoslijed (A M B O I…)"],["abc","Abecedno (A B C Č…)"]].map(p=>`<button data-ord="${p[0]}" class="${P.order===p[0]?"sel":""}">${p[1]}</button>`).join("");
   $("sUnlock").textContent=P.unlockAll?"🔓 Sva ostrva otključana (dodirni za normalno)":"🔒 Otključaj sva ostrva";$("sUnlock").className=P.unlockAll?"sel":"";
   $("sSnd").innerHTML=`<button data-snd="sfx" class="${P.sfx!==false?"sel":""}">🔔 Zvučni efekti: ${P.sfx!==false?"uključeni":"isključeni"}</button><button data-snd="music" class="${P.music?"sel":""}">🎵 Muzika: ${P.music?"uključena":"isključena"}</button>`;
@@ -810,11 +924,12 @@ $("sName").addEventListener("input",()=>{P.name=$("sName").value.trim();sv("slov
 $("sChars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;P.char=b.dataset.ch;sv("slova-prefs",P);drawBuddies();renderSet()});
 $("sPal").addEventListener("click",e=>{const b=e.target.closest("[data-bg]");if(!b)return;P.bg=b.dataset.bg;sv("slova-prefs",P);applyBg();renderSet()});
 $("sPace").addEventListener("click",e=>{const b=e.target.closest("[data-pace]");if(!b)return;P.pace=+b.dataset.pace;sv("slova-prefs",P);renderSet()});
+$("sRoute").addEventListener("click",e=>{const b=e.target.closest("[data-route]");if(!b)return;P.route=b.dataset.route;sv("slova-prefs",P);renderSet();$("sMapMsg").textContent="Promijenjeno. Završena ostrva ostaju završena."});
 $("sOrder").addEventListener("click",e=>{const b=e.target.closest("[data-ord]");if(!b)return;P.order=b.dataset.ord;sv("slova-prefs",P);renderSet();$("sMapMsg").textContent="Redoslijed promijenjen. Završena ostrva ostaju završena."});
 $("sUnlock").onclick=()=>{P.unlockAll=!P.unlockAll;sv("slova-prefs",P);renderSet()};
 let mapArm=false;
 $("sMapReset").onclick=()=>{if(!mapArm){mapArm=true;$("sMapMsg").textContent="Pritisnite ponovo da potvrdite: sva ostrva i dvorci kreću ispočetka.";setTimeout(()=>{mapArm=false},5000);return}
-  MAP={done:{},st:{},castle:{},started:{},warm:""};saveMap();mapArm=false;$("sMapMsg").textContent="Mapa je vraćena na početak."};
+  MAP={done:{},st:{},castle:{},started:{},warm:"",v:2,low:{done:{},st:{},castle:{},started:{}},wd:{done:{},st:{}},fin:{},lastG:[],reg:"cap"};saveMap();mapArm=false;$("sMapMsg").textContent="Mapa je vraćena na početak."};
 $("sSnd").addEventListener("click",e=>{const b=e.target.closest("[data-snd]");if(!b)return;const k=b.dataset.snd;P[k]=k==="sfx"?P.sfx===false:!P.music;sv("slova-prefs",P);if(k==="music"){if(P.music)startMusic();else stopMusic()}else sfx("good");renderSet()});
 $("sLimit").addEventListener("click",e=>{const b=e.target.closest("[data-lim]");if(!b)return;P.limit=+b.dataset.lim;usage.extra=0;sv("slova-usage",usage);sv("slova-prefs",P);renderSet()});
 let resetArm=false;
@@ -983,7 +1098,7 @@ async function finishTrace(){
   const i=T.i;
   const ok=await seq([praise(),"k"+i]);
   if(ok){await wait(500);if(!(T.i===i&&T.done&&on("trace")))return;
-    if(MISSION&&MISSION.st===1){if(!T.low)openTrace(i,true,true);else missionDone();return}
+    if(MISSION&&MISSION.st===0){if(!SPLIT()&&!T.low)openTrace(i,true,true);else missionDone();return}
     openTrace(pickLetter(i),true)}
 }
 svg.addEventListener("pointerdown",e=>{e.preventDefault();drawing=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}traceMove(e)});
@@ -1011,16 +1126,17 @@ function wRedraw(){
   wCtx=fitCanvas(wCan);wCtx.lineCap="round";wCtx.lineJoin="round";wCtx.strokeStyle=col(W.i);wCtx.lineWidth=16;
   for(const s of W.strokes){wCtx.beginPath();s.forEach((p,k)=>k?wCtx.lineTo(p[0],p[1]):wCtx.moveTo(p[0],p[1]));if(s.length===1)wCtx.lineTo(s[0][0]+.1,s[0][1]);wCtx.stroke()}
 }
-function newWrite(i){
-  W.i=i==null?pickLetter(W.i):i;W.strokes=[];W.busy=false;
-  $("wLetter").textContent=L[W.i][0];$("wLetter").style.color=col(W.i);
-  $("wTitle").textContent="Napiši slovo "+L[W.i][0];
+function newWrite(i,low){
+  W.low=!!low;W.i=i==null?pickLetter(W.i):i;W.strokes=[];W.busy=false;
+  const ch=L[W.i][W.low?1:0];
+  $("wLetter").textContent=ch;$("wLetter").style.color=col(W.i);
+  $("wTitle").textContent=(W.exam?"🏰 ":"")+"Napiši slovo "+ch+(W.exam?" (bez pomoći)":"");
   ghost(false);requestAnimationFrame(wRedraw);
   seq(["q7","l"+W.i]);
 }
 function ghost(show){
-  const sh=shape(L[W.i][0].toUpperCase()),w=sh[0],g=$("wGhost");
-  g.setAttribute("viewBox",`${-30} -45 ${w+60} 165`);
+  const sh=W.low?shapeL(L[W.i][1]):shape(L[W.i][0].toUpperCase()),w=sh[0],g=$("wGhost");
+  g.setAttribute("viewBox",W.low?`${-30} -10 ${w+60} 165`:`${-30} -45 ${w+60} 165`);
   g.innerHTML=sh.slice(1).map(s=>`<polyline points="${pts(s)}" fill="none" stroke="${col(W.i)}" stroke-opacity=".28" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
   g.classList.toggle("show",!!show);
 }
@@ -1071,12 +1187,53 @@ function recognize(strokes,target){
 $("wDone").onclick=async()=>{
   if(W.busy)return;
   if(!W.strokes.length){seq(["q7","l"+W.i]);return}
-  const r=recognize(W.strokes,L[W.i][0]);
-  W.busy=true;ghost(true);
-  if(r.ok){right(W.i);const ok=await seq([praise(),"k"+W.i]);if(ok&&on("write"))newWrite()}
+  const r=W.low?recognizeL(W.strokes,L[W.i][1]):recognize(W.strokes,L[W.i][0]);
+  W.busy=true;
+  if(W.exam){
+    if(r.ok){right(W.i);await seq([praise()]);W.busy=false;examAnswer(true);return}
+    W.exam.tries++;wrong(W.i);
+    if(W.exam.tries>=3){await seq(["no"]);W.busy=false;examAnswer(false);return}
+    toast("✏️",`Probaj ponovo! Pokušaj ${W.exam.tries+1} od 3`);await seq(["no"]);W.strokes=[];wRedraw();W.busy=false;return}
+  ghost(true);
+  if(r.ok){right(W.i);const ok=await seq([praise(),"k"+W.i]);
+    if(MISSION&&MISSION.st===1&&on("write")){if(!SPLIT()&&!W.low){newWrite(W.i,true);return}missionDone();return}
+    if(ok&&on("write"))newWrite(null,W.low)}
   else{wrong(W.i);await seq(["no"]);await wait(1300);ghost(false);W.strokes=[];wRedraw();W.busy=false}
 };
-window.__rec=recognize;
+/* small letters: same idea, with their own bodies and marks (dots on i, j, lj, nj; háček; accent; the đ bar) */
+const RMARKL={"č":["c","v"],"ć":["c","/"],"đ":["d","-"],"š":["s","v"],"ž":["z","v"],"dž":["dz","v"],"i":["ı","."],"j":["ȷ","."],"lj":["lȷ","."],"nj":["nȷ","."]};
+const rBaseL=l=>RMARKL[l]?RMARKL[l][0]:l,rMarkL=l=>RMARKL[l]?RMARKL[l][1]:"";
+const RBASESL=[...new Set(L0.map(l=>rBaseL(l[1])))];
+function bodyStrokesL(b){let out=[],dx=0;for(const ch of b){const key=ch==="ı"?"i":ch==="ȷ"?"j":ch,g=GL[key],st=ch==="ı"||ch==="ȷ"?[g[1]]:g.slice(1);out.push(...st.map(s=>shift(s,dx)));dx+=g[0]+18}return out}
+const RTPLL={},LT={t:.29,t2:.33,m:1.08},TSM={};
+function tplSmall(b){if(b in TSM)return TSM[b];const st=bodyStrokesL(b),A=rBox(st.flat()),H=Math.max(A.w,A.h);return TSM[b]=st.some(x=>{const q=rBox(x);return Math.hypot(q.w,q.h)<.36*H})}
+function rBodyL(b){return RTPLL[b]||(RTPLL[b]=rPick(rNorm(rDensify(bodyStrokesL(b),1.2)),200))}
+function rSplitL(strokes,wantBar){
+  const all=rBox(strokes.flat()),H=Math.max(all.w,all.h)||1,marks=[],big=[],small=[];
+  strokes.forEach(s=>{const b=rBox(s),d=Math.hypot(b.w,b.h);if(d<.13*H)marks.push({t:"dot",s,b});else if(d<.36*H)small.push({s,b});else big.push(s)});
+  if(!big.length)return{body:strokes,marks:[]};
+  const bb=rBox(big.flat()),rest=[...big],bp=rDensify(big,3);let extra=0;
+  small.forEach(m=>{const b=m.b,cy=(b.y0+b.y1)/2;
+    let under=1e9;for(const [x,y] of bp)if(x>=b.x0-.08*H&&x<=b.x1+.08*H&&y<under)under=y;
+    if(b.y1<under-.02*H&&b.h<.5*bb.h)marks.push({t:"up",s:m.s,b});
+    else if(b.w>1.6*Math.max(b.h,1)&&cy<bb.y0+.30*bb.h)marks.push({t:"bar",s:m.s,b});
+    else{rest.push(m.s);extra++}});
+  return{body:rest,marks,extra};
+}
+function rMarkTypeL(m){const dots=m.filter(x=>x.t==="dot"),up=m.filter(x=>x.t==="up"),bar=m.filter(x=>x.t==="bar");
+  if(bar.length&&!up.length)return "-";if(up.length)return rUp(up);if(dots.length)return ".";return ""}
+function recognizeL(strokes,target){
+  strokes=strokes.filter(s=>s.length);
+  if(rDensify(strokes,2).length<4)return{ok:false};
+  const tb=rBaseL(target),sp=rSplitL(strokes,true);
+  if(!sp.body.length)return{ok:false};
+  const U=rPick(rNorm(rDensify(sp.body,2)),200);
+  const sc=RBASESL.map(b=>[b,rDist(U,rBodyL(b))]).sort((a,b)=>a[1]-b[1]);
+  const t=sc.find(x=>x[0]===tb)[1],best=sc[0],mk=rMarkTypeL(sp.marks);
+  const bodyOk=t<=(tb.length>1?LT.t2:LT.t)&&(best[0]===tb||t<=best[1]*LT.m)&&!(sp.extra&&!tplSmall(tb));
+  return{ok:bodyOk&&mk===rMarkL(target),score:t,best:best[0],mark:mk};
+}
+window.__rec=recognize;window.__recL=recognizeL;
 
 /* ================= quick games ================= */
 let mode="",target=-1,locked=false;
@@ -1203,7 +1360,7 @@ function stopBal(){clearInterval(BL.timer);BL.timer=0;document.querySelectorAll(
 function newTarget(){
   const t=pickLetter(BL.t);
   BL.t=t;BL.pool=pickOthers(t,level()).filter(x=>x!==t);BL.hits=0;BL.busy=false;
-  const b=$("bTarget");b.textContent=L[t][0];b.style.background=col(t);
+  const b=$("bTarget");b.textContent=L[t][CASE()];b.style.background=col(t);
   $("bProg").innerHTML=Array(GOAL).fill("<i></i>").join("");
   seq(["q5","l"+t]);
 }
@@ -1212,7 +1369,7 @@ function spawn(){
   if(document.querySelectorAll("#sky .balloon:not(.boom)").length>=7)return;
   const i=Math.random()<.45||!BL.pool.length?BL.t:BL.pool[rnd(BL.pool.length)];
   const b=document.createElement("button");
-  b.className="balloon";b.dataset.i=i;b.textContent=L[i][0];
+  b.className="balloon";b.dataset.i=i;b.textContent=L[i][CASE()];
   b.style.background=C[rnd(C.length)];
   b.style.left=(4+Math.random()*78)+"%";b.style.animationDuration=(8+Math.random()*3)+"s";
   b.addEventListener("animationend",()=>b.remove());
@@ -1439,137 +1596,308 @@ $("pSave").onclick=()=>{
   img.src="data:image/svg+xml;charset=utf-8,"+encodeURIComponent(xml);
 };
 
-/* ================= the map ================= */
-function mapLayout(){
-  const o=ORD(),nodes=[];let x=110;
+/* ================= the map: three regions (ABC, abc, Riječi) ================= */
+function mapLayout(r){
+  const nodes=[];let x=110;
+  if(r==="words"){WORDS.forEach((w,k)=>{nodes.push({t:"word",k,x,y:50+22*Math.sin(k*1.1)});x+=180});nodes.push({t:"soon",x:x+10,y:50});return{nodes,w:x+190}}
+  const o=ORD();
   for(let k=0;k<o.length;k++){
     nodes.push({t:"isl",k,i:o[k],x,y:50+24*Math.sin(k*0.9)});x+=128;
     if(k%5===4){nodes.push({t:"castle",g:groupOf(k),x,y:50+24*Math.sin(k*0.9+0.45)});x+=104;nodes.push({t:"bridge",g:groupOf(k),x:x-52,y:50});x+=40}
   }
-  nodes.push({t:"region",x:x+60,y:50});
-  return{nodes,w:x+220};
+  nodes.push({t:"final",x:x+30,y:50});
+  return{nodes,w:x+200};
 }
+function renderTabs(){
+  const t=[["cap","ABC","Velika slova"]];if(SPLIT())t.push(["low","abc","Mala slova"]);t.push(["words","📖","Riječi"]);
+  const r=REG();
+  $("rTabs").innerHTML=t.map(([k,ic,nm])=>{const lk=k==="low"&&!lowOpen();return `<button data-reg="${k}" class="${r===k?"sel":""}${lk?" locked":""}"><b>${ic}</b>${nm}${lk?" 🔒":""}</button>`}).join("");
+}
+$("rTabs").addEventListener("click",e=>{const b=e.target.closest("[data-reg]");if(!b)return;MAP.reg=b.dataset.reg;saveMap();sfx("flip");renderMap();
+  if(MAP.reg==="low"&&!lowOpen())toast("🔒","Mala slova se otvaraju kad završiš sva velika slova!")});
 function renderMap(){
-  const {nodes,w}=mapLayout(),h=$("seain").clientHeight||460,cur=curIsland();
+  renderTabs();
+  const r=REG(),c=CH(r),{nodes,w}=mapLayout(r),h=$("seain").clientHeight||460,cur=curIsland(r),ci=r==="low"?1:0;
   const Y=y=>y/100*h;let path="",html="";
   nodes.filter(n=>n.t!=="bridge").forEach((n,j)=>{path+=(j?" L":"M")+n.x+","+Y(n.y)});
   html+=`<svg width="${w}" viewBox="0 0 ${w} ${h}"><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/></svg>`;
   for(let k=0;k<w/170;k++)html+=`<span class="wave" style="left:${k*170+40}px;top:${(k%3)*30+8}%">〰️</span>`;
-  let tokenAt=null;
+  let tokenAt=null,curWord=-1;
   nodes.forEach(n=>{
     const st=`left:${n.x}px;top:${Y(n.y)}px`;
     if(n.t==="isl"){
-      const s=islandState(n.k),l=L[n.i];
+      const s=islandState(n.k,r),l=L[n.i];
       if(n.k===cur)tokenAt=[n.x,Y(n.y)];
-      const inner=s==="lock"?"🔒":s==="moon"?"🌙":l[0];
-      const stars=MAP.done[n.i]?"⭐⭐⭐":(MAP.st[n.i]||[]).map(x=>x?"⭐":"").join("");
-      html+=`<button class="isl ${s}${n.k===cur&&s==="open"?" cur":""}" data-isl="${n.k}" style="${st}" aria-label="Ostrvo ${l[0]}"><b style="background:${col(n.i)}">${inner}</b><small>${stars}</small></button>`;
+      const inner=s==="lock"?"🔒":s==="moon"?"🌙":l[ci];
+      const stars=c.done[n.i]?"⭐⭐⭐":(c.st[n.i]||[]).map(x=>x?"⭐":"").join("");
+      html+=`<button class="isl ${s}${n.k===cur&&s==="open"?" cur":""}" data-isl="${n.k}" style="${st}" aria-label="Ostrvo ${l[ci]}"><b style="background:${col(n.i)}">${inner}</b><small>${stars}</small></button>`;
     }else if(n.t==="castle"){
-      const o=ORD(),ready=o.slice(n.g*5,n.g*5+5).every(i=>MAP.done[i]);
-      html+=`<button class="isl castle${ready||MAP.castle[n.g]?"":" lock"}${ready&&!MAP.castle[n.g]?" cur":""}" data-castle="${n.g}" style="${st}" aria-label="Dvorac">${MAP.castle[n.g]?"🏰":"🏯"}<small>${MAP.castle[n.g]?"🚩":""}</small></button>`;
-      if(ready&&!MAP.castle[n.g]&&cur<0||ready&&!MAP.castle[n.g]&&groupOf(cur)>n.g)tokenAt=[n.x,Y(n.y)];
-    }else if(n.t==="bridge"){html+=`<span class="bridge" style="${st}">${MAP.castle[n.g]?"🌉":"🚧"}</span>`}
-    else html+=`<button class="isl region" style="${st}" data-region="1">📖<br>Riječi<br><small style="position:static">uskoro</small></button>`;
+      const ready=ORD().slice(n.g*5,n.g*5+5).every(i=>c.done[i]),pass=c.castle[n.g];
+      html+=`<button class="isl castle${ready||pass?"":" lock"}${ready&&!pass?" cur":""}" data-castle="${n.g}" style="${st}" aria-label="Dvorac">${pass?"🏰":"🏯"}<small>${pass?"🚩":""}</small></button>`;
+      if(ready&&!pass&&(cur<0||groupOf(cur)>n.g)&&!tokenAt)tokenAt=[n.x,Y(n.y)];
+    }else if(n.t==="bridge"){html+=`<span class="bridge" style="${st}">${c.castle[n.g]?"🌉":"🚧"}</span>`}
+    else if(n.t==="final"){html+=`<button class="isl final${MAP.fin[r]?"":" cur"}" data-final="1" style="${st}" aria-label="Završni ispit">👑<small>${MAP.fin[r]?"🏆":"ispit"}</small></button>`;
+      if(!tokenAt&&cur<0)tokenAt=[n.x,Y(n.y)]}
+    else if(n.t==="word"){const s=wordState(n.k),wd=WORDS[n.k];
+      if(curWord<0&&s!=="done"){curWord=n.k;tokenAt=[n.x,Y(n.y)]}
+      const stars=MAP.wd.done[n.k]?"⭐⭐⭐":(MAP.wd.st[n.k]||[]).map(x=>x?"⭐":"").join("");
+      html+=`<button class="isl word ${s==="done"?"done":s==="open"?"open":"lock"}${curWord===n.k&&s==="open"?" cur":""}" data-word="${n.k}" style="${st}" aria-label="Riječ ${wd.w}"><b>${s==="open"||s==="done"?wd.w:"🔒 "+wd.w}</b><small>${stars}</small></button>`}
+    else html+=`<button class="isl region" style="${st}" data-soon="1">📖<br>Još riječi<br><small style="position:static">uskoro</small></button>`;
   });
-  if(!tokenAt){const c=nodes.find(n=>n.t==="castle"&&!MAP.castle[n.g]&&ORD().slice(n.g*5,n.g*5+5).every(i=>MAP.done[i]));if(c)tokenAt=[c.x,Y(c.y)];else{const r=nodes[nodes.length-1];tokenAt=[r.x,Y(r.y)]}}
+  if(!tokenAt){const n=nodes[nodes.length-1];tokenAt=[n.x,Y(n.y)]}
   html+=`<span class="token" style="left:${tokenAt[0]}px;top:${tokenAt[1]}px">${buddyHTML()}</span>`;
   $("seain").style.width=w+"px";$("seain").innerHTML=html;
   const sea=$("sea");sea.style.scrollBehavior="auto";sea.scrollLeft=Math.max(0,tokenAt[0]-sea.clientWidth/2);sea.style.scrollBehavior="";
-  const done=learnedSet().length,k=cur>=0?cur:-1,st=k>=0?islandState(k):"";
-  $("mapNote").textContent=st==="moon"?`🌙 Novo ostrvo te čeka sutra! Naučena slova: ${done}/30. Danas možeš ponoviti stara ostrva ili se igrati u Igraonici.`:
-    k>=0?`Sljedeće ostrvo: ${L[ORD()[k]][0]} · Naučena slova: ${done}/30`:`Bravo! Sva slova su naučena: ${done}/30 🎉`;
+  let note;
+  if(r==="words"){const n=WORDS.filter((_,k)=>MAP.wd.done[k]).length,nx=WORDS.findIndex((_,k)=>wordState(k)!=="done");
+    note=nx<0?`Bravo! Sve riječi su pročitane (${n}/${WORDS.length}). Još riječi stiže uskoro.`:wordState(nx)==="letters"?`Za riječ ${WORDS[nx].w} prvo nauči slova: ${wLetters(WORDS[nx].w).filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}.`:`Sljedeća riječ: ${WORDS[nx].w} · Pročitane riječi: ${n}/${WORDS.length}`}
+  else if(r==="low"&&!lowOpen())note="🔒 Mala slova se otvaraju kad završiš sva velika slova (ili položiš završni ispit 👑).";
+  else{const done=ORD().filter(i=>c.done[i]).length,st=cur>=0?islandState(cur,r):"",nm=r==="low"?"mala slova":"velika slova";
+    note=st==="moon"?`🌙 Novo ostrvo te čeka sutra! Naučeno: ${done}/30 (${nm}). Danas možeš ponoviti stara ostrva ili se igrati u Igraonici.`:
+      cur>=0?`Sljedeće ostrvo: ${L[ORD()[cur]][ci]} · Naučeno: ${done}/30 (${nm})`:`Bravo! Sva ${nm} su naučena: ${done}/30 🎉`}
+  $("mapNote").textContent=note;
 }
 new ResizeObserver(()=>{if(on("home"))renderMap()}).observe($("sea"));
+let ASK=null;
+function askSkip(txt,yes){ASK=yes;modal(`<div class="skipbox"><div class="mp">🏰</div><div class="mw">${txt}</div><div class="row2"><button class="ok" data-ask="1">Da, idemo! 🏰</button><button class="ok" data-ask="0" style="background:#8d99ae">Ne sada</button></div></div>`)}
+$("mbox").addEventListener("click",e=>{const b=e.target.closest("[data-ask]");if(!b)return;closeModal();const f=ASK;ASK=null;if(b.dataset.ask==="1"&&f)f()});
 $("seain").addEventListener("click",e=>{
-  const b=e.target.closest("[data-isl]"),c=e.target.closest("[data-castle]"),r=e.target.closest("[data-region]");
-  if(b){const k=+b.dataset.isl,s=islandState(k),i=ORD()[k];
-    if(s==="lock"){sfx("bad");toast("🔒","Prvo završi prethodna ostrva!");return}
+  const r=REG(),c=CH(r);
+  const b=e.target.closest("[data-isl]"),ca=e.target.closest("[data-castle]"),fi=e.target.closest("[data-final]"),wo=e.target.closest("[data-word]");
+  if(b){const k=+b.dataset.isl,s=islandState(k,r),i=ORD()[k];
+    if(s==="lock"){sfx("bad");toast("🔒",r==="low"&&!lowOpen()?"Mala slova se otvaraju kad završiš velika slova!":"Prvo završi prethodna ostrva!");return}
     if(s==="moon"){toast("🌙","Ovo ostrvo te čeka sutra!");seq(["sleep"]);return}
-    if(!MAP.started[i]){MAP.started[i]=today();saveMap()}
-    openIsland(i);return}
-  if(c){const g=+c.dataset.castle,ready=ORD().slice(g*5,g*5+5).every(i=>MAP.done[i]);
-    if(!ready){sfx("bad");toast("🏯","Dvorac se otvara kad završiš svih 5 ostrva!");return}
-    startQuiz("castle",g);return}
-  if(r){toast("📖","Riječi stižu uskoro!")}
+    if(!c.started[i]){c.started[i]=today();saveMap()}
+    openIsland(i,r);return}
+  if(ca){const g=+ca.dataset.castle,ready=ORD().slice(g*5,g*5+5).every(i=>c.done[i]);
+    if(r==="low"&&!lowOpen()){sfx("bad");toast("🔒","Mala slova se otvaraju kad završiš velika slova!");return}
+    if(ready||c.castle[g]){startExam("castle",r,g);return}
+    if(g===0||c.castle[g-1]){askSkip(`Već znate ova slova (${ORD().slice(g*5,g*5+5).map(i=>L[i][r==="low"?1:0]).join(" ")})? Položite dvorac i preskočite ova ostrva.`,()=>startExam("castle",r,g));return}
+    sfx("bad");toast("🏯","Prvo završi prethodni dvorac!");return}
+  if(fi){if(r==="low"&&!lowOpen()){sfx("bad");toast("🔒","Mala slova se otvaraju kad završiš velika slova!");return}
+    if(MAP.fin[r]){startExam("final",r);return}
+    askSkip(`Završni ispit: 12 zadataka o svim slovima, i pisanje bez pomoći. Ako ga položiš, sva ${r==="low"?"mala":"velika"} slova su završena.`,()=>startExam("final",r));return}
+  if(wo){const k=+wo.dataset.word,s=wordState(k);
+    if(s==="lock"){sfx("bad");toast("🔒","Prvo pročitaj prethodnu riječ!");return}
+    if(s==="letters"){sfx("bad");toast("🔤",`Prvo nauči slova: ${wLetters(WORDS[k].w).filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}`);return}
+    openWordIsland(k);return}
+  if(e.target.closest("[data-soon]"))toast("📖","Još riječi stiže uskoro!");
 });
 
-/* ================= one island: meet, write, play ================= */
-let ISL=-1;
-const STN=[["👀","Upoznaj slovo","#3a86ff"],["✏️","Piši slovo","#ff5d5d"],["🎮","Igraj se","#8338ec"]];
-function openIsland(i){ISL=i;MISSION=null;go("island");renderIsland();seq(["k"+i])}
+/* ================= one island: trace, write alone, game ================= */
+let ISL={kind:"letter",i:0,r:"cap"};
+const STN=[["✏️","Prati slovo","#3a86ff"],["🖍️","Napiši sam","#ff5d5d"],["🎮","Igraj se","#8338ec"]];
+const WSTN=[["👂","Čitaj","#3a86ff"],["🧩","Složi riječ","#ff5d5d"],["🔍","Pronađi riječ","#8338ec"]];
+function openIsland(i,r){ISL={kind:"letter",i,r:r||REG()};MISSION=null;go("island");renderIsland();seq(["k"+i])}
+function openWordIsland(k){ISL={kind:"word",k};MISSION=null;go("island");renderIsland();seq(wordClips(k))}
+function islandCase(){return ISL.r==="low"?1:0}
 function renderIsland(){
-  const i=ISL,l=L[i],st=MAP.st[i]||[false,false,false],next=st.indexOf(false);
-  $("iTitle").textContent="Ostrvo "+l[0];
-  $("iLetter").style.background=col(i);$("iLetter").innerHTML=`${l[0]}<small>${l[1]}</small>`;$("iPic").innerHTML=picH(i);
-  $("iMsg").textContent=MAP.done[i]?"Ostrvo je završeno! Možeš ga igrati ponovo.":next===0?"Hajde da upoznamo novo slovo!":"Bravo! Idemo dalje!";
-  $("stations").innerHTML=STN.map((s,k)=>`<button class="stn${st[k]?" done":""}${k===next?" next":""}" data-stn="${k}" style="background:${s[2]}" ${!MAP.done[i]&&k>next&&next>=0?"disabled":""}><b>${st[k]?"✅":s[0]}</b>${s[1]}</button>`).join("");
+  let st,done,stn,title;
+  if(ISL.kind==="word"){const k=ISL.k,wd=WORDS[k];st=MAP.wd.st[k]||[false,false,false];done=MAP.wd.done[k];stn=WSTN;title="Riječ "+wd.w;
+    $("iLetter").style.background="#fff";$("iLetter").style.color="var(--ink)";$("iLetter").innerHTML=`<span style="font-size:.55em;letter-spacing:4px">${wd.w}</span>`;$("iPic").innerHTML=wordPic(k)}
+  else{const i=ISL.i,l=L[i],c=CH(ISL.r);st=c.st[i]||[false,false,false];done=c.done[i];stn=STN;
+    const ci=islandCase();title=(ISL.r==="low"?"Ostrvo malog slova ":"Ostrvo ")+l[ci];
+    $("iLetter").style.background=col(i);$("iLetter").style.color="";
+    $("iLetter").innerHTML=!SPLIT()?`${l[0]}<small>${l[1]}</small>`:`${l[ci]}`;$("iPic").innerHTML=picH(i)}
+  const next=st.indexOf(false);
+  $("iTitle").textContent=title;
+  $("iMsg").textContent=done?"Ostrvo je završeno! Možeš ga igrati ponovo.":next===0?(ISL.kind==="word"?"Hajde da pročitamo riječ!":"Hajde da naučimo novo slovo!"):"Bravo! Idemo dalje!";
+  $("stations").innerHTML=stn.map((s,k)=>`<button class="stn${st[k]?" done":""}${k===next?" next":""}" data-stn="${k}" style="background:${s[2]}" ${!done&&k>next&&next>=0?"disabled":""}><b>${st[k]?"✅":s[0]}</b>${s[1]}</button>`).join("");
 }
-$("iLetter").onclick=()=>seq(["k"+ISL]);$("iWord").onclick=()=>seq(["k"+ISL]);
+$("iLetter").onclick=()=>seq(ISL.kind==="word"?[...wLetters(WORDS[ISL.k].w).map(i=>"l"+i),...wordClips(ISL.k)]:["k"+ISL.i]);
+$("iWord").onclick=()=>seq(ISL.kind==="word"?wordClips(ISL.k):["k"+ISL.i]);
+function nextGame(){
+  const all=["bal","hunt","pairs","paint"],last=MAP.lastG||[];
+  const fresh=all.filter(g=>!last.includes(g)),pick=(fresh.length?fresh:all)[rnd((fresh.length?fresh:all).length)];
+  MAP.lastG=[pick,...last.filter(g=>g!==pick)].slice(0,3);saveMap();return pick;
+}
 $("stations").addEventListener("click",e=>{
-  const b=e.target.closest("[data-stn]");if(!b||b.disabled)return;const k=+b.dataset.stn,i=ISL;
-  MISSION={i,st:k,n:0};
-  if(k===0){openLetter(i);seq(["k"+i]);$("lNav").hidden=true;$("lMission").hidden=false}
-  else if(k===1)openTrace(i,true,false);
-  else{const gm=["bal","feed","g2","paint"][rnd(4)];if(gm==="paint"){go("paint");newPaint();return}
-    if(gm==="bal"){go("bal");startBal()}else if(gm==="feed"){go("feed");newFeed()}else{mode="g2";go("game");round()}}
+  const b=e.target.closest("[data-stn]");if(!b||b.disabled)return;const k=+b.dataset.stn;
+  if(ISL.kind==="word"){MISSION={w:ISL.k,st:k,word:true};go("wordv");wordStation(ISL.k,k);return}
+  const i=ISL.i,low=ISL.r==="low";
+  MISSION={i,st:k,n:0,r:ISL.r};
+  if(k===0)openTrace(i,true,low);
+  else if(k===1){go("write");newWrite(i,low)}
+  else{const gm=nextGame();
+    if(gm==="paint"){go("paint");newPaint()}
+    else if(gm==="hunt"){go("hunt");newHunt()}
+    else if(gm==="pairs"){go("pairs");newPairs()}
+    else{go("bal");startBal()}}
 });
-$("lDone").onclick=()=>{if(MISSION&&MISSION.st===0){right(MISSION.i);missionDone()}};
+$("lDone").onclick=()=>{};
 async function missionDone(){
   const m=MISSION;if(!m)return;MISSION=null;
-  const st=MAP.st[m.i]||(MAP.st[m.i]=[false,false,false]);st[m.st]=true;
-  const finished=st.every(Boolean)&&!MAP.done[m.i];
-  if(finished)MAP.done[m.i]=true;
-  saveMap();ISL=m.i;go("island");renderIsland();
-  if(finished){sfx("fanfare");rain(["⭐","🏝️","🎉",L[m.i][0]]);toast("🏝️",`Ostrvo ${L[m.i][0]} je završeno!`);await seq(["win"]);await wait(600);if(on("island")&&ISL===m.i)go("home")}
+  if(m.word){
+    const st=MAP.wd.st[m.w]||(MAP.wd.st[m.w]=[false,false,false]);st[m.st]=true;
+    const finished=st.every(Boolean)&&!MAP.wd.done[m.w];if(finished)MAP.wd.done[m.w]=true;
+    saveMap();ISL={kind:"word",k:m.w};go("island");renderIsland();
+    if(finished){sfx("fanfare");rain(["⭐","📖","🎉"]);toast("📖",`Riječ ${WORDS[m.w].w} je pročitana!`);await seq(["win"]);await wait(600);if(on("island"))go("home")}
+    else{sfx("good");rain(["⭐"])}
+    return}
+  const c=CH(m.r);
+  const st=c.st[m.i]||(c.st[m.i]=[false,false,false]);st[m.st]=true;
+  const finished=st.every(Boolean)&&!c.done[m.i];
+  if(finished)c.done[m.i]=true;
+  saveMap();ISL={kind:"letter",i:m.i,r:m.r};go("island");renderIsland();
+  const ch=L[m.i][m.r==="low"?1:0];
+  if(finished){sfx("fanfare");rain(["⭐","🏝️","🎉",ch]);toast("🏝️",`Ostrvo ${ch} je završeno!`);await seq(["win"]);await wait(600);if(on("island"))go("home")}
   else{sfx("good");rain(["⭐"])}
 }
 
-/* ================= castle quiz and daily warm-up ================= */
+/* ================= word stations: read, build, find ================= */
+let WV=null;
+function wordStation(k,st){
+  const wd=WORDS[k],ls=wLetters(wd.w);WV={k,st,ls,pos:0,lock:false};
+  $("wvTitle").textContent=WSTN[st][1]+": "+wd.w;
+  if(st===0){
+    $("wvBody").innerHTML=`<p class="hint" style="margin:6px 0">Dodirni slova jedno po jedno.</p><div class="wtiles" id="wvT">${ls.map((i,n)=>`<button class="wtile${n===0?" next":""}" data-n="${n}" style="background:${col(i)}">${L[i][0]}</button>`).join("")}</div><div id="wvPic" style="visibility:hidden"><span class="wpic">${wordPic(k)}</span></div>`;
+    seq(["l"+ls[0]]);
+  }else if(st===1){
+    const extra=pickOthers(ls[0],3).filter(x=>!ls.includes(x)).slice(0,ls.length>3?1:2);
+    const tiles=shuffle([...ls.map((i,n)=>({i,n})),...extra.map(i=>({i,n:-1}))]);
+    $("wvBody").innerHTML=`<span class="wpic" style="font-size:min(24vw,120px)">${wordPic(k)}</span><div class="wtiles">${ls.map((_,n)=>`<div class="wslot" id="ws${n}"></div>`).join("")}</div><div class="wtiles" id="wvB">${tiles.map((t,x)=>`<button class="wtile" data-li="${t.i}" style="background:${col(t.i+x)}">${L[t.i][0]}</button>`).join("")}</div>`;
+    seq(wordClips(k).length?wordClips(k):["l"+ls[0]]);
+  }else{
+    const others=shuffle(WORDS.map((_,x)=>x).filter(x=>x!==k)).slice(0,2),opts=shuffle([k,...others]);
+    $("wvBody").innerHTML=`<p class="hint" style="margin:6px 0">Koja riječ ide uz sliku?</p><span class="wpic">${wordPic(k)}</span><div class="wopts" id="wvO">${opts.map(x=>`<button data-wo="${x}">${WORDS[x].w}</button>`).join("")}</div>`;
+    seq(wordClips(k));
+  }
+}
+$("wvBody").addEventListener("click",async e=>{
+  if(!WV||WV.lock)return;
+  if(WV.st===0){const b=e.target.closest(".wtile");if(!b)return;const n=+b.dataset.n;
+    if(n!==WV.pos){sfx("bad");return}
+    b.classList.remove("next");b.classList.add("read");sfx("pop");WV.pos++;
+    const nx=$("wvT").querySelector(`[data-n="${WV.pos}"]`);if(nx)nx.classList.add("next");
+    if(WV.pos<WV.ls.length){seq(["l"+WV.ls[n]]);return}
+    WV.lock=true;await seq(["l"+WV.ls[n]]);$("wvPic").style.visibility="visible";
+    await seq([...WV.ls.map(i=>"l"+i),...wordClips(WV.k)]);right();await seq([praise()]);if(on("wordv")&&MISSION)missionDone();return}
+  if(WV.st===1){const b=e.target.closest("#wvB .wtile");if(!b||b.disabled)return;const li=+b.dataset.li;
+    if(li!==WV.ls[WV.pos]){b.classList.remove("no");void b.offsetWidth;b.classList.add("no");sfx("bad");streak=0;return}
+    const slot=$("ws"+WV.pos);slot.textContent=L[li][0];slot.style.background=col(li);slot.style.color="#fff";slot.style.borderStyle="solid";
+    b.disabled=true;b.style.visibility="hidden";sfx("pop");WV.pos++;
+    if(WV.pos<WV.ls.length){seq(["l"+li]);return}
+    WV.lock=true;await seq(["l"+li]);await seq([...WV.ls.map(i=>"l"+i),...wordClips(WV.k)]);right();await seq([praise()]);if(on("wordv")&&MISSION)missionDone();return}
+  const b=e.target.closest("[data-wo]");if(!b)return;
+  if(+b.dataset.wo===WV.k){WV.lock=true;b.classList.add("good");right();await seq([praise(),...wordClips(WV.k)]);if(on("wordv")&&MISSION)missionDone()}
+  else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");wrong();seq(["no"])}
+});
+
+/* ================= game: find all the letters ================= */
+let HU=null;
+function huntDistractors(t,ci,n){
+  const look={0:{"A":"AVMN","B":"BPRD","C":"CČĆOG","Č":"ČCĆ","Ć":"ĆCČ","D":"DĐOB","Đ":"ĐD","E":"EFL","F":"FEP","G":"GCO","H":"HNK","I":"ILJT","J":"JIU","K":"KHX","L":"LIE","M":"MNA","N":"NMH","O":"OCQ","P":"PRB","R":"RPB","S":"SŠZ","Š":"ŠS","T":"TIJ","U":"UVJ","V":"VUA","Z":"ZŽS","Ž":"ŽZ"},1:{"a":"aoe","b":"bdp","c":"cčćo","č":"čcć","ć":"ćcč","d":"dbđ","đ":"đd","e":"eoc","g":"gpj","h":"hnk","i":"ijl","j":"jig","l":"lit","m":"mnu","n":"nmuh","o":"oace","p":"pbd","r":"rnv","s":"šsz","š":"šs","t":"tlf","u":"unv","v":"vuy","z":"zžs","ž":"žz"}};
+  const sim=(look[ci][L[t][ci]]||"").split("").map(ch=>L.findIndex(l=>l[ci]===ch)).filter(x=>x>=0&&x!==t);
+  const pl=pool(8).filter(x=>x!==t),out=[];
+  for(let k=0;k<n;k++){const usesim=sim.length&&Math.random()<.45;out.push(usesim?sim[rnd(sim.length)]:pl[rnd(pl.length)])}
+  return out;
+}
+function newHunt(){
+  const t=pickLetter(HU&&HU.t),ci=MISSION?CASE():rnd(2),N=16,T=5;
+  const cells=shuffle([...Array(T).fill(t),...huntDistractors(t,ci,N-T)]);
+  HU={t,ci,found:0,T,busy:false};
+  $("hT").innerHTML=`<span>Pronađi sva slova</span><b style="color:${col(t)}">${L[t][ci]}</b><span>🔊</span>`;
+  $("hGrid").innerHTML=cells.map((x,k)=>`<button data-i="${x}" style="background:${col(x+k*7)}">${L[x][ci]}</button>`).join("");
+  seq(["q2","l"+t]);
+}
+$("hT").onclick=()=>{if(HU)seq(["l"+HU.t])};
+$("hGrid").addEventListener("pointerdown",async e=>{
+  const b=e.target.closest("button");if(!b||!HU||HU.busy||b.classList.contains("got"))return;e.preventDefault();
+  if(+b.dataset.i===HU.t){b.classList.add("got");sfx("pop");HU.found++;
+    if(HU.found<HU.T){seq(["l"+HU.t]);return}
+    HU.busy=true;right(HU.t);rain(["🔎","⭐","✨"]);await seq([praise(),"k"+HU.t]);
+    if(MISSION&&on("hunt")){missionDone();return}if(on("hunt"))newHunt()}
+  else{b.classList.remove("no");void b.offsetWidth;b.classList.add("no");sfx("bad");streak=0;track(HU.t,false)}
+});
+
+/* ================= game: capital and small pairs ================= */
+let PR=null;
+function newPairs(){
+  const t=pickLetter(PR&&PR.t),others=shuffle(pool(8).filter(x=>x!==t)).slice(0,5),set=[t,...others];
+  const cards=shuffle(set.flatMap(i=>[{i,c:0},{i,c:1}]));
+  PR={t,open:[],left:set.length,lock:false};
+  $("pGrid").innerHTML=cards.map((c,k)=>`<button class="pcard" data-i="${c.i}" data-k="${k}"><span style="color:${col(c.i)}">${L[c.i][c.c]}</span></button>`).join("");
+  seq(["mem"]);
+}
+$("pGrid").addEventListener("click",async e=>{
+  const b=e.target.closest(".pcard");if(!b||!PR||PR.lock||b.classList.contains("up")||b.classList.contains("ok"))return;
+  b.classList.add("up");sfx("flip");seq(["l"+b.dataset.i]);PR.open.push(b);
+  if(PR.open.length<2)return;
+  const [a,c]=PR.open;PR.open=[];PR.lock=true;
+  if(a.dataset.i===c.dataset.i){await wait(350);a.classList.add("ok");c.classList.add("ok");sfx("good");PR.left--;PR.lock=false;
+    if(PR.left===0){PR.lock=true;right(PR.t);rain(["🎴","⭐","✨"]);await seq([praise()]);if(MISSION&&on("pairs")){missionDone();return}if(on("pairs"))newPairs()}}
+  else{await wait(1000);a.classList.remove("up");c.classList.remove("up");sfx("flip");PR.lock=false;streak=0}
+});
+
+/* ================= castles, final exam and daily warm-up ================= */
 let QZ=null;
-function quizQuestion(letters){
-  const t=letters[rnd(letters.length)],type=rnd(4),n=Math.min(3,Math.max(2,letters.length));
-  const opts=(()=>{const s=new Set([t]);let g=0;while(s.size<n&&g++<200){const o=g<100?letters[rnd(letters.length)]:pool(n)[rnd(pool(n).length)];if(type!==1||L[o][2][0].toLowerCase()!==L[t][2][0].toLowerCase())s.add(o)}return shuffle([...s])})();
-  if(type===0)return{t,pic:picH(t),q:"Kojim slovom počinje?",say:["q1","w"+t],opts,show:o=>L[o][0],html:true};
-  if(type===1)return{t,pic:`<span style="color:${col(t)};font-weight:700">${L[t][0]}</span>`,q:"Koja slika počinje ovim slovom?",say:["q4","l"+t],opts,show:o=>picH(o),html:true};
-  if(type===2)return{t,pic:`<span style="color:${col(t)};font-weight:700">${L[t][0]}</span>`,q:"Pronađi isto slovo!",say:["q2"],opts,show:o=>L[o][0],html:true};
-  return{t,pic:`<span style="color:${col(t)};font-weight:700">${L[t][0]}</span>`,q:"Pronađi malo slovo!",say:["q2","l"+t],opts,show:o=>L[o][1],html:true};
+function examPlan(kind,r,g){
+  const o=ORD(),low=r==="low";let letters,plan;
+  if(kind==="castle"){letters=o.slice(g*5,g*5+5);plan=["write","sound","first","case","write","sound","pic","first"]}
+  else if(kind==="final"){letters=shuffle(o.slice()).slice(0,12);plan=["write","sound","first","case","pic","write","sound","first","case","write","sound","first"]}
+  else{const ln=learnedSet();letters=[];for(let k=0;k<3;k++){let tot=0;const w=ln.map(i=>{const x=weight(i);tot+=x;return x});let q=Math.random()*tot,pk=ln[0];for(let j=0;j<ln.length;j++){q-=w[j];if(q<=0){pk=ln[j];break}}letters.push(pk)}plan=["sound","first","case"]}
+  const ls=shuffle(letters.slice());
+  return shuffle(plan.slice()).map((type,k)=>({type,i:ls[k%ls.length],low}));
 }
-function startQuiz(kind,g){
-  const o=ORD();let letters;
-  if(kind==="castle")letters=o.slice(g*5,g*5+5);
-  else{const ln=learnedSet();letters=[];for(let k=0;k<3;k++){let tot=0;const w=ln.map(i=>{const x=weight(i);tot+=x;return x});let r=Math.random()*tot,pick=ln[0];for(let j=0;j<ln.length;j++){r-=w[j];if(r<=0){pick=ln[j];break}}letters.push(pick)}}
-  QZ={kind,g,letters,n:kind==="castle"?5:3,k:0,right:0,lock:false,pool:kind==="castle"?letters:learnedSet()};
-  $("qzTitle").textContent=kind==="castle"?"🏰 Dvorac":"⛵ Jutarnje zagrijavanje";
-  $("qzProg").innerHTML=Array(QZ.n).fill("<i></i>").join("");
-  go("quiz");nextQ();
+function startExam(kind,r,g){
+  QZ={kind,r,g,tasks:examPlan(kind,r,g),k:0,right:0,lock:false};
+  QZ.need=kind==="castle"?7:kind==="final"?10:0;
+  $("qzTitle").textContent=kind==="castle"?"🏰 Dvorac":kind==="final"?"👑 Završni ispit":"⛵ Jutarnje zagrijavanje";
+  $("qzProg").innerHTML=QZ.tasks.map(()=>"<i></i>").join("");
+  go("quiz");nextTask();
 }
-function nextQ(){
-  const q=quizQuestion(QZ.kind==="castle"?QZ.letters:[QZ.letters[QZ.k]].concat(QZ.pool.filter(x=>x!==QZ.letters[QZ.k])).slice(0,Math.max(3,QZ.pool.length)));
-  if(QZ.kind!=="castle"){q.t=QZ.letters[QZ.k]}
-  QZ.q=q;QZ.lock=false;
-  const qq=q.t===QZ.letters[QZ.k]||QZ.kind==="castle"?q:quizQuestion([QZ.letters[QZ.k]]);
-  $("qzPic").innerHTML=q.html?q.pic:esc(q.pic);$("qzQ").textContent=q.q;
+function optsFor(t,n,ok){const s=new Set([t]);let g=0;const pl=L.map((_,i)=>i);while(s.size<n&&g++<400){const o=pl[rnd(pl.length)];if(!ok||ok(o))s.add(o)}return shuffle([...s])}
+function nextTask(){
+  const t=QZ.tasks[QZ.k];QZ.lock=false;
+  if(t.type==="write"){W.exam={tries:0};go("write");$("wHelp").hidden=true;newWrite(t.i,t.low);return}
+  const i=t.i,ci=t.low?1:0,big=QZ.kind!=="warm",n=t.type==="pic"?4:big?5:4;
+  let q;
+  if(t.type==="sound")q={pic:`<span class="bigsnd">🔊</span>`,q:"Koje slovo čuješ?",say:["l"+i],opts:optsFor(i,n),show:o=>L[o][ci]};
+  else if(t.type==="first")q={pic:picH(i),q:"Kojim slovom počinje?",say:["q1","w"+i],opts:optsFor(i,n),show:o=>L[o][ci]};
+  else if(t.type==="case")q={pic:`<span style="color:${col(i)};font-weight:700">${L[i][ci]}</span>`,q:t.low?"Pronađi veliko slovo!":"Pronađi malo slovo!",say:["q2","l"+i],opts:optsFor(i,n),show:o=>L[o][1-ci]};
+  else q={pic:`<span style="color:${col(i)};font-weight:700">${L[i][ci]}</span>`,q:"Koja slika počinje ovim slovom?",say:["q4","l"+i],opts:optsFor(i,n),show:o=>picH(o)};
+  q.t=i;QZ.q=q;
+  $("qzPic").innerHTML=q.pic;$("qzQ").textContent=q.q;
   $("qzOpts").style.setProperty("--n",q.opts.length);
   $("qzOpts").innerHTML=q.opts.map((o,k)=>`<button class="opt" data-i="${o}" style="background:${col(o+k+3)}">${q.show(o)}</button>`).join("");
   seq(q.say);
 }
 $("qzAsk").onclick=()=>{if(QZ&&QZ.q)seq(QZ.q.say)};
+function examAnswer(ok){
+  W.exam=null;$("wHelp").hidden=false;
+  if(!QZ){go("home");return}
+  go("quiz");examResult(ok,QZ.tasks[QZ.k].i);
+}
+async function examResult(ok,i){
+  const dots=$("qzProg").querySelectorAll("i");
+  if(ok){QZ.right++;dots[QZ.k].classList.add("on")}else dots[QZ.k].style.background="#ffb3b3";
+  QZ.k++;if(QZ.k<QZ.tasks.length){nextTask();return}
+  await finishExam();
+}
 $("qzOpts").addEventListener("click",async e=>{
-  const b=e.target.closest(".opt");if(!b||!QZ||QZ.lock)return;QZ.lock=true;
-  const ok=+b.dataset.i===QZ.q.t,dots=$("qzProg").querySelectorAll("i");
-  if(ok){b.classList.add("good");right(QZ.q.t);QZ.right++;dots[QZ.k].classList.add("on")}
-  else{b.classList.add("bad");wrong(QZ.q.t);const r=$("qzOpts").querySelector(`[data-i="${QZ.q.t}"]`);if(r)r.classList.add("good");dots[QZ.k].style.background="#ffb3b3"}
+  const b=e.target.closest(".opt");if(!b||!QZ||QZ.lock||!QZ.q)return;QZ.lock=true;
+  const ok=+b.dataset.i===QZ.q.t;
+  if(ok){b.classList.add("good");right(QZ.q.t)}
+  else{b.classList.add("bad");wrong(QZ.q.t);const r=$("qzOpts").querySelector(`[data-i="${QZ.q.t}"]`);if(r)r.classList.add("good")}
   await seq(ok?[praise()]:["no"]);if(!on("quiz"))return;
-  QZ.k++;if(QZ.k<QZ.n){nextQ();return}
-  if(QZ.kind==="castle"){
-    if(QZ.right>=4){MAP.castle[QZ.g]=true;saveMap();sfx("fanfare");rain(["🏰","🌉","🎉","⭐"]);
-      const left=STICK.filter(s=>!owned.includes(s));if(left.length){const s=left[rnd(left.length)];owned.push(s);sv("slova-stickers",owned);toast(s,"Most je spušten! Poklon stiker!")}else toast("🌉","Most je spušten!");
-      await seq(["win"])}
-    else{toast("💪","Vježbajmo još malo, pa probaj ponovo!");await seq(["miss"])}
-  }else{MAP.warm=today();saveMap()}
-  if(on("quiz"))go("home");
+  examResult(ok,QZ.q.t);
 });
-function maybeWarmup(){if(MAP.warm!==today()&&learnedSet().length>=3&&!P.unlockAll){MAP.warm=today();saveMap();setTimeout(()=>{if(on("home"))startQuiz("warm")},700)}}
+async function finishExam(){
+  const q=QZ,c=CH(q.r),o=ORD();QZ=null;
+  if(q.kind==="warm"){MAP.warm=today();saveMap();if(on("quiz"))go("home");return}
+  const pass=q.right>=q.need;
+  if(pass){
+    if(q.kind==="castle"){c.castle[q.g]=true;o.slice(q.g*5,q.g*5+5).forEach(i=>{if(!c.done[i]){c.done[i]=true;c.st[i]=[true,true,true]}})}
+    else{o.forEach(i=>{c.done[i]=true;c.st[i]=[true,true,true]});for(let g=0;g<6;g++)c.castle[g]=true;MAP.fin[q.r]=true}
+    saveMap();sfx("fanfare");rain(q.kind==="final"?["👑","🏆","🎉","⭐"]:["🏰","🌉","🎉","⭐"]);
+    const left=STICK.filter(s=>!owned.includes(s));
+    if(left.length){const s=left[rnd(left.length)];owned.push(s);sv("slova-stickers",owned);toast(s,q.kind==="final"?`Položeno ${q.right}/${q.tasks.length}! Poklon stiker!`:`Most je spušten (${q.right}/${q.tasks.length})! Poklon stiker!`)}
+    else toast("🌉",`Položeno ${q.right}/${q.tasks.length}!`);
+    await seq(["win"]);
+  }else{toast("💪",`Skoro! ${q.right} od ${q.tasks.length} tačno, treba ${q.need}. Vježbaj pa probaj ponovo.`);await seq(["miss"])}
+  if(on("quiz"))go("home");
+}
+function maybeWarmup(){if(MAP.warm!==today()&&learnedSet().length>=3&&!P.unlockAll){MAP.warm=today();saveMap();setTimeout(()=>{if(on("home"))startExam("warm","cap")},700)}}
 
 /* ================= sticker album ================= */
 function renderAlbum(){
@@ -1591,6 +1919,7 @@ const GROUPS=[
   ["Slova: „A, kao auto“",L.map((_,i)=>"k"+i),true],
   ["Samo slovo (A, Be, Ce…)",L.map((_,i)=>"l"+i)],
   ["Riječi",L.map((_,i)=>"w"+i)],
+  ["Riječi s ostrva (mama, babo, nena, Alma)",["r0","r1","r2","r3"]],
   ["Brojevi",["n1","n2","n3","n4","n5","n6"]],
   ["Boje",COLORS.map((_,i)=>"f"+i)],
   ["Pitanja i uputstva",["q1","q2","q3","q4","q5","q6","q7","q8","mem","roll"]],
