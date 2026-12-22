@@ -807,7 +807,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
     <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 6.4</p>
+  <p class="ver">Moja slova · verzija 6.5</p>
 </section>
 
 <section class="v" id="par">
@@ -898,7 +898,7 @@ const NEWTXT={q9:"Koje slovo čuješ?",q10:"Pronađi sva ova slova!",q11:"Prona�
  o10:"Riječ je pročitana! Bravo!",o11:"Zlatna kartica! Znaš i malo slovo!",o12:"Otvoren je novi paket stikera!",o13:"Paket je pun! Novi pehar!",
  r0:"mama.",r1:"babo.",r2:"nena.",r3:"Alma.",r4:"dedo.",r5:"beba.",
  q20:"Spoji glasove i pročitaj slog!",q21:"Koji slog čuješ?",q22:"Složi riječ od slogova!",q23:"Složi slog koji čuješ!",o14:"Bravo! Znaš nove slogove!"};
-const EXTRA=new Set([]);
+const EXTRA=new Set(["o1", "o10", "o11", "o12", "o13", "o14", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "o9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q9", "r0", "r1", "r2", "r3", "r4", "r5", "y10_0", "y10_1", "y10_2", "y10_3", "y10_4", "y11_0", "y11_1", "y11_2", "y11_3", "y11_4", "y13_0", "y13_1", "y13_2", "y13_3", "y13_4", "y14_0", "y14_1", "y14_2", "y14_3", "y14_4", "y15_0", "y15_1", "y15_2", "y15_3", "y15_4", "y16_0", "y16_1", "y16_2", "y16_3", "y16_4", "y17_0", "y17_1", "y17_2", "y17_3", "y17_4", "y18_0", "y18_1", "y18_2", "y18_3", "y18_4", "y19_0", "y19_1", "y19_2", "y19_3", "y19_4", "y1_0", "y1_1", "y1_2", "y1_3", "y1_4", "y21_0", "y21_1", "y21_2", "y21_3", "y21_4", "y22_0", "y22_1", "y22_2", "y22_3", "y22_4", "y23_0", "y23_1", "y23_2", "y23_3", "y23_4", "y24_0", "y24_1", "y24_2", "y24_3", "y24_4", "y25_0", "y25_1", "y25_2", "y25_3", "y25_4", "y27_0", "y27_1", "y27_2", "y27_3", "y27_4", "y28_0", "y28_1", "y28_2", "y28_3", "y28_4", "y29_0", "y29_1", "y29_2", "y29_3", "y29_4", "y2_0", "y2_1", "y2_2", "y2_3", "y2_4", "y3_0", "y3_1", "y3_2", "y3_3", "y3_4", "y4_0", "y4_1", "y4_2", "y4_3", "y4_4", "y5_0", "y5_1", "y5_2", "y5_3", "y5_4", "y6_0", "y6_1", "y6_2", "y6_3", "y6_4", "y7_0", "y7_1", "y7_2", "y7_3", "y7_4", "y9_0", "y9_1", "y9_2", "y9_3", "y9_4"]);
 const X=n=>recs[n]||EXTRA.has(n)?n:null;
 function aud(n){if(recs[n])return new Audio(recs[n]);return cache[n]||(cache[n]=new Audio("a/"+n+".mp3"))}
 function hush(){tok++;if(curA){try{curA.pause()}catch(e){}curA=null}if(curRes){const r=curRes;curRes=null;r(false)}}
@@ -2233,7 +2233,7 @@ const CONS=()=>ORD().filter(i=>!VOW.includes(i));
 MAP.sy=Object.assign({done:{},st:{},castle:{}},MAP.sy||{});
 const UP=x=>x.toUpperCase();
 const SYL=(c,v)=>UP(L[c][0]+L[v][0]);
-const yClip=(c,v)=>"y"+c+"_"+v;
+const yClip=(c,v)=>"y"+c+"_"+VOW.indexOf(v);/* v = letter index of A E I O U; files use 0-4 */
 /* until the recorded syllable exists, play the two sounds one after the other */
 const sylSnd=(c,v)=>X(yClip(c,v))?[yClip(c,v)]:["l"+c,"l"+v];
 const sylIntro=c=>X(yClip(c,0))?VOW.map(v=>yClip(c,v)).filter(X):["k"+c];
