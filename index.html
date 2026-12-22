@@ -295,11 +295,12 @@ input{font:inherit}
     <div class="steps" id="wSteps"><i></i><i></i><i></i></div>
     <div class="wstep" id="wS0">
       <h1>Ko će učiti slova?</h1>
-      <p>Za roditelje: upišite ime, a drugara neka izabere dijete.</p>
+      <p>Za roditelje: ime i izbor djevojčica ili dječak koristimo u pričama o djetetu. Drugara neka izabere dijete.</p>
       <label for="wName">Ime djeteta</label>
       <input type="text" id="wName" maxlength="20" placeholder="npr. Lejla" autocomplete="off">
+      <h3>Dijete je</h3><div class="gpick" id="wGen"></div>
       <h3>Drugar</h3>
-      <div class="chars" id="wChars"></div>
+      <div class="chars" id="wChars"></div><p id="wErr" role="alert"></p>
       <div class="wrowb"><button class="btn" id="wCancel" hidden>Odustani</button><button class="btn go" id="wN0">Dalje</button></div>
     </div>
     <div class="wstep" id="wS1" hidden>
@@ -371,7 +372,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   </header>
   <div class="rtabs" id="rTabs"></div>
   <div class="mapwrap"><div class="sea" id="sea"><div class="seain" id="seain"></div></div></div>
-  <div class="maptop"><button class="playbtn" data-go="play">🎪 Igraonica</button><button class="playbtn" style="background:#1d8a99" data-go="album">📒 Stikeri</button><div class="mapnote" id="mapNote"></div></div>
+  <div class="maptop"><button class="playbtn isb" data-go="isle">🏝️ Moje ostrvo<i data-ib hidden></i></button><button class="playbtn" data-go="play">🎪 Igraonica</button><button class="playbtn" style="background:#1d8a99" data-go="album">📒 Stikeri</button><div class="mapnote" id="mapNote"></div></div>
   <button class="parent" data-gate="set">Za roditelje: postavke, glasovi i napredak</button>
 </section>
 
@@ -628,7 +629,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
       <button data-pl="1" style="background:#f2564d"><span data-me>🐰</span>Jedan igrač</button>
       <button data-pl="2" style="background:#2f7de1"><span><i data-me style="font-style:normal">🐰</i><i data-other style="font-style:normal">🐻</i></span>Dva igrača</button>
     </div>
-    <p>Baci kocku, pa tačno odgovori na pitanje da bi se pomjerio. Netačan odgovor znači da ostaješ na mjestu.</p>
+    <p>Baci kocku i odgovori na pitanje. Tačan odgovor pomjera tvog drugara naprijed.</p>
   </div>
   <div class="play" id="dplay" hidden>
     <div class="board" id="board"></div>
@@ -803,7 +804,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 #gate{z-index:40}
 </style>
 <div class="modal" id="gate"><div class="gbox" id="gBox"><h3>Samo za roditelje</h3><p id="gP">Koliko je</p><div class="q" id="gQ"></div><div class="gin" id="gIn"></div><div class="kp" id="gKp"></div><div class="row3" id="gA" hidden></div><button class="x" id="gForgot" hidden>Zaboravili ste PIN?</button><button class="x" id="gX">Odustani</button></div></div>
-<div class="sleep" id="sleep"><div><div id="sleepBuddy"></div><h2>Vrijeme je za odmor! 😴</h2><p style="font-size:22px" id="sleepTxt">Bravo, danas si puno vježbao. Vidimo se kasnije!</p><button id="sleepMore">Roditelj: još 10 minuta</button></div></div>
+<div class="sleep" id="sleep"><div><div id="sleepBuddy"></div><h2>Vrijeme je za odmor! 😴</h2><p style="font-size:22px" id="sleepTxt">Bravo! Vidimo se kasnije!</p><button id="sleepMore">Roditelj: još 10 minuta</button></div></div>
 
 <style>
 #set h2,#par h2{font-size:34px;line-height:1.1;margin:8px 0}
@@ -846,7 +847,8 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   <div class="panel"><h3>Zaključavanje za roditelje</h3><p class="lg" style="margin-top:0">Šta treba riješiti da se otvore postavke:</p><div class="segs" id="sGate"></div>
     <div id="sPinBox" hidden style="margin-top:10px"><input type="password" inputmode="numeric" maxlength="4" id="sPin" placeholder="4 broja" style="font-size:22px;padding:8px 12px;border-radius:12px;border:2px solid #ccd;width:140px"> <button class="btn" id="sPinSave" style="display:inline-block">Spremi PIN</button></div>
     <p class="lg" id="sGateMsg"></p></div>
-  <div class="panel"><h3>Ime djeteta</h3><input type="text" id="sName" maxlength="20" autocomplete="off"></div>
+  <div class="panel"><h3>Ime djeteta</h3><input type="text" id="sName" maxlength="20" autocomplete="off"><div class="gpick" id="sGen" style="margin-top:12px"></div><p class="lg">Koristi se u pričama o djetetu, npr. „Lejla je sretna“ ili „Amar je sretan“. Ime je najbolje i snimiti: Glasovi, Ime djeteta.</p></div>
+  <div class="panel"><h3>Porodica</h3><button class="btn" id="sFam">👥 Slike i glasovi porodice</button><p class="lg">Mama, babo, nena i ostali u riječima, pričama i na ostrvu. Slike ostaju samo na ovom uređaju.</p></div>
   <div class="panel"><h3>Drugar</h3><div class="chars" id="sChars"></div></div>
   <div class="panel"><h3>Boja pozadine</h3><div class="pal" id="sPal"></div></div>
   <div class="panel"><h3>Vrijeme igranja dnevno</h3><div class="segs" id="sLimit"></div><p class="lg" id="sUsed"></p></div>
@@ -858,11 +860,11 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <p class="lg">Redoslijed slova:</p><div class="segs" id="sOrder"></div>
     <p class="lg">Ostalo:</p><div class="segs"><button id="sUnlock"></button><button class="danger" id="sMapReset">Mapa ispočetka</button></div><p class="lg" id="sMapMsg"></p></div>
   <div class="panel"><h3>Zvuk</h3><div class="segs" id="sSnd"></div><p class="lg">Glas aplikacije se uvijek čuje; ovo uključuje zvučne efekte i tihu muziku u pozadini.</p></div>
-  <div class="panel"><h3>Sigurnosna kopija</h3><p class="lg" style="margin-top:0">Spremite zvjezdice, stikere, napredak, postavke i vaše snimke u jedan fajl. Fajl možete vratiti na ovom ili novom tabletu.</p>
+  <div class="panel"><h3>Sigurnosna kopija</h3><p class="lg" style="margin-top:0">Spremite zvjezdice, stikere, napredak, postavke i vaše snimke u jedan fajl. Fajl možete vratiti na ovom ili novom tabletu.</p><label style="display:flex;gap:10px;align-items:center;margin:0 0 12px;font-size:17px"><input type="checkbox" id="bkPh" style="width:26px;height:26px;accent-color:var(--ok)">Stavi i porodične slike u fajl</label>
     <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
     <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 7.0</p>
+  <p class="ver">Moja slova · verzija 8.0</p>
 </section>
 
 <section class="v" id="par">
@@ -873,6 +875,28 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   <div id="groups"></div>
 </section>
 
+<section class="v" id="isle">
+  <div id="isBow"></div>
+  <div id="isS"><div id="isP"><div id="isSky"></div><div id="isW"></div><div id="isNight"></div><div id="isGl"></div></div></div>
+  <div id="isRain"></div>
+  <div class="istop"><button class="back" data-go="home" aria-label="Mapa">🗺️ <span>Mapa</span></button><div class="sp"></div><div class="stars" data-stars>⭐ 0</div><button class="gear" id="isTidy" aria-label="Pospremi ostrvo">🧺</button><button class="gear" id="isDec" aria-label="Ukrasi">➕</button></div>
+  <div id="isEmpty" hidden>Ovo je tvoje ostrvo! Nauči prvo slovo i na njemu će nešto izrasti.</div>
+  <div id="isTrash" hidden>🗑️</div>
+  <div id="isDraw"><div class="dh"><h3>Ukrasi svoje ostrvo</h3><button class="gear" id="isDC" aria-label="Zatvori">✕</button></div><div id="isDL"></div></div>
+</section>
+<section class="v" id="fam">
+  <div class="top"><button class="back" data-go="play">← Nazad</button><p class="ttl">Ko je ovo?</p><div class="stars" data-stars>⭐ 0</div></div>
+  <div id="fgBody"></div>
+</section>
+<section class="v" id="famset">
+  <div class="top"><button class="back" data-go="set">← Postavke</button></div>
+  <h2>Porodica</h2>
+  <p style="max-width:70ch;margin:6px 0">Dodajte slike i glasove. Vaša porodica će se pojaviti u riječima, rečenicama, pričama, na ostrvu i u igri „Ko je ovo?“.</p>
+  <div class="privacy"><span>🔒</span><span>Slike i snimci ostaju samo na ovom uređaju. Aplikacija ih nikome ne šalje i ne stavlja na internet. Ako obrišete aplikaciju ili podatke preglednika, i one nestaju.</span></div>
+  <p class="hint" id="famMsg" style="text-align:left;min-height:1.4em"></p>
+  <div class="flist" id="famList"></div>
+</section>
+<div class="modal" id="crop"><div class="gbox"><h3>Namjestite lice u krug</h3><p class="gsub">Povucite sliku prstom, a klizačem je povećajte.</p><canvas id="crC" width="480" height="480"></canvas><input type="range" id="crZ" min="1" max="4" step="0.01" value="1" aria-label="Veličina"><div class="wrowb" style="justify-content:center"><button class="btn" id="crNo">Odustani</button><button class="btn go" id="crOk">Spremi sliku</button></div></div></div>
 <style id="v7">
 /* ================= 7.0 design: a picture book you can touch =================
    Rule: things a child can press are thick toy blocks; everything else is flat and quiet. */
@@ -1109,6 +1133,105 @@ button.rw{box-shadow:var(--wblock)}
 }
 @media(max-height:720px){.gear{width:52px;height:52px;font-size:28px}.playbtn{min-height:58px}.rtabs button{min-height:44px}.back,.v.fit .btn{border-radius:19px}.stars{font-size:25px;padding:0 4px}}
 @media(max-height:720px) and (max-width:600px){.gear{width:44px;height:44px;font-size:23px}.stars{font-size:19px}}
+/* ================= 8.0: island, family, hero ================= */
+.ill.fph{overflow:hidden}
+.fph{object-fit:cover;border-radius:50%;border:.045em solid #1d3557;background:#fff;box-sizing:border-box}
+.playbtn{position:relative}
+.playbtn [data-ib],.game [data-ib]{position:absolute;right:-8px;top:-10px;min-width:32px;height:32px;border-radius:16px;background:#ffc93c;color:var(--ink);font-size:19px;font-weight:800;display:grid;place-items:center;padding:0 7px 2px;animation:nudge 1.4s ease-in-out infinite}
+.game{position:relative}
+.playbtn.isb{background:#2a9d62}
+#isle.on{display:block;max-width:none;padding:0;height:100vh;height:100dvh;overflow:hidden;position:relative;background:linear-gradient(#9ad8f7,#dff4ff 62%);transition:background .8s}
+#isle.night{background:linear-gradient(#18224d,#3b4a86 62%)}
+#isle.wet{background:linear-gradient(#8fa9bd,#c6d8e3 62%)}
+.istop{position:absolute;left:0;right:0;top:0;z-index:5;display:flex;align-items:center;gap:10px;padding:clamp(8px,1.6vh,16px) clamp(10px,2vw,24px);pointer-events:none}
+.istop>*{pointer-events:auto}.istop .sp{flex:1;pointer-events:none}
+.istop .stars{background:#ffffffd9;border-radius:20px;padding:4px 14px}
+#isS{position:absolute;inset:0;overflow-x:auto;overflow-y:hidden;scrollbar-width:none;overscroll-behavior:none}#isS::-webkit-scrollbar{display:none}
+#isP{position:relative;height:100%;overflow:hidden}
+#isW{position:absolute;bottom:0;z-index:0;touch-action:pan-x}
+.ibg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
+#isCas{cursor:pointer}
+#isSky{position:absolute;left:0;right:0;top:0;z-index:2;pointer-events:none}#isSky button{pointer-events:auto}
+#isGl{position:absolute;inset:0;z-index:2;pointer-events:none}#isGl i{position:absolute;transform:translate(-50%,50%);border-radius:50%;background:radial-gradient(#ffe99ad9,#ffd86a55 45%,transparent 70%);mix-blend-mode:screen}
+#isSky button{position:absolute;background:none;padding:0;line-height:0}
+.sun{right:20%;bottom:26%;font-size:clamp(70px,13vh,130px)}
+.sun .ill{animation:sunr 26s linear infinite}@keyframes sunr{to{transform:rotate(360deg)}}
+.cl .ic{width:1em;height:1em}.cl{font-size:clamp(80px,16vh,150px);animation:drift 24s ease-in-out infinite alternate}
+.cl.a{left:12%;bottom:22%}.cl.b{left:52%;bottom:44%;font-size:clamp(60px,11vh,110px);animation-duration:32s}.cl.c{right:14%;bottom:14%;font-size:clamp(110px,22vh,210px)}
+@keyframes drift{to{transform:translateX(9vw)}}
+.wet .cl .ic path,.night .cl .ic path{fill:#8294ad}
+.tw{position:absolute;width:5px;height:5px;border-radius:50%;background:#fff;animation:tw 2.6s ease-in-out infinite}@keyframes tw{50%{opacity:.25}}
+#isNight{position:absolute;inset:0;background:#141c46;opacity:0;pointer-events:none;transition:opacity .8s;z-index:1;mix-blend-mode:multiply}
+.night #isNight{opacity:.5}
+#isRain{position:absolute;inset:0;pointer-events:none;z-index:4;overflow:hidden}
+#isRain i{position:absolute;top:-40px;width:4px;height:26px;border-radius:3px;background:#4b9fd8cc;animation:rainf .8s linear infinite}@keyframes rainf{to{transform:translateY(115vh)}}
+#isBow{position:absolute;left:50%;aspect-ratio:2/1;transform:translateX(-50%);opacity:0;transition:opacity 1.2s;pointer-events:none;background:radial-gradient(circle farthest-side at 50% 100%,transparent 0 62%,#b89cf2 62.5% 68%,#5fa0f2 68% 74%,#5fce8f 74% 80%,#ffe066 80% 86%,#ffa94d 86% 92%,#ff7b72 92% 98%,transparent 98.5%)}
+.bow #isBow{opacity:.75}
+.it{position:absolute;transform:translate(-50%,-100%);background:none;padding:0;touch-action:none;cursor:grab;-webkit-user-select:none}
+.it:not(:disabled):active{translate:none}
+.it .in{position:absolute;inset:0;transform-origin:50% 100%;display:block}
+.it svg{width:100%;height:100%;overflow:visible;display:block;pointer-events:none}
+.it .sh{position:absolute;left:14%;right:14%;bottom:-3%;height:11%;border-radius:50%;background:rgba(29,53,87,.2)}
+.it.k-fish .sh,.it.k-balloon .sh,.it.k-train .sh,.it.worn .sh,.it.ride .sh,.it.drag .sh{display:none}
+.it.drag{z-index:2000!important;cursor:grabbing}.it.drag .in{scale:1.12}
+.it.ride .sh{display:none}
+.it.k-car .in,.it.k-train .in{transform-origin:50% 50%}.it.k-ball .in{transform-origin:50% 50%}
+.it.k-balloon .in{transform-origin:50% 100%}
+.mill{transform-box:fill-box;transform-origin:center;animation:sunr 9s linear infinite}
+.swing{transform-origin:75px 10px;animation:swg 2.6s ease-in-out infinite}@keyframes swg{0%,100%{transform:rotate(9deg)}50%{transform:rotate(-9deg)}}
+.sway{transform-origin:75px 26px;animation:swg 3.4s ease-in-out infinite}
+.flick{transform-box:fill-box;transform-origin:50% 100%;animation:flk .7s ease-in-out infinite alternate}@keyframes flk{to{transform:scale(1.05,1.1)}}
+.tail{transform-box:fill-box;transform-origin:0 100%;animation:tl 1.3s ease-in-out infinite alternate}@keyframes tl{to{transform:rotate(12deg)}}
+.arm{transform-box:fill-box}.arm.l{transform-origin:100% 0}.arm.r{transform-origin:0 0}
+.hiya .arm.r{animation:wv .32s ease-in-out 4 alternate}@keyframes wv{from{transform:rotate(-100deg)}to{transform:rotate(-140deg)}}
+.night .it:has(.glow){z-index:1500!important}
+.lit svg{filter:drop-shadow(0 0 12px #ffe28a)}.lit svg path[fill="#bde0fe"],.lit svg rect[fill="#bde0fe"]{fill:#ffe066}
+.night .win{fill:#ffe066}
+.crate{position:absolute;transform:translate(-50%,-100%);background:none;padding:0;z-index:1200;animation:crb 1.6s ease-in-out infinite}
+.crate .ic{width:100%;height:100%}@keyframes crb{50%{margin-top:-12px}}
+.ifx{position:absolute;transform:translate(-50%,-50%);z-index:1800;pointer-events:none;line-height:1}
+.pf{display:block;width:.8em;height:.8em;border-radius:50%;background:#fff}.zz{font-family:var(--ui);color:#fff}
+.ibub{position:absolute;transform:translate(-50%,-100%);z-index:1900;background:#fff;border-radius:22px;padding:5px 18px 8px 8px;display:flex;align-items:center;gap:10px;font-weight:700;font-size:clamp(24px,calc(var(--iu)*46),40px);white-space:nowrap;pointer-events:none;animation:pp .3s ease-out;box-shadow:0 6px 18px rgba(29,53,87,.2)}
+@keyframes pp{from{scale:.4}}
+.ibub b{color:#fff;border-radius:14px;padding:2px 14px 5px;box-shadow:var(--block)}.ibub span:first-child{padding-left:12px}
+.iq{position:absolute;transform:translate(-50%,-100%);z-index:1700;background:#fff;border-radius:26px;padding:8px 16px 11px;display:flex;align-items:center;gap:8px;box-shadow:var(--wblock);font-size:clamp(28px,calc(var(--iu)*52),46px);font-weight:700;animation:nudge3 1.8s ease-in-out infinite}
+@keyframes nudge3{50%{margin-top:-7px}}
+.iq::after{content:"";position:absolute;left:50%;bottom:-11px;margin-left:-11px;border:11px solid transparent;border-top-color:#fff;border-bottom:0}
+.iq b{color:#fff;border-radius:14px;padding:0 14px 4px;box-shadow:var(--block)}.iq .mn{width:1.5em;height:1.5em;overflow:visible}
+#isDraw{position:absolute;left:0;right:0;bottom:0;z-index:7;background:#fffffff2;border-radius:30px 30px 0 0;padding:12px clamp(10px,2vw,24px) 16px;transform:translateY(105%);transition:transform .3s;visibility:hidden}
+#isDraw.on{transform:none;visibility:visible}
+#isDraw .dh{display:flex;justify-content:space-between;align-items:center;margin-bottom:8px}#isDraw h3{margin:0;font-size:24px}
+#isDL{display:flex;gap:10px;overflow-x:auto;padding:2px 2px 8px;touch-action:pan-x}
+#isDL button{flex:none;width:104px;height:104px;border-radius:24px;background:var(--soft);display:grid;place-items:center;font-size:60px;line-height:1;position:relative;box-shadow:var(--wblock)}
+#isDL svg{max-width:78px;max-height:78px;width:78px;height:78px}#isDL .no>svg{opacity:.28}
+#isDL small{position:absolute;left:50%;top:50%;transform:translate(-50%,-50%);font-family:var(--ui);font-size:23px;font-weight:800;display:flex;align-items:center;gap:3px}#isDL small svg{width:26px;height:26px;opacity:1}
+#isTrash{position:absolute;left:50%;bottom:14px;transform:translateX(-50%);z-index:6;width:110px;height:92px;border-radius:28px;background:#ffe3e3;display:grid;place-items:center;font-size:54px;pointer-events:none}#isTrash.hot{background:#f2564d}
+#isEmpty{position:absolute;left:50%;top:38%;transform:translate(-50%,-50%);z-index:4;background:#fff;border-radius:28px;padding:18px 28px;font:700 24px/1.25 var(--ui);text-align:center;width:min(440px,86vw)}
+@media(max-width:600px){.istop .back span{display:none}.istop .stars{padding:2px 9px}#isDL button{width:84px;height:84px;font-size:46px}#isDL svg{width:60px;height:60px}.istop{gap:7px}}
+/* family */
+#famAdd{align-self:start;justify-self:start}
+.flist{display:grid;grid-template-columns:repeat(auto-fill,minmax(330px,1fr));gap:14px;margin-top:14px}
+.fcard{background:var(--card);border-radius:26px;padding:16px;display:flex;gap:16px;align-items:flex-start}
+.fpic{font-size:88px;line-height:1;flex:none}
+.finf{flex:1;display:grid;gap:9px}.finf>b{font:700 24px/1.1 var(--ui)}
+.finf input[type=text]{font:700 22px Andika,sans-serif;border:3px solid var(--line);border-radius:14px;padding:5px 12px;width:100%;color:var(--ink)}
+.fbt{display:flex;gap:8px;flex-wrap:wrap}.fbt>*{font-size:17px;min-height:44px;padding:4px 14px}
+.fvo{display:flex;align-items:center;gap:7px;font-size:17px}.fvo span{width:92px}.fvo button{background:var(--soft);border-radius:13px;min-height:44px;min-width:44px;padding:3px 12px;font-weight:600;font-family:var(--ui)}
+.privacy{display:flex;gap:14px;align-items:center;background:#dff5e9;border-radius:22px;padding:14px 18px;font-size:17.5px;line-height:1.4;margin:12px 0 0}.privacy .ic{width:42px;height:42px}
+#famset h2{font:800 38px/1.1 var(--ui);margin:4px 0}
+#crop{z-index:45}#crC{width:min(300px,70vw);height:min(300px,70vw);border-radius:50%;touch-action:none;cursor:grab;background:#eee;display:block;margin:10px auto}
+#crZ{width:min(300px,70vw);height:36px;accent-color:var(--ok)}
+#fgBody{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(8px,2vh,22px)}#fgBody .hint{font-size:24px;margin:0}
+.fgbig{font-size:min(300px,48vw,38vh);line-height:1}.fgn{flex-direction:row!important;flex-wrap:wrap;justify-content:center}.fgn button{flex:1 1 180px;font-size:min(48px,7vw,7vh)!important}
+.fph{image-rendering:auto}.qopts .fph{border-width:5px}
+/* girl or boy */
+.gpick{display:flex;gap:14px;flex-wrap:wrap}.gpick button{background:var(--soft);border:4px solid transparent;border-radius:24px;padding:8px 22px 10px 12px;display:flex;align-items:center;gap:10px;font:700 21px var(--ui);font-size:21px}
+.gpick .ill{width:58px;height:58px}.gpick button.sel{background:#dff5e9;border-color:var(--ok)}
+.gask{display:flex;gap:16px;justify-content:center;margin-top:14px}.gask button{background:var(--soft);border-radius:32px;padding:16px 20px 20px;font:800 26px var(--ui);box-shadow:var(--wblock);display:grid;justify-items:center;gap:6px;flex:1}.gask .ill{width:min(150px,28vw);height:min(150px,28vw)}
+#wErr{color:#c2352c;font-weight:700;min-height:1.4em;margin:8px 0 0}
+@media(max-width:1000px) and (min-width:601px){.maptop{flex-wrap:wrap}.mapnote{flex:1 1 100%}.playbtn{flex:1;justify-content:center}}
+@media(max-width:600px){h1.hi{font-size:18.5px!important}.playbtn{padding:4px 6px 8px;font-size:16.5px}.playbtn .ic{width:1.35em;height:1.35em}.playbtn [data-ib]{right:-3px;top:-9px;min-width:25px;height:25px;font-size:15px}.gpick{flex-wrap:nowrap;gap:8px}.gpick button{flex:1;padding:6px 8px;font-size:17px}.gpick .ill{width:42px;height:42px}.flist{grid-template-columns:1fr}.fpic{font-size:66px}}
+@media(max-height:680px){#wS0>p:first-of-type{display:none}.wel h3,.wel label{margin:8px 0 5px!important}}
 </style>
 <script>
 {
@@ -1171,13 +1294,16 @@ const IC={
  cloud:`<path d="M24 76Q6 76 8 58Q12 44 28 48Q34 22 58 26Q78 30 78 48Q96 48 94 64Q90 76 78 76Z" fill="#fff" stroke="none"/>`,
  play:`<path d="M26 14L84 50L26 86Z" fill="currentColor" stroke="currentColor" stroke-width="8"/>`,
  redo:`<path d="M82 50Q82 82 50 82Q18 82 18 50Q18 18 50 18Q66 18 76 30" fill="none" stroke-width="9"/><path d="M80 10L78 34L54 32" fill="none" stroke-width="9"/>`,
+ isle:`<path d="M4 78Q6 60 34 56Q72 50 94 66Q100 84 74 90Q20 96 4 78Z" fill="#ffe2a0"/><path d="M14 74Q20 60 46 58Q80 58 86 70Q76 82 50 82Q24 82 14 74Z" fill="#7ccf5f"/><path d="M50 66Q46 40 56 24" fill="none" stroke="#8a5a3b" stroke-width="8"/><path d="M56 24Q34 6 16 26Q38 20 56 24ZM56 24Q76 2 94 24Q74 20 56 24ZM56 24Q34 24 28 48Q42 32 56 24ZM56 24Q80 26 84 48Q70 32 56 24Z" fill="#25a368"/>`,
+ basket:`<path d="M24 44Q28 10 50 10Q72 10 76 44" fill="none"/><path d="M8 44L92 44L82 90L18 90Z" fill="#e0a868"/><path d="M12 60L88 60M15 75L85 75M36 44L40 90M64 44L60 90" fill="none"/>`,
+ cross:`<path d="M22 22L78 78M78 22L22 78" fill="none" stroke-width="13"/>`,
  boat:`<path d="M10 62L90 62Q86 88 66 88L32 88Q14 86 10 62Z" fill="#f2564d"/><path d="M46 56L46 8L14 54Z" fill="#fff"/><path d="M54 56L54 16L84 54Z" fill="#ffc93c"/>`
 };
 const ic=(n,cls="")=>`<svg class="ic ${cls}" viewBox="0 0 100 100" aria-hidden="true"><g stroke="${INK}" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">${IC[n]}</g></svg>`;
-const EM={"⭐":"star","🗺️":"map","⚙️":"gear","🎨":"palette","👥":"people","🎪":"tent","📒":"album","🔒":"lock","🔓":"unlock","🌙":"moon","👑":"crown","🏆":"trophy","✏️":"pencil","✍️":"pencil","🖍️":"crayon","🎮":"toy","👂":"ear","🧲":"magnet","🧩":"puzzle","👆":"tap","🖼️":"picture","🔍":"search","🔎":"search","❓":"question","📖":"book","📚":"books","📝":"pencil","🔊":"speaker","✅":"check","🧽":"eraser","👀":"eye","💾":"save","↺":"undo","🔄":"redo","🗑️":"trash","🎁":"gift","🏁":"flag","🚩":"flag","🎲":"dice","🃏":"cards","🎴":"cards","🍽️":"bowl","🖌️":"brush","🎤":"mic","📊":"chart","🔔":"bell","🎵":"note","📂":"folder","📁":"folder","👕":"shirt","🔥":"flame","➕":"plus","🔠":"abc","🔤":"abc","🏰":"castledone","🏯":"castle","🌉":"bridge","🚧":"barrier","←":"back","➜":"fwd","▶":"play","⛵":"boat","‹":"back","›":"next","☁️":"cloud","❔":"question","🌟":"star"};
+const EM={"⭐":"star","🗺️":"map","⚙️":"gear","🎨":"palette","👥":"people","🎪":"tent","📒":"album","🔒":"lock","🔓":"unlock","🌙":"moon","👑":"crown","🏆":"trophy","✏️":"pencil","✍️":"pencil","🖍️":"crayon","🎮":"toy","👂":"ear","🧲":"magnet","🧩":"puzzle","👆":"tap","🖼️":"picture","🔍":"search","🔎":"search","❓":"question","📖":"book","📚":"books","📝":"pencil","🔊":"speaker","✅":"check","🧽":"eraser","👀":"eye","💾":"save","↺":"undo","🔄":"redo","🗑️":"trash","🎁":"gift","🏁":"flag","🚩":"flag","🎲":"dice","🃏":"cards","🎴":"cards","🍽️":"bowl","🖌️":"brush","🎤":"mic","📊":"chart","🔔":"bell","🎵":"note","📂":"folder","📁":"folder","👕":"shirt","🔥":"flame","➕":"plus","🔠":"abc","🔤":"abc","🏰":"castledone","🏯":"castle","🌉":"bridge","🚧":"barrier","←":"back","➜":"fwd","▶":"play","⛵":"boat","‹":"back","›":"next","☁️":"cloud","❔":"question","🏝️":"isle","🧺":"basket","✕":"cross","🌟":"star"};
 const EMRX=new RegExp(Object.keys(EM).sort((a,b)=>b.length-a.length).map(k=>k.replace(/\uFE0F/g,"\uFE0F?")).join("|"),"g");
 const EMK=k=>EM[k]||EM[k+"\uFE0F"]||EM[k.replace(/\uFE0F/g,"")];
-const NOIC=".stk,.tray,.stage,.scstage,.drag,.remo,.food,.pkh,.bt,input,textarea,script,style,svg";
+const NOIC=".noic,.stk,.tray,.stage,.scstage,.drag,.remo,.food,.pkh,.bt,input,textarea,script,style,svg";
 function icText(n){
   const t=n.nodeValue;if(!t||!n.parentElement||t.search(EMRX)<0||n.parentElement.closest(NOIC))return;
   const f=document.createElement("x-i");
@@ -1255,7 +1381,7 @@ function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[
 function pickOthers(t,n,ok){const s=new Set([t]);let pl=typeof pool==="function"?pool(n):L.map((_,i)=>i),g=0;while(s.size<n&&g++<600){const o=g<300?pl[rnd(pl.length)]:rnd(L.length);if(!ok||ok(o))s.add(o)}return shuffle([...s])}
 /* profiles: child 1 keeps the original keys (no data moves); children 2-4 use "key@p2" etc. Device-wide keys stay shared. */
 const CUR=(()=>{try{return JSON.parse(localStorage.getItem("slova-cur"))||"p1"}catch(e){return "p1"}})();
-const GLOBALK=new Set(["slova-profiles","slova-cur","slova-gate","slova-edit"]);
+const GLOBALK=new Set(["slova-profiles","slova-cur","slova-gate","slova-edit","slova-fam"]);
 const KP=(id,k)=>GLOBALK.has(k)||id==="p1"?k:k+"@"+id;
 const K=k=>KP(CUR,k);
 const IME=CUR==="p1"?"ime":"ime@"+CUR;
@@ -1283,7 +1409,7 @@ const FIXED={q1:"Kojim slovom počinje?",q2:"Pronađi isto slovo!",q3:"Prati slo
   n1:"Jedan",n2:"Dva",n3:"Tri",n4:"Četiri",n5:"Pet",n6:"Šest",ime:"Ime djeteta (samo vaša snimka)"};
 COLORS.forEach((c,i)=>FIXED["f"+i]=`Pronađi ${c[0]} boju!`);
 function clipText(n){
-  let mm=/^z(\d+)$/.exec(n);if(mm&&typeof RSENT!=="undefined"&&RSENT[+mm[1]])return RSENT[+mm[1]].t;
+  n=n.replace(/@p\d$/,"");let mm=/^z(\d+)$/.exec(n);if(mm&&typeof RSENT!=="undefined"&&RSENT[+mm[1]])return RSENT[+mm[1]].t;
   mm=/^x(\d+)_(\d+)$/.exec(n);if(mm&&typeof STORIES!=="undefined")return STORIES[+mm[1]].pg[+mm[2]][0];
   mm=/^u(\d+)_(\d+)$/.exec(n);if(mm&&typeof STORIES!=="undefined")return STORIES[+mm[1]].q[+mm[2]][0];
   mm=/^t(\d+)$/.exec(n);if(mm&&typeof STORIES!=="undefined"&&STORIES[+mm[1]])return "Priča: "+STORIES[+mm[1]].n;
@@ -1303,8 +1429,8 @@ const NEWTXT={q9:"Koje slovo čuješ?",q10:"Pronađi sva ova slova!",q11:"Prona�
  o10:"Riječ je pročitana! Bravo!",o11:"Zlatna kartica! Znaš i malo slovo!",o12:"Otvoren je novi paket stikera!",o13:"Paket je pun! Novi pehar!",
  r0:"mama.",r1:"babo.",r2:"nena.",r3:"Alma.",r4:"dedo.",r5:"beba.",
  q20:"Spoji glasove i pročitaj slog!",q21:"Koji slog čuješ?",q22:"Složi riječ od slogova!",q23:"Složi slog koji čuješ!",o14:"Bravo! Znaš nove slogove!",
- q24:"Dodiruj riječi jednu po jednu i čitaj!",q25:"Složi rečenicu!",q26:"Koja rečenica ide uz sliku?",q27:"Slušaj priču!",q28:"Sada čitaj sam! Dodirni riječ ako trebaš pomoć.",q29:"Odgovori na pitanja o priči!",
- o15:"Priča je pročitana! Bravo!",o16:"Otvorena je nova priča!"};
+ q24:"Dodiruj riječi jednu po jednu i čitaj!",q25:"Složi rečenicu!",q26:"Koja rečenica ide uz sliku?",q27:"Slušaj priču!",q28:"Sada ti čitaj! Dodirni riječ ako trebaš pomoć.",q29:"Odgovori na pitanja o priči!",
+ o15:"Priča je pročitana! Bravo!",o16:"Otvorena je nova priča!",i1:"Pronađi na ostrvu nešto što počinje slovom…",i2:"Ko je ovo?",i3:"Pronađi sliku!"};
 const EXTRA=new Set(["o1", "o10", "o11", "o12", "o13", "o14", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "o9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q9", "r0", "r1", "r2", "r3", "r4", "r5", "y10_0", "y10_1", "y10_2", "y10_3", "y10_4", "y11_0", "y11_1", "y11_2", "y11_3", "y11_4", "y13_0", "y13_1", "y13_2", "y13_3", "y13_4", "y14_0", "y14_1", "y14_2", "y14_3", "y14_4", "y15_0", "y15_1", "y15_2", "y15_3", "y15_4", "y16_0", "y16_1", "y16_2", "y16_3", "y16_4", "y17_0", "y17_1", "y17_2", "y17_3", "y17_4", "y18_0", "y18_1", "y18_2", "y18_3", "y18_4", "y19_0", "y19_1", "y19_2", "y19_3", "y19_4", "y1_0", "y1_1", "y1_2", "y1_3", "y1_4", "y21_0", "y21_1", "y21_2", "y21_3", "y21_4", "y22_0", "y22_1", "y22_2", "y22_3", "y22_4", "y23_0", "y23_1", "y23_2", "y23_3", "y23_4", "y24_0", "y24_1", "y24_2", "y24_3", "y24_4", "y25_0", "y25_1", "y25_2", "y25_3", "y25_4", "y27_0", "y27_1", "y27_2", "y27_3", "y27_4", "y28_0", "y28_1", "y28_2", "y28_3", "y28_4", "y29_0", "y29_1", "y29_2", "y29_3", "y29_4", "y2_0", "y2_1", "y2_2", "y2_3", "y2_4", "y3_0", "y3_1", "y3_2", "y3_3", "y3_4", "y4_0", "y4_1", "y4_2", "y4_3", "y4_4", "y5_0", "y5_1", "y5_2", "y5_3", "y5_4", "y6_0", "y6_1", "y6_2", "y6_3", "y6_4", "y7_0", "y7_1", "y7_2", "y7_3", "y7_4", "y9_0", "y9_1", "y9_2", "y9_3", "y9_4"]);
 const X=n=>recs[n]||EXTRA.has(n)?n:null;
 function aud(n){if(recs[n])return new Audio(recs[n]);return cache[n]||(cache[n]=new Audio("a/"+n+".mp3"))}
@@ -1428,8 +1554,8 @@ const WSPL={MAMA:"MA-MA",BABO:"BA-BO",NENA:"NE-NA",ALMA:"AL-MA",BEBA:"BE-BA",DED
   NJUŠKA:"NJUŠ-KA",LJESTVE:"LJES-TVE",ČARAPA:"ČA-RA-PA",CVIJET:"CVI-JET",IGRAČKA:"I-GRAČ-KA"};
 /* map order: words whose letters come earliest in the letter order first */
 function WORDORD(){const o=ORD(),pos=i=>o.indexOf(i);return WORDS.map((_,k)=>k).sort((a,b)=>Math.max(...wLetters(WORDS[a].w).map(pos))-Math.max(...wLetters(WORDS[b].w).map(pos))||a-b)}
-function wLetters(w){const out=[];let s=w;while(s){let m=L0.findIndex(l=>l[0].length===2&&l[0].toUpperCase()===s.slice(0,2));if(m<0)m=L0.findIndex(l=>l[0]===s[0]);out.push(m);s=s.slice(L0[m][0].length)}return out}
-const wordPic=k=>{const p=WORDS[k].p;return typeof p==="number"?picH(p):`<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${WPIC[p]}</g></svg>`};
+function wLetters(w){const out=[];let s=w;while(s){let m=L0.findIndex(l=>l[0].length===2&&l[0].toUpperCase()===s.slice(0,2));if(m<0)m=L0.findIndex(l=>l[0]===s[0]);if(m<0){s=s.slice(1);continue}out.push(m);s=s.slice(L0[m][0].length)}return out}
+const wordPic=k=>{const p=WORDS[k].p;return typeof p==="number"?picH(p):photo(p)?phImg(p):`<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${WPIC[p]}</g></svg>`};
 function wordClips(k){const a=WORDS[k].a;return a[0]==="r"?(X(a)?[a]:[]):[a]}
 function wordState(k){
   if(MAP.wd.done[k])return "done";
@@ -1479,12 +1605,13 @@ const WEARSVG={
 function chW(c,w){const a=ANC[c],f=w&&WEARSVG[w];if(!CHARSVG[c])return c;return `<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true" style="overflow:visible">${PG}${CHARSVG[c]}${a&&f?f(a):""}</g></svg>`}
 const buddyHTML=()=>`<span class="bd"><span>${chW(P.char,wear)}</span></span>`;
 const otherChar=()=>P.char==="🐻"?"🐰":"🐻";
+function gWords(){const w=G2("Napiši sam","Napiši sama");STN[1][1]=w;GAMES.find(g=>g[0]==="wr")[2]=w;PSTN[1][1]=G2("Čitaj sam","Čitaj sama")}
 function drawBuddies(){
   ["buddy","homeBuddy","fBuddy","albBuddy","sleepBuddy"].forEach(id=>{const e=$(id);if(e)e.innerHTML=buddyHTML()});
   document.querySelectorAll("[data-me]").forEach(e=>e.innerHTML=chH(P.char));
   document.querySelectorAll("[data-other]").forEach(e=>e.innerHTML=chH(otherChar()));
   $("hiTxt").textContent=P.name?`Zdravo, ${P.name}!`:"Moja slova";
-  $("sleepTxt").textContent=P.name?`Bravo, ${P.name}! Danas si puno vježbao. Vidimo se kasnije!`:"Bravo! Danas si puno vježbao. Vidimo se kasnije!";
+  $("sleepTxt").textContent=P.name?`Bravo, ${P.name}! Danas si puno ${G2("vježbao","vježbala")}. Vidimo se kasnije!`:"Bravo! Danas je bilo puno vježbe. Vidimo se kasnije!";
 }
 function anim(cls){document.querySelectorAll("#buddy .bd,#homeBuddy .bd,#fBuddy .bd").forEach(b=>{b.classList.remove("dance","spin","chomp","sad");void b.offsetWidth;b.classList.add(cls)})}
 function toast(ico,txt){const t=$("toast");t.innerHTML=`<b class="pop">${ico}</b><span>${esc(txt)}</span>`;t.classList.add("on");clearTimeout(toast.t);toast.t=setTimeout(()=>t.classList.remove("on"),2600)}
@@ -1544,24 +1671,25 @@ $("buddy").onclick=()=>{anim("dance");seq(["ime","hi"])};
 $("helloBtn").onclick=()=>{anim("dance");seq(["ime","hi"])};
 
 /* ================= views ================= */
-const FIT={me:".mepick",home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",sylv:"#syBody",readv:"#rdBody",scene:".scwrap"};
+const FIT={me:".mepick",home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",sylv:"#syBody",readv:"#rdBody",fam:"#fgBody",scene:".scwrap"};
 Object.entries(FIT).forEach(([v,sel])=>{const el=$(v);if(!el)return;el.classList.add("fit");const g=el.querySelector(sel);if(g)g.setAttribute("data-grow","")});
-const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write","who","me","rep","sylv","readv","letter"];
+const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write","who","me","rep","sylv","readv","letter","isle","fam","famset"];
 let HUB="home",MISSION=null;
 function go(v){
   if(v!=="bal")stopBal();
+  if(v!=="isle"&&iTimer)isleLeave();
   if(v!=="dice")closeModal();
   document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id===v));
   $("buddy").hidden=NOBUDDY.includes(v);
   scrollTo(0,0);
-  if(v==="home"){drawBuddies();renderMap();$("whoBtn").hidden=PROFS.length<2}
+  if(v==="home"){drawBuddies();renderMap();$("whoBtn").hidden=PROFS.length<2;isleBadge()}
   if(v==="rep")renderRep();
   if(v!=="write"&&v!=="quiz"&&W.exam){W.exam=null;$("wHelp").hidden=false}
   if(v!=="quiz"&&v!=="write"&&QZ&&QZ.kind!=="warm"&&v!=="home")QZ=null;
   if(v==="play")renderGrid();
   $("lNav").hidden=!!MISSION&&v==="letter";$("lMission").hidden=!(MISSION&&v==="letter");
 }
-const GAMES=[["tr","✏️","Piši prstom","#f2564d"],["trl","✍️","Mala slova","#0a8fa3"],["g3","🔠","Veliko i malo slovo","#25a368"],["wr","🖍️","Napiši sam","#2f7de1"],["g1",13,"Koje je prvo slovo?","#25a368"],["g2","🔍","Pronađi isto slovo","#e57a0c"],["dice","🎲","Igra s kockom","#7a4fd0"],["bal",1,"Baloni","#0a8fa3"],["memo","🃏","Memorija","#d63384"],["feed","🍽️","Nahrani drugara","#e57a0c"],["studio","🎨","Moja slika","#2f7de1"],["hunt","👀","Pronađi sva slova","#7a4fd0"],["pairs","🎴","Veliko i malo: parovi","#25a368"],["paint","🖌️","Bojanka","#f2564d"],["album","📒","Moji stikeri","#d63384"]];
+const GAMES=[["tr","✏️","Piši prstom","#f2564d"],["trl","✍️","Mala slova","#0a8fa3"],["g3","🔠","Veliko i malo slovo","#25a368"],["wr","🖍️","Napiši sam","#2f7de1"],["g1",13,"Koje je prvo slovo?","#25a368"],["g2","🔍","Pronađi isto slovo","#e57a0c"],["dice","🎲","Igra s kockom","#7a4fd0"],["bal",1,"Baloni","#0a8fa3"],["memo","🃏","Memorija","#d63384"],["feed","🍽️","Nahrani drugara","#e57a0c"],["studio","🎨","Moja slika","#2f7de1"],["hunt","👀","Pronađi sva slova","#7a4fd0"],["pairs","🎴","Veliko i malo: parovi","#25a368"],["paint","🖌️","Bojanka","#f2564d"],["fam","👥","Ko je ovo?","#0a8fa3"],["album","📒","Moji stikeri","#d63384"]];
 function renderGames(){const hide=CAPSONLY()?["trl","g3"]:[];$("games").innerHTML=GAMES.filter(g=>!hide.includes(g[0])).map(g=>`<button class="game" data-go="${g[0]}" style="background:${g[3]}"><b>${typeof g[1]==="number"?picH(g[1]):g[1]}</b>${g[2]}</button>`).join("")}
 document.addEventListener("click",e=>{
   const gt=e.target.closest("[data-gate]");if(gt){gate(()=>{renderSet();go("set")});return}
@@ -1570,6 +1698,8 @@ document.addEventListener("click",e=>{
   if(g==="home"&&b.classList.contains("back")){if(MISSION&&!b.closest("#island")){go("island");renderIsland();return}if(!MISSION&&HUB==="play"&&!b.closest("#play")){go("play");return}}
   if(g==="home"){MISSION=null;HUB="home"}
   if(g==="play"){HUB="play";MISSION=null}
+  if(g==="isle"){isleOpen();return}
+  if(g==="fam"){go("fam");newFam();return}
   if(g==="g1"||g==="g2"||g==="g3"){mode=g;go("game");round()}
   else if(g==="dice"){drawBuddies();$("setup").hidden=false;$("dplay").hidden=true;go("dice")}
   else if(g==="tr")openTrace(pickLetter(),true,false);
@@ -1668,7 +1798,11 @@ $("repKids").addEventListener("click",e=>{const b=e.target.closest("[data-rk]");
 /* ================= who is playing (several children) ================= */
 function renderWho(){$("whoGrid").innerHTML=PROFS.map(p=>{const q=profP(p.id);return `<button data-who="${p.id}" class="${p.id===CUR?"cur":""}"><span class="bd">${chH(q.char)}</span>${esc(q.name||"Igraj")}</button>`}).join("")+(PROFS.length<4?`<button class="add" data-add="1">${ic("plus")}Novo dijete</button>`:"")}
 $("whoGrid").addEventListener("click",e=>{if(e.target.closest("[data-add]")){gate(addKid);return}const b=e.target.closest("[data-who]");if(!b)return;const id=b.dataset.who;
-  if(id===CUR){try{sessionStorage.setItem("slova-picked","1")}catch(_){}drawBuddies();go("home");anim("dance");seq(["ime","hi"]).then(()=>{if(on("home"))maybeWarmup()});return}switchProfile(id)});
+  if(id===CUR){try{sessionStorage.setItem("slova-picked","1")}catch(_){}enter();return}switchProfile(id)});
+function enter(){drawBuddies();go("home");if(!P.g){askG();return}anim("dance");seq(["ime","hi"]).then(()=>{if(on("home"))maybeWarmup()})}
+/* children from older versions choose once who they are, for the stories about them */
+function askG(){modal(`<div class="mw">Ko si ti?</div><div class="gask"><button data-ag="f">${kidH("f")}Djevojčica</button><button data-ag="m">${kidH("m")}Dječak</button></div>`)}
+$("mbox").addEventListener("click",e=>{const b=e.target.closest("[data-ag]");if(!b)return;P.g=b.dataset.ag;sv("slova-prefs",P);gWords();closeModal();sfx("good");enter()});
 $("whoBtn").onclick=()=>{renderWho();go("who")};
 /* ================= Moj drugar: the child changes her own character and colour ================= */
 function renderMe(){
@@ -1698,7 +1832,7 @@ function suNew(edit){
 function suShow(n){
   [0,1,2].forEach(k=>{$("wS"+k).hidden=k!==n;$("wSteps").children[k].classList.toggle("on",k<=n)});
   $("wSteps").hidden=SU.edit;$("wCancel").hidden=hadPrefs||PROFS.length<2;
-  if(n===1)suKnow();if(n===2)suPlan();scrollTo(0,0);
+  if(n===0)$("wGen").innerHTML=genH(SU.g);if(n===1)suKnow();if(n===2)suPlan();scrollTo(0,0);
 }
 function suKnow(){
   $("wAge").innerHTML=segB([[3,"3 ili manje"],[4,"4"],[5,"5"],[6,"6"],[7,"7 ili više"]],SU.age,"a");
@@ -1759,13 +1893,16 @@ function suApply(){
 }
 $("wChars").innerHTML=charsHTML(wChar);
 $("wChars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;wChar=b.dataset.ch;$("wChars").innerHTML=charsHTML(wChar)});
-$("wN0").onclick=()=>suShow(1);$("wN1").onclick=()=>suShow(2);$("wB2").onclick=()=>suShow(1);
+const genH=g=>["f","m"].map(x=>`<button data-g="${x}" class="${g===x?"sel":""}">${kidH(x)}${x==="f"?"Djevojčica":"Dječak"}</button>`).join("");
+$("wGen").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;SU.g=b.dataset.g;$("wGen").innerHTML=genH(SU.g);$("wErr").textContent=""});
+$("wN0").onclick=()=>{if(!$("wName").value.trim()){$("wErr").textContent="Upišite ime djeteta.";$("wName").focus();return}if(!SU.g){$("wErr").textContent="Izaberite da li je djevojčica ili dječak. Treba nam za priče.";return}suShow(1)};
+$("wName").addEventListener("input",()=>{$("wErr").textContent=""});$("wN1").onclick=()=>suShow(2);$("wB2").onclick=()=>suShow(1);
 $("wB1").onclick=()=>{if(SU.edit){renderSet();go("set")}else suShow(0)};
 $("wCancel").onclick=()=>{PROFS=PROFS.filter(p=>p.id!==CUR);sv("slova-profiles",PROFS);try{sessionStorage.removeItem("slova-picked")}catch(e){}sv("slova-cur",PROFS[0].id);location.reload()};
 $("wGo").onclick=()=>{
   suApply();
   if(SU.edit){renderSet();go("set");return}
-  P.name=$("wName").value.trim();P.char=wChar;sv("slova-prefs",P);try{sessionStorage.setItem("slova-picked","1")}catch(e){}drawBuddies();go("home");anim("dance");seq(["ime","hi"])};
+  P.name=$("wName").value.trim();P.g=SU.g;P.char=wChar;sv("slova-prefs",P);gWords();try{sessionStorage.setItem("slova-picked","1")}catch(e){}drawBuddies();go("home");anim("dance");seq(["ime","hi"])};
 function openKnow(){suNew(true);$("wKnowT").textContent=`Šta ${P.name||"dijete"} već zna?`;go("welcome");suShow(1)}
 $("sKnow").onclick=openKnow;
 function addKid(){const id=["p1","p2","p3","p4"].find(x=>!PROFS.some(p=>p.id===x));if(!id)return;PROFS.push({id});sv("slova-profiles",PROFS);switchProfile(id)}
@@ -1775,7 +1912,7 @@ function applyBg(){const r=document.documentElement.style,b=/^#[0-9a-f]{6}$/i.te
 applyBg();
 const LIMITS=[[0,"Bez ograničenja"],[10,"10 min"],[15,"15 min"],[20,"20 min"],[30,"30 min"],[45,"45 min"],[60,"60 min"]];
 function renderSet(){
-  $("sName").value=P.name;
+  $("sName").value=P.name;$("sGen").innerHTML=genH(P.g);
   renderKids();
   $("sChars").innerHTML=charsHTML(P.char);
   $("sPal").innerHTML=PALS.map(p=>`<button data-bg="${p[1]}" style="background:${p[1]}" class="${p[1]===P.bg?"sel":""}">${p[0]}</button>`).join("");
@@ -1801,8 +1938,8 @@ $("sKids").addEventListener("click",e=>{
   const sw=e.target.closest("[data-sw]");if(sw){switchProfile(sw.dataset.sw);return}
   const dl=e.target.closest("[data-delk]");if(dl){const id=dl.dataset.delk;
     if(delArm!==id){delArm=id;$("sKidsMsg").textContent="Pritisnite Obriši još jednom: sav napredak tog djeteta se briše.";setTimeout(()=>{delArm=""},5000);return}
-    for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.endsWith("@"+id))localStorage.removeItem(k)}
-    store("ime@"+id,null);PROFS=PROFS.filter(p=>p.id!==id);sv("slova-profiles",PROFS);delArm="";$("sKidsMsg").textContent="Obrisano.";renderKids();return}
+    for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&(k.endsWith("@"+id)||id==="p1"&&k.startsWith("slova-")&&!k.includes("@")&&!GLOBALK.has(k)))localStorage.removeItem(k)}
+    dbAll().then(a=>a.forEach(([k])=>{if(k.endsWith("@"+id)||id==="p1"&&(k==="ime"||k==="ph_ja"||/^[xu]1[0-7]_\d$/.test(k)))store(k,null)}));PROFS=PROFS.filter(p=>p.id!==id);sv("slova-profiles",PROFS);delArm="";$("sKidsMsg").textContent="Obrisano.";renderKids();return}
   if(e.target.closest("#sAddKid"))addKid()
 });
 $("sGate").addEventListener("click",e=>{const b=e.target.closest("[data-gt]");if(!b)return;
@@ -1810,6 +1947,7 @@ $("sGate").addEventListener("click",e=>{const b=e.target.closest("[data-gt]");if
   GATE.type=b.dataset.gt;sv("slova-gate",GATE);$("sGateMsg").textContent="Spremljeno.";renderKids()});
 $("sPinSave").onclick=()=>{const v=$("sPin").value.trim();if(!/^\d{4}$/.test(v)){$("sGateMsg").textContent="PIN mora imati tačno 4 broja.";return}
   GATE.pin=v;GATE.type="pin";sv("slova-gate",GATE);$("sPin").value="";$("sGateMsg").textContent="PIN je spremljen. Ako ga zaboravite, otvara se težim računom.";renderKids()};
+$("sGen").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;P.g=b.dataset.g;sv("slova-prefs",P);gWords();$("sGen").innerHTML=genH(P.g)});
 $("sName").addEventListener("input",()=>{P.name=$("sName").value.trim();sv("slova-prefs",P);drawBuddies();renderKids()});
 $("sChars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;P.char=b.dataset.ch;sv("slova-prefs",P);drawBuddies();renderSet()});
 $("sPal").addEventListener("click",e=>{const b=e.target.closest("[data-bg]");if(!b)return;P.bg=b.dataset.bg;sv("slova-prefs",P);applyBg();renderSet()});
@@ -1825,15 +1963,15 @@ $("sLimit").addEventListener("click",e=>{const b=e.target.closest("[data-lim]");
 let resetArm=false;
 $("sReset").onclick=()=>{
   if(!resetArm){resetArm=true;$("sResetMsg").textContent="Pritisnite ponovo da potvrdite. Ovo se ne može vratiti.";setTimeout(()=>{resetArm=false;$("sResetMsg").textContent=""},5000);return}
-  stars=0;owned=[];wear="";stats={};recent=[];SPT=0;["slova-stars","slova-stickers","slova-wear","slova-stats","slova-recent","slova-sp","slova-daily","slova-gifts","slova-hist"].forEach(k=>{try{localStorage.removeItem(K(k))}catch(e){}});
-  resetArm=false;$("sResetMsg").textContent="Obrisano.";showStars();drawBuddies();renderSet();
+  stars=0;owned=[];wear="";stats={};recent=[];SPT=0;["slova-stars","slova-stickers","slova-wear","slova-stats","slova-recent","slova-sp","slova-daily","slova-gifts","slova-hist","slova-isle"].forEach(k=>{try{localStorage.removeItem(K(k))}catch(e){}});
+  IS={pos:{},open:{},hat:null,deco:[],night:false,q:{d:"",n:0},n:0};resetArm=false;$("sResetMsg").textContent="Obrisano.";showStars();drawBuddies();renderSet();
 };
 
 /* ================= gentle time limit ================= */
 let HIST=ld("slova-hist",{})||{};
 function tickUsage(add){
   if(usage.d!==today())usage={d:today(),s:0,extra:0};
-  if(add&&!document.hidden&&!$("sleep").classList.contains("on")&&!on("welcome")&&!on("set")&&!on("par")&&!on("rep")&&!on("who")){usage.s+=add;
+  if(add&&!document.hidden&&!$("sleep").classList.contains("on")&&!on("welcome")&&!on("set")&&!on("par")&&!on("rep")&&!on("who")&&!on("famset")){usage.s+=add;
     HIST[today()]=(HIST[today()]||0)+add;const ks=Object.keys(HIST);if(ks.length>70)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-70).forEach(k=>delete HIST[k]);sv("slova-hist",HIST)}
   sv("slova-usage",usage);
   if(P.limit>0&&usage.s>=(P.limit+(usage.extra||0))*60&&!$("sleep").classList.contains("on")){
@@ -2706,7 +2844,7 @@ async function missionDone(){
   const ch=L[m.i][m.r==="low"?1:0];
   if(finished){sfx("fanfare");rain(["⭐","🏝️","🎉",ch]);
     const gold=m.r==="low"||!SPLIT();
-    toast(gold?"✨":"🃏",gold?`Ostrvo ${ch} je završeno! Zlatna kartica ${L[m.i][0]}!`:`Ostrvo ${ch} je završeno! Nova kartica ${L[m.i][0]}!`);
+    toast("🎁",`Slovo ${ch} je tvoje! Na tvom ostrvu te čeka poklon.`);
     await seq([X("o1")||"win",X(gold?"o11":"o8")]);afterProgress();await wait(600);if(on("island"))go("home")}
   else{sfx("good");rain(["⭐"])}
 }
@@ -2784,6 +2922,44 @@ const STORIES=[
   q:[["Ko ne spava?",["ćuk","ovca","lav"]],["Šta mama čita?",["📖","🎁","⚽"]],["Šta je vani?",["🌙","sunce","🌈"]]]}
 ];
 
+/* ===== stories about the child: {I} = the child's name (always in its basic form), [m|f] = boy / girl wording ===== */
+const HERO=[
+ {n:"Moj brod",pg:[["{I} ima mali brod.",["ja","ic:boat"]],["Brod plovi po moru.",["ic:boat"]],["{I} je [vidio|vidjela] veliku ribu.",["ja","riba"]],["Riba kaže: Zdravo!",["riba"]],["{I} je [sretan|sretna]. Kakav lijep dan!",["ja","sunce"]]],
+  q:[["Šta ima {I}?",["ic:boat","auto","kuća"]],["Ko kaže zdravo?",["riba","lav","ovca"]],["Ko je u brodu?",["ja","pas","dedo"]]]},
+ {n:"Gladni zec",pg:[["{I} je [išao|išla] u šumu.",["ja","drvo"]],["Tamo je mali zec.",["zec","drvo"]],["Zec je gladan.",["zec"]],["{I} daje zecu jabuku.",["ja","jabuka","zec"]],["Zec skače! {I} i zec su prijatelji.",["ja","zec"]]],
+  q:[["Ko je gladan?",["zec","mačka","lav"]],["Šta jede zec?",["jabuka","torta","hljeb"]],["Ko je pomogao zecu?",["ja","babo","žaba"]]]},
+ {n:"Velika torta",pg:[["{I} i mama prave tortu.",["ja","mama","torta"]],["{I} je [dodao|dodala] jabuke.",["ja","jabuka"]],["Mačka gleda tortu.",["mačka","torta"]],["Mačka ima kremu na nosu!",["mačka"]],["Svi se smiju. Torta je fina!",["ja","mama","mačka"]]],
+  q:[["Šta prave {I} i mama?",["torta","hljeb","džem"]],["Ko gleda tortu?",["mačka","pas","zec"]],["Šta je {I} [dodao|dodala]?",["jabuka","gljiva","riba"]]]},
+ {n:"Noć u šatoru",pg:[["{I} i babo spavaju u šatoru.",["ja","babo","ic:tent"]],["Vani je mjesec.",["ic:moon"]],["Neko kaže: Hu-hu!",["❓"]],["{I} se nije [uplašio|uplašila].",["ja"]],["To je samo ćuk. Laku noć!",["ćuk","ic:moon"]]],
+  q:[["Gdje spavaju {I} i babo?",["ic:tent","kuća","auto"]],["Ko kaže hu-hu?",["ćuk","žaba","lav"]],["Šta je vani?",["ic:moon","sunce","balon"]]]},
+ {n:"Gol!",pg:[["{I} ima fudbal.",["ja","fudbal"]],["Pas trči za loptom.",["pas","fudbal"]],["{I} je [šutnuo|šutnula] loptu.",["ja","fudbal"]],["Lopta leti, leti... Gol!",["fudbal","ic:star"]],["{I} je [umoran|umorna], ali [sretan|sretna].",["ja","pas"]]],
+  q:[["Ko trči za loptom?",["pas","ovca","riba"]],["Šta je {I} [šutnuo|šutnula]?",["fudbal","jabuka","šešir"]],["Ko je umoran?",["ja","mama","zec"]]]},
+ {n:"Put vozom",pg:[["{I} i nena idu vozom.",["ja","nena","voz"]],["Voz kaže: Tu-tu!",["voz"]],["{I} je [vidio|vidjela] ovce.",["ja","ovca"]],["Nena ima hljeb i džem.",["nena","hljeb","džem"]],["{I} je sve [pojeo|pojela]!",["ja"]]],
+  q:[["Čime idu {I} i nena?",["voz","auto","balon"]],["Šta je {I} [vidio|vidjela]?",["ovca","lav","žaba"]],["Šta ima nena?",["hljeb","čarapa","fudbal"]]]},
+ {n:"Čarobni šešir",pg:[["{I} je [našao|našla] stari šešir.",["ja","šešir"]],["U šeširu je zec!",["šešir","zec"]],["U šeširu je i žaba!",["šešir","žaba"]],["Ovo je čarobni šešir.",["šešir","ic:star"]],["{I} je sada [čarobnjak|čarobnica]!",["ja","šešir"]]],
+  q:[["Šta je {I} [našao|našla]?",["šešir","čarapa","balon"]],["Ko je prvi u šeširu?",["zec","pas","ćuk"]],["Ko je još u šeširu?",["žaba","lav","ovca"]]]},
+ {n:"Moje ostrvo",pg:[["{I} ima svoje ostrvo.",["ja","ic:isle"]],["Na ostrvu su kuća i drvo.",["kuća","drvo"]],["Tu žive mačka, pas i lav.",["mačka","pas","lav"]],["{I} je [naučio|naučila] sva slova.",["ja","ic:abc"]],["{I} zna čitati! Bravo, {I}!",["ja","ic:trophy"]]],
+  q:[["Šta ima {I}?",["ic:isle","voz","ekran"]],["Ko živi na ostrvu?",["mačka","ovca","riba"]],["Šta {I} zna?",["ic:book","fudbal","torta"]]]}
+];
+const G2=(m,f)=>P.g==="f"?f:m;
+const heroName=()=>(P.name||"").trim()||G2("Amar","Mila");
+const gText=t=>t.replace(/\[([^|\]]*)\|([^\]]*)\]/g,(_,m,f)=>G2(m,f));
+const heroText=t=>gText(t).replace(/\{I\}/g,heroName());
+/* they sit in the same list as the other stories (numbers 10-17), so every reading activity works for them too */
+HERO.forEach(h=>STORIES.push({n:h.n,hero:h,get pg(){return h.pg.map(x=>[heroText(x[0]),x[1]])},get q(){return h.q.map(x=>[heroText(x[0]),x[1]])}}));
+/* a story about the child comes first, then one of the others, and "Moje ostrvo" is the last */
+const SORD=[10,0,1,11,2,12,3,4,13,5,14,6,15,7,8,16,9,17];
+/* a parent's recording of a page with the child's name belongs to that child only */
+const recKey=(k,s)=>STORIES[s]&&STORIES[s].hero&&CUR!=="p1"?k+"@"+CUR:k;
+/* ready voice for these pages is cut around the name: clip, name, clip */
+function heroParts(raw,base){
+  const g=/\[/.test(raw)?(P.g==="f"?"f":"m"):"",parts=gText(raw).split("{I}"),out=[];
+  parts.forEach((x,n)=>{if(n)out.push("*");if(/[a-zčćžšđ]/i.test(x))out.push(base+"_"+n+g)});return out;
+}
+function heroSnd(raw,base){
+  const ps=heroParts(raw,base);if(!ps.every(p=>p==="*"||X(p)))return null;
+  return ps.flatMap(p=>p==="*"?wordSnd(heroName()):[p]);
+}
 /* ===== Čitanje engine ===== */
 MAP.rd=Object.assign({done:{},st:{}},MAP.rd||{});
 const RSTN=[["👆","Čitaj","#3a86ff"],["🧩","Složi rečenicu","#ff5d5d"],["🖼️","Pronađi rečenicu","#8338ec"]];
@@ -2791,9 +2967,9 @@ const PSTN=[["👂","Slušaj priču","#3a86ff"],["📖","Čitaj sam","#ff5d5d"],
 const RSENT=[];RISL.forEach((isl,k)=>isl.s.forEach((x,j)=>RSENT.push({t:x[0],p:x[1],i:k,z:k*4+j})));
 const LETRX=/[^A-ZČĆŽŠĐ]/g;
 const txtLetters=t=>new Set(t.toUpperCase().split(/\s+/).map(w=>w.replace(LETRX,"")).filter(Boolean).flatMap(wLetters));
-function rdLetters(nd){const ts=nd.kind==="i"?RISL[nd.k].s.map(x=>x[0]):STORIES[nd.k].pg.map(x=>x[0]);const out=new Set();ts.forEach(t=>txtLetters(t).forEach(i=>out.add(i)));return out}
+function rdLetters(nd){const ts=nd.kind==="i"?RISL[nd.k].s.map(x=>x[0]):STORIES[nd.k].hero?STORIES[nd.k].hero.pg.map(x=>gText(x[0]).replace(/\{I\}/g,"")):STORIES[nd.k].pg.map(x=>x[0]);const out=new Set();ts.forEach(t=>txtLetters(t).forEach(i=>out.add(i)));return out}
 function RORD(){const o=ORD(),pos=i=>o.indexOf(i);const mx=k=>Math.max(...[...rdLetters({kind:"i",k})].map(pos));return RISL.map((_,k)=>k).sort((a,b)=>mx(a)-mx(b)||a-b)}
-const rdNodes=()=>[...RORD().map(k=>({kind:"i",k})),...STORIES.map((_,k)=>({kind:"s",k}))];
+const rdNodes=()=>[...RORD().map(k=>({kind:"i",k})),...SORD.map(k=>({kind:"s",k}))];
 const rdKey=nd=>nd.kind+nd.k;
 const rdName=nd=>nd.kind==="i"?RISL[nd.k].n:STORIES[nd.k].n;
 const rdPics=nd=>nd.kind==="i"?RISL[nd.k].s[0][1]:STORIES[nd.k].pg[0][1];
@@ -2805,17 +2981,18 @@ function rdState(j){
   if(j>0&&!MAP.rd.done[rdKey(ns[j-1])])return "lock";
   return "open";
 }
-function picOne(x){if(WPIC[x])return `<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${WPIC[x]}</g></svg>`;const i=L0.findIndex(l=>l[2]===x);return i>=0?picH(i):`<span class="remo">${x}</span>`}
+function picOne(x){if(x==="ja")return heroPic();if(x.startsWith("ic:"))return ic(x.slice(3),"ill");if(photo(x))return phImg(x);if(WPIC[x])return `<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${WPIC[x]}</g></svg>`;const i=L0.findIndex(l=>l[2]===x);return i>=0?picH(i):`<span class="remo">${x}</span>`}
 const picsH=list=>`<div class="rpics">${list.map(picOne).join("")}</div>`;
 const showT=w=>CAPSONLY()?w.toUpperCase():w;
 const rdWords=t=>t.split(" ");
 const wClean=w=>w.toLowerCase().replace(/[^a-zčćžšđ]/g,"");
 const wSlug=w=>wClean(w).replace(/dž/g,"dzx").replace(/č/g,"cx").replace(/ć/g,"cy").replace(/ž/g,"zx").replace(/š/g,"sx").replace(/đ/g,"dx");
 const RNAMES={mama:"r0",babo:"r1",nena:"r2",alma:"r3",dedo:"r4",beba:"r5"};
-const VWORDS={};[...RISL.flatMap(i=>i.s.map(x=>x[0])),...STORIES.flatMap(S=>[...S.pg.map(x=>x[0]),...S.q.map(x=>x[0])])].forEach(t=>rdWords(t).forEach(w=>{const c=wClean(w);if(c&&L0.findIndex(l=>l[2]===c)<0)VWORDS["v_"+wSlug(w)]=c}));
+const VWORDS={};[...RISL.flatMap(i=>i.s.map(x=>x[0])),...STORIES.filter(S=>!S.hero).flatMap(S=>[...S.pg.map(x=>x[0]),...S.q.map(x=>x[0])]),...HERO.flatMap(S=>[...S.pg,...S.q].flatMap(x=>[1,2].map(g=>x[0].replace(/\[([^|\]]*)\|([^\]]*)\]/g,(_,m,f)=>g===1?m:f).replace(/\{I\}/g,""))))].forEach(t=>rdWords(t).forEach(w=>{const c=wClean(w);if(c&&L0.findIndex(l=>l[2]===c)<0)VWORDS["v_"+wSlug(w)]=c}));
 /* one word: its own clip, else the letter-word clip, else sounded out (syllables and letter sounds) */
 function wordSnd(w){
   const c=wClean(w);if(!c)return [];
+  if(c===wClean(heroName())&&recs.ime)return ["ime"];if(recs["fn_"+c]&&RNAMES[c])return ["fn_"+c];
   if(X("v_"+wSlug(w)))return ["v_"+wSlug(w)];
   const li=L0.findIndex(l=>l[2]===c);if(li>=0)return ["w"+li];
   if(RNAMES[c]&&X(RNAMES[c]))return [RNAMES[c]];
@@ -2826,8 +3003,9 @@ function wordSnd(w){
 }
 const textSnd=t=>rdWords(t).flatMap(wordSnd);
 const sentSnd=z=>X("z"+z)?["z"+z]:textSnd(RSENT[z].t);
-const pageSnd=(s,g)=>X(`x${s}_${g}`)?[`x${s}_${g}`]:textSnd(STORIES[s].pg[g][0]);
-const qSnd=(s,q)=>X(`u${s}_${q}`)?[`u${s}_${q}`]:[];
+const pageRec=(s,g)=>{const k=recKey(`x${s}_${g}`,s);return X(k)?[k]:STORIES[s].hero?heroSnd(STORIES[s].hero.pg[g][0],`h${s}_${g}`):null};
+const pageSnd=(s,g)=>pageRec(s,g)||textSnd(STORIES[s].pg[g][0]);
+const qSnd=(s,q)=>{const k=recKey(`u${s}_${q}`,s);return X(k)?[k]:STORIES[s].hero?heroSnd(STORIES[s].hero.q[q][0],`hq${s}_${q}`)||[]:[]};
 const rdIntro=nd=>nd.kind==="s"?(X("t"+nd.k)?["t"+nd.k]:[]):sentSnd(nd.k*4);
 function openRdIsland(j){ISL={kind:"rd",j};MISSION=null;go("island");renderIsland();seq(rdIntro(rdNodes()[j]))}
 let RD=null;
@@ -2878,7 +3056,7 @@ function storyRound(first){
   (async()=>{
     if(first)await seq([X("t"+s),X("q27")].filter(Boolean));
     if(RD!==tok||!on("readv"))return;
-    if(X(`x${s}_${g}`)){document.querySelectorAll("#rdW .rw").forEach(b=>b.classList.add("hl"));await seq([`x${s}_${g}`]);document.querySelectorAll("#rdW .rw").forEach(b=>b.classList.remove("hl"))}
+    const pr=pageRec(s,g);if(pr){document.querySelectorAll("#rdW .rw").forEach(b=>b.classList.add("hl"));await seq(pr);document.querySelectorAll("#rdW .rw").forEach(b=>b.classList.remove("hl"))}
     else await hlWords(t,tok);
     if(RD===tok&&on("readv")&&$("rdNx"))$("rdNx").style.visibility="visible";
   })();
@@ -3182,7 +3360,7 @@ function trophies(){
   const t=[],cap=n=>["A M B O I","E N S L U","D T J V R","K Z P G H","C Č Ć Š Ž","F Đ Dž Lj Nj"][n];
   for(let g=0;g<6;g++)t.push({i:"🏰",n:`Dvorac ${g+1}: velika slova`,d:P.order==="abc"?"":cap(g),ok:!!MAP.castle[g]&&!preC("cap",g)});
   t.push({i:"👑",n:"Završni ispit: velika slova",d:"sva velika slova",ok:!!MAP.fin.cap});
-  STORIES.forEach((S,k)=>t.push({i:"📖",n:`Priča: ${S.n}`,d:"",ok:!!MAP.rd.done["s"+k]}));
+  SORD.map(k=>[STORIES[k],k]).forEach(([S,k])=>t.push({i:"📖",n:`Priča: ${S.n}`,d:"",ok:!!MAP.rd.done["s"+k]}));
   for(let g=0;g<5;g++)t.push({i:"🧩",n:`Dvorac slogova ${g+1}`,d:CONS().slice(g*5,g*5+5).map(c=>SYL(c,0)).join(" "),ok:!!MAP.sy.castle[g]});
   if(SPLIT()){for(let g=0;g<6;g++)t.push({i:"🏯",n:`Dvorac ${g+1}: mala slova`,d:P.order==="abc"?"":cap(g).toLowerCase(),ok:!!MAP.low.castle[g]&&!preC("low",g)});
     t.push({i:"💎",n:"Završni ispit: mala slova",d:"sva mala slova",ok:!!MAP.fin.low})}
@@ -3227,7 +3405,7 @@ const GROUPS=[
   ["Riječi s ostrva (mama, babo, nena, Alma, dedo, beba)",["r0","r1","r2","r3","r4","r5"]],
   ["Nova uputstva",Object.keys(NEWTXT).filter(k=>k[0]!=="r")],
   ["Rečenice (čitanje)",RSENT.map(x=>"z"+x.z)],
-  ["Priče: naslovi, strane i pitanja",STORIES.flatMap((S,s)=>["t"+s,...S.pg.map((_,g)=>`x${s}_${g}`),...S.q.map((_,q)=>`u${s}_${q}`)])],
+  ["Priče: naslovi, strane i pitanja",SORD.flatMap(s=>{const S=STORIES[s];return ["t"+s,...S.pg.map((_,g)=>recKey(`x${s}_${g}`,s)),...S.q.map((_,q)=>recKey(`u${s}_${q}`,s))]})],
   ["Riječi iz rečenica i priča",Object.keys(VWORDS)],
   ["Slogovi (ma, me, mi…)",L.map((_,c)=>c).filter(c=>![0,8,12,20,26].includes(c)).flatMap(c=>[0,1,2,3,4].map(v=>"y"+c+"_"+v))],
   ["Brojevi",["n1","n2","n3","n4","n5","n6"]],
@@ -3256,7 +3434,7 @@ const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result
 $("bkSave").onclick=async()=>{
   $("bkMsg").textContent="Pripremam kopiju…";
   const ls={};for(let i=0;i<localStorage.length;i++){const k=localStorage.key(i);if(k&&k.startsWith("slova-"))ls[k]=localStorage.getItem(k)}
-  const rec={};for(const [k,v] of await dbAll()){const d=await toData(v);if(d)rec[k]=d}
+  const rec={};for(const [k,v] of await dbAll()){if(k.startsWith("ph_")&&!$("bkPh").checked)continue;const d=await toData(v);if(d)rec[k]=d}
   const blob=new Blob([JSON.stringify({app:"moja-slova",version:4,date:new Date().toISOString(),ls,rec})],{type:"application/json"});
   saveBlob(blob,`moja-slova-kopija-${today()}.json`,"bkMsg","Moja slova kopija");
 };
@@ -3272,7 +3450,7 @@ $("bkGo").onclick=async()=>{
   try{
     for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.startsWith("slova-"))localStorage.removeItem(k)}
     for(const k in d.ls)localStorage.setItem(k,d.ls[k]);
-    for(const [k] of await dbAll())await store(k,null);
+    const wp=Object.keys(d.rec||{}).some(k=>k.startsWith("ph_"));for(const [k] of await dbAll())if(wp||!k.startsWith("ph_"))await store(k,null);
     for(const k in d.rec||{}){const b=await (await fetch(d.rec[k])).blob();await store(k,b)}
     $("bkMsg").textContent="Gotovo ✓ Aplikacija se ponovo pokreće…";setTimeout(()=>location.reload(),900);
   }catch(err){$("bkMsg").textContent="Vraćanje nije uspjelo."}
@@ -3289,8 +3467,9 @@ async function loadRecs(){
     }
     if(CUR!=="p1"){if(recs[IME])recs.ime=recs[IME];else delete recs.ime}
   }catch(e){}
-  if(on("par"))renderGroups();
+  if(on("par"))renderGroups();if(on("famset"))renderFamSet();
 }
+function recUI(t){if(on("famset"))renderFamSet();else renderGroups();$(on("famset")?"famMsg":"recMsg").textContent=t}
 async function mic(k){
   if(mr){const same=recK===k;mr.stop();if(same)return;await wait(300)}
   try{
@@ -3300,11 +3479,10 @@ async function mic(k){
     r.onstop=async()=>{
       stream.getTracks().forEach(t=>t.stop());
       const blob=new Blob(chunks,{type:r.mimeType||"audio/webm"});
-      recK=null;mr=null;recs[k]=URL.createObjectURL(blob);await store(k,blob);renderGroups();
-      $("recMsg").textContent="Snimljeno: "+clipText(k);
+      recK=null;mr=null;recs[k]=URL.createObjectURL(blob);await store(k,blob);recUI("Snimljeno.");
     };
-    hush();mr=r;recK=k;r.start();renderGroups();$("recMsg").textContent="🔴 Snimam: "+clipText(k)+" … pritisnite ⏹ kad završite.";
-  }catch(err){recK=null;mr=null;renderGroups();$("recMsg").textContent="Mikrofon ovdje nije dostupan. Koristite 📁 (diktafon ili audio datoteka).";}
+    hush();mr=r;recK=k;r.start();recUI("🔴 Snimam"+(on("famset")?"":": "+clipText(k))+" … pritisnite ⏹ kad završite.");
+  }catch(err){recK=null;mr=null;recUI(on("famset")?"Mikrofon ovdje nije dostupan.":"Mikrofon ovdje nije dostupan. Koristite 📁 (diktafon ili audio datoteka).");}
 }
 $("groups").addEventListener("change",async e=>{
   const inp=e.target;
@@ -3323,10 +3501,451 @@ $("groups").addEventListener("click",async e=>{
   const d=e.target.closest("[data-del]");if(d){const k=d.dataset.del;delete recs[k];await store(k,null);renderGroups()}
 });
 
+/* ================= family: photos and voices, kept only on this device ================= */
+const FBASE=[["mama","mama"],["babo","babo"],["nena","nena"],["dedo","dedo"],["beba","beba"]];
+let FAMX=ld("slova-fam",[])||[];if(!Array.isArray(FAMX))FAMX=[];
+const JA=CUR==="p1"?"ja":"ja@"+CUR;
+const phKey=id=>"ph_"+(id==="ja"?JA:id);
+const photo=id=>recs[phKey(id)]||null;
+const famName=id=>id==="ja"?heroName():(FAMX.find(f=>f.id===id)||{n:id}).n;
+const phImg=(id,cls="")=>`<img class="ill fph ${cls}" src="${photo(id)}" alt="">`;
+const KIDH={f:`<path d="M20 40Q2 44 8 66Q22 64 24 52ZM80 40Q98 44 92 66Q78 64 76 52Z" fill="#8a5a3b"/><path d="M18 52Q16 18 50 16Q84 18 82 52L78 66L22 66Z" fill="#8a5a3b"/><circle cx="50" cy="56" r="30" fill="#ffd6a5"/><path d="M21 48Q30 28 52 30Q72 30 79 48Q66 46 58 36Q44 48 21 48Z" fill="#8a5a3b"/><circle cx="18" cy="42" r="6" fill="#f15bb5"/><circle cx="82" cy="42" r="6" fill="#f15bb5"/>`,
+ m:`<path d="M20 52Q16 16 50 15Q84 16 80 52Z" fill="#5b3a29"/><circle cx="50" cy="56" r="30" fill="#ffd6a5"/><path d="M21 48Q24 26 50 27Q76 26 79 48Q70 36 60 40Q50 32 42 40Q30 36 21 48Z" fill="#5b3a29"/>`};
+const FACE=`<circle cx="39" cy="56" r="3.6" fill="#1d3557" class="k"/><circle cx="61" cy="56" r="3.6" fill="#1d3557" class="k"/><circle cx="32" cy="66" r="4.6" fill="#ffb3c6" stroke="none"/><circle cx="68" cy="66" r="4.6" fill="#ffb3c6" stroke="none"/><path d="M42 68Q50 76 58 68" fill="none"/>`;
+const kidH=g=>`<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${KIDH[g]}${FACE}</g></svg>`;
+/* the hero of a story: the child's own photo if there is one, otherwise the child's friend with its clothes */
+const heroPic=()=>photo("ja")?phImg("ja"):chW(P.char,wear);
+const famPic=id=>photo(id)?phImg(id):WPIC[id]?`<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${WPIC[id]}</g></svg>`:id==="ja"?chW(P.char,wear):kidH("f");
+const famSnd=id=>recs["fn_"+id]?["fn_"+id]:id==="ja"?wordSnd(heroName()):wordSnd(famName(id));
+/* everyone who can take part in the family game: drawings for the base family, photos for the others */
+const famAll=()=>[...FBASE.map(b=>b[0]),...FAMX.filter(f=>photo(f.id)).map(f=>f.id),...(photo("ja")?["ja"]:[])];
+
+/* ---- parent page ---- */
+function renderFamSet(){
+  const card=(id,nm,x)=>{const has=!!photo(id),rk=k=>`<div class="fvo"><span>${k==="fn_"+id?"Ime":"Pozdrav"}${recs[k]?" ✓":""}</span><button data-mic="${k}">${recK===k?"⏹ Kraj":"🎤 Snimi"}</button>${recs[k]?`<button data-play="${k}" aria-label="Poslušaj">▶</button><button data-del="${k}" aria-label="Obriši snimak">✕</button>`:""}</div>`;
+    return `<div class="fcard"><div class="fpic">${famPic(id)}</div><div class="finf">${x?`<input type="text" maxlength="14" value="${esc(nm)}" data-fn="${id}" aria-label="Ime osobe">`:`<b>${esc(nm)}</b>`}
+      <div class="fbt"><label class="lbtn">${has?"Promijeni sliku":"Dodaj sliku"}<input type="file" accept="image/*" data-ph="${id}" hidden></label>${has?`<button class="danger" data-phd="${id}">Ukloni sliku</button>`:""}${x?`<button class="danger" data-fd="${id}">Obriši osobu</button>`:""}</div>
+      ${id==="ja"?"":rk("fn_"+id)+rk("fg_"+id)}</div></div>`};
+  $("famList").innerHTML=card("ja",heroName()+" (dijete)")+FBASE.map(b=>card(b[0],b[1])).join("")+FAMX.map(f=>card(f.id,f.n,true)).join("")+(FAMX.length<8?`<button class="btn" id="famAdd">➕ Dodaj osobu</button>`:"");
+}
+let famDel="";
+$("famList").addEventListener("change",e=>{
+  const i=e.target;if(i.dataset.ph&&i.files&&i.files[0]){cropOpen(i.files[0],i.dataset.ph);i.value="";return}
+  if(i.dataset.fn){const f=FAMX.find(x=>x.id===i.dataset.fn);if(f){f.n=i.value.trim()||"Osoba";sv("slova-fam",FAMX);renderFamSet()}}});
+$("famList").addEventListener("click",async e=>{
+  if(e.target.closest("#famAdd")){const id=["f1","f2","f3","f4","f5","f6","f7","f8"].find(x=>!FAMX.some(f=>f.id===x));FAMX.push({id,n:"Nova osoba"});sv("slova-fam",FAMX);renderFamSet();const n=document.querySelector(`[data-fn="${id}"]`);if(n){n.focus();n.select()}return}
+  const m=e.target.closest("[data-mic]");if(m){mic(m.dataset.mic);return}
+  const p=e.target.closest("[data-play]");if(p){seq([p.dataset.play]);return}
+  const d=e.target.closest("[data-del]");if(d){delete recs[d.dataset.del];await store(d.dataset.del,null);renderFamSet();return}
+  const x=e.target.closest("[data-phd]");if(x){const k=phKey(x.dataset.phd);delete recs[k];await store(k,null);renderFamSet();return}
+  const f=e.target.closest("[data-fd]");if(f){const id=f.dataset.fd;if(famDel!==id){famDel=id;f.textContent="Sigurno?";setTimeout(()=>{famDel=""},4000);return}
+    famDel="";for(const k of ["ph_"+id,"fn_"+id,"fg_"+id]){delete recs[k];await store(k,null)}FAMX=FAMX.filter(q=>q.id!==id);sv("slova-fam",FAMX);renderFamSet()}
+});
+$("sFam").onclick=()=>{renderFamSet();go("famset")};
+
+/* ---- crop: drag the picture, slider for size. The saved copy is small and has no location or camera data ---- */
+let CR=null;
+function cropOpen(file,id){
+  const im=new Image(),u=URL.createObjectURL(file);
+  im.onload=()=>{const s=Math.max(1/im.naturalWidth,1/im.naturalHeight);CR={im,u,id,z:1,s,x:0,y:0};$("crZ").value=1;$("crop").classList.add("on");cropDraw()};
+  im.onerror=()=>{URL.revokeObjectURL(u);$("famMsg").textContent="Ova slika se ne može otvoriti. Probajte JPG ili PNG."};im.src=u;
+}
+function cropDraw(cv=$("crC")){
+  if(!CR)return;const S=cv.width,c=cv.getContext("2d"),k=CR.s*CR.z*S,w=CR.im.naturalWidth*k,h=CR.im.naturalHeight*k,mx=(w-S)/2/S,my=(h-S)/2/S;
+  CR.x=Math.max(-mx,Math.min(mx,CR.x));CR.y=Math.max(-my,Math.min(my,CR.y));
+  c.fillStyle="#fff";c.fillRect(0,0,S,S);c.drawImage(CR.im,(S-w)/2+CR.x*S,(S-h)/2+CR.y*S,w,h);
+}
+(()=>{const cv=$("crC");let p=null;cv.onpointerdown=e=>{p=[e.clientX,e.clientY];try{cv.setPointerCapture(e.pointerId)}catch(_){}};
+  cv.onpointermove=e=>{if(!p||!CR)return;const w=cv.getBoundingClientRect().width;CR.x+=(e.clientX-p[0])/w;CR.y+=(e.clientY-p[1])/w;p=[e.clientX,e.clientY];cropDraw()};cv.onpointerup=cv.onpointercancel=()=>{p=null}})();
+$("crZ").addEventListener("input",()=>{if(CR){CR.z=+$("crZ").value;cropDraw()}});
+const cropClose=()=>{if(CR)URL.revokeObjectURL(CR.u);CR=null;$("crop").classList.remove("on")};
+$("crNo").onclick=cropClose;
+$("crOk").onclick=async()=>{if(!CR)return;const cv=document.createElement("canvas");cv.width=cv.height=480;cropDraw(cv);const k=phKey(CR.id);
+  const b=await new Promise(r=>cv.toBlob(r,"image/jpeg",.86));cropClose();if(!b)return;recs[k]=URL.createObjectURL(b);await store(k,b);$("famMsg").textContent="Slika je spremljena na ovom uređaju.";renderFamSet()};
+
+/* ---- game: Ko je ovo? ---- */
+let FG=null;
+function newFam(){FG={k:0,n:6,last:null,lock:false};famRound(true)}
+function famRound(first){
+  const all=famAll(),ph=all.filter(photo),src=ph.length>=2?ph:all,t=shuffle(src.filter(x=>x!==FG.last))[0],o=shuffle(all.filter(x=>x!==t&&famName(x)!==famName(t))).slice(0,2);
+  FG.t=t;FG.last=t;FG.lock=false;const names=FG.k%2===0,opts=shuffle([t,...o]);
+  $("fgBody").innerHTML=names?`<p class="hint">Ko je ovo?</p><div class="fgbig">${famPic(t)}</div><div class="ropts fgn" id="fgO">${opts.map(x=>`<button data-f="${x}">${esc(showT(famName(x)))}</button>`).join("")}</div>${dotsH(FG.n,FG.k)}`
+    :`<p class="hint">Pronađi sliku!</p><p class="rq">${esc(showT(famName(t)))}</p><button class="rsay" id="fgS">🔊</button><div class="qopts" id="fgO">${opts.map(x=>`<button data-f="${x}">${famPic(x)}</button>`).join("")}</div>${dotsH(FG.n,FG.k)}`;
+  if(!names){$("fgS").onclick=()=>seq(famSnd(t));seq([...(first?[X("i3")]:[]),...famSnd(t)].filter(Boolean))}else if(first)seq([X("i2")].filter(Boolean));
+}
+$("fgBody").addEventListener("click",async e=>{
+  const b=e.target.closest("[data-f]");if(!b||!FG||FG.lock)return;
+  if(b.dataset.f===FG.t){FG.lock=true;b.classList.add("good");right();await seq(recs["fg_"+FG.t]?["fg_"+FG.t]:[...famSnd(FG.t),praise()]);if(!on("fam")||!FG)return;FG.k++;
+    if(FG.k<FG.n){await wait(350);if(on("fam")&&FG)famRound(false)}else{rain(["⭐","🏠","✨"]);sfx("fanfare");await wait(1400);if(on("fam"))newFam()}}
+  else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");wrong();seq(famSnd(b.dataset.f))}
+});
+/* ================= Moje ostrvo: every learned letter brings something to life ================= */
+/* world = 1600 x 1000 units; y grows towards the child, things further down are nearer and bigger */
+let IS=Object.assign({pos:{},open:{},hat:null,deco:[],night:false,q:{d:"",n:0},n:0},ld("slova-isle",{})||{});
+const saveIsle=()=>sv("slova-isle",IS);
+/* letter: [x, y, height, kind] */
+const IT=[[690,905,120,"car"],[385,560,200,"balloon"],[320,880,135,"flower"],[1275,600,130,"sock"],[1450,650,215,"owl"],[165,630,290,"tree"],[905,845,85,"food"],[585,700,105,"bag"],[1350,745,130,"tv"],[1185,905,80,"ball"],
+ [235,760,100,"mush"],[815,838,72,"food"],[1090,860,130,"toy"],[985,835,72,"food"],[470,545,290,"house"],[1330,885,150,"animal"],[640,560,200,"ladder"],[395,755,125,"animal"],[1255,800,165,"man"],[880,655,120,"animal"],
+ [745,615,120,"animal"],[545,865,125,"animal"],[1062,705,78,"fish"],null,[755,740,80,"hat"],[905,782,105,"food"],[1130,615,140,"ear"],[860,512,140,"train"],[165,865,135,"animal"],[1205,712,100,"animal"]];
+const PPOS=[[570,612],[790,712],[300,655],[975,600],[470,668],[1365,625],[800,725],[1420,780],[260,690],[740,860],[1160,790],[300,620],[1050,560],[430,840]];
+const EATS=["animal","man","person","me","toy"],HEADED=EATS,RIDES=["animal","man","person","me","toy"];
+const kz=y=>.76+.42*Math.max(0,Math.min(1,(y-430)/510));
+
+/* ---- bodies for the drawn heads ---- */
+const headOf=(inner,x,y,s)=>`<g transform="translate(${x} ${y}) scale(${s})">${inner}</g>`;
+function quad(head,c,tail,mane){return{vb:[172,132],d:`<g class="tail">${tail||`<path d="M150 66Q170 58 164 40" fill="none" stroke-width="7" stroke="${c}"/><path d="M147 70Q172 62 168 38M153 62Q162 54 160 42" fill="none"/>`}</g><rect x="64" y="88" width="15" height="38" rx="7" fill="${c}"/><rect x="128" y="88" width="15" height="38" rx="7" fill="${c}"/><ellipse cx="104" cy="78" rx="51" ry="30" fill="${c}"/><rect x="78" y="92" width="15" height="37" rx="7" fill="${c}"/><rect x="114" y="92" width="15" height="37" rx="7" fill="${c}"/>`+headOf(head,-2,0,.86),hx:-.26,hy:.9}}
+function biped(head,shirt,legs,skin="#ffd6a5",skirt){return{vb:[104,166],d:`<rect x="35" y="126" width="14" height="32" rx="6" fill="${legs}"/><rect x="55" y="126" width="14" height="32" rx="6" fill="${legs}"/><path d="M30 160Q30 152 41 152L50 152L50 162L32 162ZM74 160Q74 152 63 152L54 152L54 162L72 162Z" fill="#3d405b"/><g class="arm l"><path d="M34 100Q18 108 16 124" fill="none" stroke-width="15"/><path d="M34 100Q18 108 16 124" fill="none" stroke="${shirt}" stroke-width="10"/><circle cx="16" cy="126" r="6" fill="${skin}"/></g><g class="arm r"><path d="M70 100Q86 108 88 124" fill="none" stroke-width="15"/><path d="M70 100Q86 108 88 124" fill="none" stroke="${shirt}" stroke-width="10"/><circle cx="88" cy="126" r="6" fill="${skin}"/></g><path d="${skirt?"M36 88L68 88L80 138L24 138Z":"M32 98Q32 86 44 86L60 86Q72 86 72 98L73 136L31 136Z"}" fill="${shirt}"/>`+headOf(head,2,-4,1),hx:0,hy:.95}}
+const BODYC={"🦄":["#fff","#f15bb5"],"🐰":["#fff","#5fa0f2"],"🐻":["#a5714a","#ffc93c"],"🐱":["#c3c9d2","#f2564d"],"🐶":["#e8a869","#25a368"],"🦊":["#fb8500","#0a8fa3"],"🐼":["#fff","#7a4fd0"],"🐯":["#ff9f1c","#2f7de1"],"🐸":["#7ed957","#f2564d"],"🐧":["#3d405b","#ffc93c"]};
+const photoHead=u=>`<clipPath id="ph${u.slice(-9).replace(/\W/g,"")}"><circle cx="50" cy="52" r="39"/></clipPath><image href="${u}" x="11" y="13" width="78" height="78" preserveAspectRatio="xMidYMid slice" clip-path="url(#ph${u.slice(-9).replace(/\W/g,"")})"/><circle cx="50" cy="52" r="39" fill="none" stroke="#fff" stroke-width="5"/><circle cx="50" cy="52" r="42" fill="none"/>`;
+const PCOL={mama:["#f2564d","#2f5fa8",1],babo:["#2f7de1","#3d405b"],nena:["#7a4fd0","#5b4a7a",1],dedo:["#8a9a5b","#6b5b4a"],beba:["#ffc8dd","#ffc8dd"],alma:["#ffc93c","#d63384",1],ja:["#25a368","#2f5fa8"]};
+function artL(i){
+  const p=PIC[i],k=(IT[i]||[])[3];
+  if(L[i][3]!==L0[i][3])return{vb:[108,108],d:`<text x="54" y="88" font-size="86" text-anchor="middle" stroke="none">${esc(L[i][3])}</text>`,hx:0,hy:.8};
+  if(i===17)return quad(p.replace(/^<ellipse[^>]*\/>/,""),"#ffc34d");
+  if(i===21)return quad(p,"#e8a869",`<path d="M150 66Q164 56 158 40Q170 50 160 72Z" fill="#8a5a3b"/>`);
+  if(i===15)return quad(p,"#ffc34d",`<path d="M150 70Q170 66 166 46" fill="none" stroke-width="5"/><circle cx="165" cy="40" r="8" fill="#e76f51"/>`);
+  if(i===19)return quad(p,"#ffc2d1",`<path d="M152 66Q166 62 160 52Q152 50 156 58Q166 58 166 46" fill="none"/>`);
+  if(i===28)return{vb:[100,142],d:`<ellipse cx="50" cy="108" rx="25" ry="27" fill="#f8f9fa"/><ellipse cx="50" cy="113" rx="14" ry="16" fill="#ffe5ec" stroke="none"/><ellipse cx="33" cy="134" rx="15" ry="7" fill="#f8f9fa"/><ellipse cx="67" cy="134" rx="15" ry="7" fill="#f8f9fa"/><path d="M30 100Q22 106 28 114M70 100Q78 106 72 114" fill="none"/>`+headOf(p,0,-4,1),hx:0,hy:.82};
+  if(i===29)return{vb:[120,112],d:`<ellipse cx="22" cy="88" rx="18" ry="13" fill="#6fc04f"/><ellipse cx="98" cy="88" rx="18" ry="13" fill="#6fc04f"/><ellipse cx="60" cy="88" rx="34" ry="19" fill="#8fdc6c"/><path d="M36 104L26 110M42 106L38 111M84 104L94 110M78 106L82 111" fill="none"/>`+headOf(p,10,-12,1),hx:0,hy:.85};
+  if(i===18)return biped(p,"#ffc93c","#5b8fd6");
+  if(i===4)return{vb:[104,176],d:`<path d="M46 92L46 172M58 92L58 172" fill="none"/><rect x="45" y="92" width="14" height="80" fill="#a5714a"/>`+headOf(p,2,-4,1),hx:0,hy:.94};
+  if(i===3)return{vb:[150,130],d:`<path d="M10 128L10 14M140 128L140 14" fill="none" stroke-width="6" stroke="#8a5a3b"/><path d="M10 18Q75 34 140 18" fill="none"/><g class="sway">${headOf(p,36,24,.66)}${headOf(p,78,24,.6)}</g>`};
+  if(i===26)return{vb:[108,140],d:`<path d="M26 134L32 104L76 104L82 134Z" fill="#c3ccda"/><rect x="20" y="130" width="68" height="9" rx="4" fill="#aab5c6"/>`+headOf(p,4,2,1)};
+  if(i===24)return{vb:[108,82],d:headOf(p,0,-14,1)};
+  if(i===27)return{vb:[112,104],d:headOf(p,2,2,1)};
+  if(i===1)return{vb:[100,150],d:`<path d="M50 96Q62 112 50 128T52 148" fill="none"/>`+headOf(p,0,0,1)};
+  return{vb:[106,106],d:headOf(p,3,3,1),hx:0,hy:.9};
+}
+function artP(id){
+  const c=PCOL[id]||[["#f2564d","#2f7de1","#25a368","#e57a0c"][id.charCodeAt(id.length-1)%4],"#3d5a80"],u=photo(id),h=u?photoHead(u):WPIC[id];
+  if(id==="beba")return{vb:[104,140],d:`<ellipse cx="52" cy="112" rx="30" ry="25" fill="#ffc8dd"/><ellipse cx="34" cy="132" rx="12" ry="7" fill="#ffd6a5"/><ellipse cx="70" cy="132" rx="12" ry="7" fill="#ffd6a5"/>`+headOf(h,2,-4,1),hx:0,hy:.93};
+  return biped(h,c[0],c[1],"#ffd6a5",c[2]);
+}
+function artMe(){const u=photo("ja"),c=BODYC[P.char]||["#ffd6a5","#5fa0f2"];return biped(CHARSVG[P.char]||"",c[1],c[0],c[0])}
+const NAMEME=()=>P.name||"Drugar";
+/* ---- things to decorate with; each one opens at a number of stars ---- */
+const DEC=[["ograda",0,90,"Ograda",[150,92],`<path d="M12 90L12 26L22 14L32 26L32 90ZM46 90L46 26L56 14L66 26L66 90ZM80 90L80 26L90 14L100 26L100 90ZM114 90L114 26L124 14L134 26L134 90Z" fill="#fff"/><path d="M4 40L144 40L144 50L4 50ZM4 66L144 66L144 76L4 76Z" fill="#fff"/>`],
+ ["klupa",10,95,"Klupa",[140,92],`<path d="M22 90L26 54M118 90L114 54" fill="none" stroke-width="6"/><rect x="10" y="50" width="120" height="13" rx="5" fill="#c68b59"/><rect x="14" y="14" width="112" height="12" rx="5" fill="#c68b59"/><rect x="14" y="31" width="112" height="12" rx="5" fill="#c68b59"/><path d="M26 14L26 50M114 14L114 50" fill="none"/>`],
+ ["lampa",25,210,"Lampa",[70,170],`<path d="M35 164L35 50" fill="none" stroke-width="7"/><path d="M20 168L50 168L44 156L26 156Z" fill="#3d405b"/><path d="M18 48L52 48L46 16L24 16Z" fill="#ffe28a" class="glow"/><path d="M14 16L56 16L35 3Z" fill="#3d405b"/>`],
+ ["palma",45,250,"Palma",[140,190],`<path d="M66 186Q60 110 78 56" fill="none" stroke-width="17"/><path d="M66 186Q60 110 78 56" fill="none" stroke-width="12" stroke="#b5835a"/><path d="M78 54Q46 22 10 46Q42 42 78 54ZM78 54Q104 18 134 44Q104 40 78 54ZM78 54Q34 52 20 92Q46 62 78 54ZM78 54Q118 56 126 94Q106 64 78 54ZM78 54Q68 20 84 6Q96 26 78 54Z" fill="#2fae73"/><circle cx="70" cy="60" r="7" fill="#8a5a3b"/><circle cx="85" cy="62" r="7" fill="#8a5a3b"/>`],
+ ["snjesko",70,150,"Snješko",[110,140],`<circle cx="55" cy="108" r="30" fill="#fff"/><circle cx="55" cy="66" r="22" fill="#fff"/><circle cx="55" cy="33" r="17" fill="#fff"/><path d="M55 34L78 39L55 41Z" fill="#fb8500"/><circle cx="49" cy="29" r="2.5" fill="#1d3557"/><circle cx="61" cy="29" r="2.5" fill="#1d3557"/><path d="M38 47Q55 58 72 47L72 55Q55 64 38 55Z" fill="#f2564d"/><path d="M33 62L10 48M77 62L100 48" fill="none" stroke-width="4"/>`],
+ ["ljuljacka",100,185,"Ljuljačka",[150,150],`<path d="M10 146L34 10L58 146M92 146L116 10L140 146M34 10L116 10" fill="none" stroke-width="6"/><g class="swing"><path d="M58 10L58 96M92 10L92 96" fill="none"/><rect x="50" y="94" width="50" height="11" rx="4" fill="#f2564d"/></g>`],
+ ["sator",140,170,"Šator",[120,104],headOf(IC.tent,8,2,1)],
+ ["tobogan",180,190,"Tobogan",[170,150],`<path d="M34 146L34 40M62 146L62 40M34 60L62 60M34 84L62 84M34 108L62 108" fill="none" stroke-width="5"/><path d="M30 40L72 40Q96 46 112 96Q124 130 164 134L164 146Q112 146 96 104Q84 60 64 54L30 54Z" fill="#ffc93c"/><path d="M30 40L30 18M72 40L72 18M30 18L72 18" fill="none" stroke-width="5"/>`],
+ ["vatra",230,115,"Logorska vatra",[110,104],`<path d="M14 96L92 78M18 78L96 96" fill="none" stroke-width="15"/><path d="M14 96L92 78M18 78L96 96" fill="none" stroke-width="10" stroke="#a5714a"/><g class="flick glow">${headOf(IC.flame,18,-4,.86)}</g>`],
+ ["fontana",290,170,"Fontana",[150,140],`<g class="flick"><path d="M75 60Q60 6 38 40M75 60Q90 6 112 40M75 60L75 14" fill="none" stroke="#5fc3f0" stroke-width="7"/></g><path d="M66 60L84 60L88 104L62 104Z" fill="#c3ccda"/><path d="M46 58Q75 80 104 58Z" fill="#c3ccda"/><path d="M10 102L140 102Q136 136 112 136L38 136Q14 136 10 102Z" fill="#c3ccda"/><ellipse cx="75" cy="102" rx="65" ry="11" fill="#8fd6f5"/>`],
+ ["vjetrenjaca",360,290,"Vjetrenjača",[160,210],`<path d="M56 204L64 80L96 80L104 204Z" fill="#fff"/><path d="M58 80Q80 46 102 80Z" fill="#f2564d"/><path d="M70 204L70 176Q80 164 90 176L90 204Z" fill="#8a5a3b"/><circle cx="80" cy="120" r="8" fill="#8fd6f5"/><g class="mill"><path d="M80 82L72 10L88 10ZM80 82L152 74L152 90ZM80 82L88 154L72 154ZM80 82L8 90L8 74Z" fill="#ffe3b8"/><circle cx="80" cy="82" r="7" fill="#3d405b"/></g>`],
+ ["brod",440,190,"Brod",[120,110],headOf(IC.boat,8,8,1)]];
+/* ---- the land ---- */
+function isleBG(){
+  const c=[0,1,2,3,4,5].filter(g=>MAP.castle[g]).length,wd=Object.keys(MAP.wd.done).length;let fl="";
+  for(let n=0;n<Math.min(36,wd);n++){const a=n*2.4,r=.35+.6*((n*37%36)/36),x=800+640*r*Math.cos(a),y=690+205*r*Math.sin(a);if(Math.hypot((x-1060)/150,(y-690)/60)<1)continue;fl+=`<g transform="translate(${x.toFixed(0)} ${y.toFixed(0)}) scale(${(.7*kz(y)).toFixed(2)})"><path d="M0 0L0 -20" fill="none" stroke="#2a9d62" stroke-width="4"/><g fill="${["#f15bb5","#ffc93c","#f2564d","#b89cf2","#fff"][n%5]}"><circle cx="-7" cy="-25" r="7"/><circle cx="7" cy="-25" r="7"/><circle cx="0" cy="-34" r="7"/><circle cx="0" cy="-19" r="6"/></g><circle cx="0" cy="-26" r="4.5" fill="#fff3b0"/></g>`}
+  const tw=(x,y,w,h,f)=>`<rect x="${x}" y="${y-h}" width="${w}" height="${h}" fill="#cdbcf5"/><path d="M${x-7} ${y-h}L${x-7} ${y-h-20}L${x+w*.18} ${y-h-20}L${x+w*.18} ${y-h-9}L${x+w*.38} ${y-h-9}L${x+w*.38} ${y-h-20}L${x+w*.62} ${y-h-20}L${x+w*.62} ${y-h-9}L${x+w*.82} ${y-h-9}L${x+w*.82} ${y-h-20}L${x+w+7} ${y-h-20}L${x+w+7} ${y-h}Z" fill="#b9a4ee"/><rect class="win" x="${x+w/2-7}" y="${y-h+24}" width="14" height="22" rx="7" fill="#3d405b"/>${f?`<path d="M${x+w/2} ${y-h-20}L${x+w/2} ${y-h-58}L${x+w/2+34} ${y-h-47}L${x+w/2} ${y-h-36}" fill="${f}"/>`:""}`;
+  const cas=c?`<g id="isCas">${c>=5?tw(1262,424,46,104,c>=6?"#ffc93c":""):""}${c>=3?tw(1100,424,46,104,c>=6?"#ffc93c":""):""}${c>=4?tw(1176,392,56,132,"#2f7de1"):""}${c>=2?`<rect x="1130" y="352" width="148" height="74" fill="#ddd0fa"/><path d="M1130 352L1130 338L1148 338L1148 346L1166 346L1166 338L1184 338L1184 346L1224 346L1224 338L1242 338L1242 346L1260 346L1260 338L1278 338L1278 352Z" fill="#cdbcf5"/>`:""}${tw(c>=2?1182:1176,428,c>=2?44:56,c>=2?66:92,c<4?"#f2564d":"")}<path d="M1190 430L1190 408Q1204 390 1218 408L1218 430Z" fill="#8a5a3b"/></g>`:"";
+  return `<svg class="ibg" viewBox="0 0 1600 1000" aria-hidden="true"><rect x="-3000" y="330" width="7600" height="1200" fill="#58bfe6"/><rect x="-3000" y="330" width="7600" height="70" fill="#7fd0ee"/>
+  <path d="M-420 470q12 -12 24 0t24 0M-200 640q12 -12 24 0t24 0M1700 520q12 -12 24 0t24 0M1880 760q12 -12 24 0t24 0M40 420q12 -12 24 0t24 0M1500 430q12 -12 24 0t24 0M30 960q12 -12 24 0t24 0M1500 960q12 -12 24 0t24 0M-600 820q12 -12 24 0t24 0M620 985q12 -12 24 0t24 0" fill="none" stroke="#fff" stroke-opacity=".5" stroke-width="6" stroke-linecap="round"/>
+  <g stroke="#1d3557" stroke-width="5" stroke-linejoin="round" stroke-linecap="round"><g opacity=".55" stroke-width="3"><path d="M-260 334Q-190 268 -110 334ZM1720 334Q1800 262 1900 334Z" fill="#9ad08a"/></g>
+  <ellipse cx="800" cy="720" rx="800" ry="262" fill="#fff" opacity=".35" stroke="none"/>
+  <path d="M40 700Q30 500 330 452Q560 400 800 418Q1080 396 1290 452Q1570 500 1562 700Q1556 900 1240 936Q800 1000 380 940Q50 900 40 700Z" fill="#ffe2a0"/>
+  <path d="M96 676Q90 520 360 470Q580 424 800 436Q1060 418 1260 470Q1510 516 1504 676Q1498 846 1220 884Q800 938 400 888Q104 848 96 676Z" fill="#8ed66b"/>
+  <path d="M960 452Q1060 392 1204 390Q1360 392 1440 516Q1300 470 1200 470Q1060 470 960 452Z" fill="#7cc95a"/></g>
+  <g fill="#7cc95a"><ellipse cx="300" cy="700" rx="150" ry="34"/><ellipse cx="700" cy="820" rx="190" ry="34"/><ellipse cx="1330" cy="650" rx="110" ry="28"/></g>
+  <path d="M470 552Q520 640 660 660T900 740T1180 830" fill="none" stroke="#f3dca0" stroke-width="34" stroke-linecap="round"/>
+  <path d="M560 500L1090 500M560 512L1090 512" stroke="#7a6a5a" stroke-width="5"/><path d="${Array.from({length:22},(_,n)=>`M${572+n*24} 494L${566+n*24} 520`).join("")}" stroke="#a5714a" stroke-width="7"/>
+  <g stroke="#1d3557" stroke-width="4"><ellipse cx="1062" cy="690" rx="132" ry="42" fill="#c9b98a"/><ellipse cx="1062" cy="688" rx="118" ry="34" fill="#5fc3f0"/></g><path d="M990 684q9 -8 18 0t18 0M1100 698q9 -8 18 0t18 0" fill="none" stroke="#fff" stroke-width="4" opacity=".7"/>
+  ${[6,11,13,25].some(i=>MAP.done[i])?`<g stroke="#1d3557" stroke-width="4"><path d="M740 800L1050 792L1090 850L712 860Z" fill="#fff"/></g><path d="M790 799L770 859M850 797L836 857M910 796L904 856M970 794L972 854M1024 793L1036 852M730 818L1066 810M720 840L1078 832" stroke="#f2564d" stroke-width="7" opacity=".75"/>`:""}
+  <g stroke="#1d3557" stroke-width="4" stroke-linejoin="round">${cas}</g><g stroke="#1d3557" stroke-width="3" stroke-linejoin="round">${fl}</g></svg>`;
+}
+/* ---- who and what is on the island ---- */
+const wordDone=w=>{const k=WORDS.findIndex(x=>x.w===w);return k>=0&&MAP.wd.done[k]};
+function people(){return[...FBASE.map(b=>b[0]),"alma",...FAMX.map(f=>f.id)].filter(id=>photo(id)||wordDone(id.toUpperCase()))}
+const learnedIt=()=>ORD().filter(i=>MAP.done[i]);
+const newIt=()=>learnedIt().filter(i=>!IS.open["L"+i]);
+const newLow=()=>learnedIt().filter(i=>i!==23&&IT[i]&&MAP.low.done[i]&&IS.open["L"+i]&&!IS.open["l"+i]);
+const crates=()=>[...newIt().map(i=>"L"+i),...newLow().map(i=>"l"+i)];
+const EL={};let IU=.6,IW=null,iTimer=0,IQ=null,iTok=0,iRain=false;
+const RM=()=>matchMedia("(prefers-reduced-motion:reduce)").matches;
+function an(el,k,o){if(!el||RM())return{finished:wait(Math.min(300,(o.duration||300))),cancel(){}};return el.animate(k,o)}
+function ent(k){
+  if(k[0]==="L"||k[0]==="l"){const i=+k.slice(1),t=IT[i],low=k[0]==="l",a=artL(i);
+    return{k,i,low,kind:t[3],x:t[0]+(low?t[2]*.62+26:0),y:t[1]+(low?16:0),h:t[2]*(low?.55:1),a,label:`${low?L[i][1]:L[i][0]}`,word:L[i][2]}}
+  if(k==="me")return{k,kind:"me",x:655,y:790,h:172,a:artMe(),word:NAMEME()};
+  if(k[0]==="P"){const id=k.slice(2),n=people().indexOf(id),p=PPOS[n%PPOS.length];return{k,id,kind:"person",x:p[0],y:p[1],h:id==="beba"?118:168,a:artP(id),word:famName(id)}}
+  if(k[0]==="D"){const d=IS.deco.find(q=>q.id===k);if(!d)return null;if(d.s)return{k,kind:"stk",x:d.x,y:d.y,h:95,a:{vb:[100,100],d:`<text x="50" y="84" font-size="82" text-anchor="middle" stroke="none">${d.s}</text>`}};
+    const t=DEC.find(q=>q[0]===d.d);return{k,kind:"deco",dn:d.d,x:d.x,y:d.y,h:t[2],a:{vb:t[4],d:t[5]},word:t[3]}}
+}
+function putEnt(e){
+  const s=kz(e.y),h=e.h*s,w=h*e.a.vb[0]/e.a.vb[1];e.w=w/s;
+  e.el.style.cssText=`left:${e.x*IU}px;top:${e.y*IU}px;width:${w*IU}px;height:${h*IU}px;z-index:${Math.round(e.y)}`;
+}
+function addEnt(k){
+  const e=ent(k);if(!e)return null;const p=IS.pos[k];if(p&&k[0]!=="D"){e.x=p[0];e.y=p[1]}
+  const b=document.createElement("button");b.className="it k-"+e.kind+(e.low?" low":"");b.dataset.k=k;b.setAttribute("aria-label",e.word||"ukras");
+  b.innerHTML=`<i class="sh"></i><span class="in"><svg viewBox="0 0 ${e.a.vb[0]} ${e.a.vb[1]}"><g stroke="#1d3557" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">${e.a.d}</g></svg></span>`;
+  e.el=b;e.in=b.children[1];EL[k]=e;IW.appendChild(b);putEnt(e);return e;
+}
+function hatPos(){
+  const h=EL.L24;if(!h)return;const w=IS.hat&&EL[IS.hat];h.el.classList.toggle("worn",!!w);if(!w)return;
+  const s=kz(w.y);h.x=w.x+(w.a.hx||0)*w.w*s;h.y=w.y;const hs=.62*(w.low?.6:1);
+  h.el.style.cssText=`left:${h.x*IU}px;top:${(w.y-w.h*s*(w.a.hy||.9)+14*s)*IU}px;width:${h.w*hs*s*IU}px;height:${h.h*hs*s*IU}px;z-index:${Math.round(w.y)+1}`;
+}
+function sky(){
+  const sun=!!MAP.done[23]&&!!IS.open.L23,n=IS.night&&sun;$("isle").classList.toggle("night",n);
+  let st="";if(n){const c=26+Object.keys(MAP.rd.done).length;for(let k=0;k<c;k++)st+=`<i class="tw" style="left:${(k*61+13)%100}%;top:${(k*37+5)%88}%;animation-delay:${k%7*.4}s"></i>`}
+  $("isSky").innerHTML=st+(sun?`<button class="sun" id="isSun" aria-label="${n?"Mjesec":"Sunce"}">${n?ic("moon"):picH(23)}</button>`:"")+
+    `<button class="cl a" data-cl="1" aria-label="Oblak">${ic("cloud")}</button><button class="cl b" data-cl="1" aria-label="Oblak">${ic("cloud")}</button>${sun?"":`<button class="cl c" data-cl="1" aria-label="Oblak">${ic("cloud")}</button>`}`;
+}
+/* lights that shine through the night */
+function glows(){
+  const g=$("isGl");if(!g||!IW)return;let h="";const ox=parseFloat(IW.style.left)||0,add=(x,y,r)=>{h+=`<i style="left:${ox+x*IU}px;bottom:${(1000-y)*IU}px;width:${r*2*IU}px;height:${r*2*IU}px"></i>`};
+  if($("isle").classList.contains("night")){for(const k in EL){const e=EL[k],s=kz(e.y);if(e.kind==="house"&&IS.light)add(e.x,e.y-e.h*s*.34,150*s);if(e.dn==="lampa")add(e.x,e.y-e.h*s*.8,120*s);if(e.dn==="vatra")add(e.x,e.y-e.h*s*.45,130*s);if(e.i===8)add(e.x,e.y-e.h*s*.5,80*s)}if(MAP.castle[0])add(1204,350,95)}
+  g.innerHTML=h;
+}
+function renderIsle(){
+  const S=$("isS"),vw=S.clientWidth||innerWidth,vh=S.clientHeight||innerHeight,ph=vw<700;
+  IU=Math.min(vh*.86/1000*(ph?.82:1.12),Math.max(vw/1600,(ph?.74:.64)*vh/1000));
+  const w=1600*IU,full=Math.max(w,vw);
+  $("isP").style.width=full+"px";IW=$("isW");IW.style.cssText=`width:${w}px;height:${1000*IU}px;left:${(full-w)/2}px`;IW.style.setProperty("--iu",IU+"px");
+  $("isSky").style.height=Math.max(60,vh-1000*IU+330*IU)+"px";
+  const hz=vh-670*IU,bh=Math.max(90,Math.min(hz*.94,vw*.44));$("isBow").style.cssText=`top:${hz-bh}px;height:${bh}px`;
+  Object.keys(EL).forEach(k=>delete EL[k]);IW.innerHTML=isleBG();
+  /* the first thing is already unpacked, so the island is never empty */
+  if(!Object.keys(IS.open).length&&learnedIt().length){IS.open["L"+learnedIt()[0]]=1;saveIsle()}
+  learnedIt().forEach(i=>{if(i!==23&&IS.open["L"+i])addEnt("L"+i);if(IS.open["l"+i]&&MAP.low.done[i]&&IT[i])addEnt("l"+i)});
+  people().forEach(id=>addEnt("P_"+id));addEnt("me");IS.deco.forEach(d=>addEnt(d.id));
+  if(IS.hat&&!EL[IS.hat])IS.hat=null;hatPos();sky();glows();drawCrates();drawQ();
+  $("isEmpty").hidden=learnedIt().length>0;
+}
+function isleOpen(){
+  iTok++;go("isle");renderIsle();const S=$("isS");S.scrollLeft=(S.scrollWidth-S.clientWidth)/2;closeDrawer();
+  clearInterval(iTimer);iTimer=setInterval(isleIdle,4200);
+  if(!IQ)setTimeout(()=>{if(on("isle"))newQ()},crates().length?6000:1600);
+  if(crates().length)setTimeout(()=>{if(on("isle"))toast("🎁","Nešto je stiglo na tvoje ostrvo!")},500);
+}
+function isleLeave(){clearInterval(iTimer);iTimer=0;iTok++;IQ=null}
+function isleBadge(){const n=crates().length;document.querySelectorAll("[data-ib]").forEach(b=>{b.textContent=n;b.hidden=!n})}
+/* ---- gifts that the sea brings ---- */
+const CP=[[900,952],[1020,958],[1140,948]];
+function drawCrates(){
+  IW.querySelectorAll(".crate").forEach(c=>c.remove());
+  crates().slice(0,3).forEach((k,n)=>{const b=document.createElement("button");b.className="crate";b.dataset.c=k;b.setAttribute("aria-label","Poklon");b.style.cssText=`left:${CP[n][0]*IU}px;top:${CP[n][1]*IU}px;width:${104*IU}px;height:${104*IU}px;animation-delay:${n*.3}s`;b.innerHTML=ic("gift");IW.appendChild(b)});isleBadge();
+}
+async function openCrate(b){
+  if(b.dataset.busy)return;b.dataset.busy=1;const k=b.dataset.c,i=+k.slice(1),x=parseFloat(b.style.left)/IU,y=parseFloat(b.style.top)/IU;
+  IS.open[k]=1;saveIsle();sfx("pop");await an(b,[{transform:"translate(-50%,-100%) scale(1)"},{transform:"translate(-50%,-100%) scale(1.25) rotate(8deg)"},{transform:"translate(-50%,-100%) scale(0)"}],{duration:380}).finished;b.remove();
+  puff(x,y-40);
+  if(i===23){sky();sfx("fanfare");bubble(800,360,i,false);seq(["k23"]);rain(["☀️","⭐"]);drawCrates();return}
+  const wasPic=[6,11,13,25].includes(i)&&k[0]==="L";
+  if(wasPic){const g=IW.querySelector(".ibg");g.outerHTML=isleBG()}
+  const e=addEnt(k);hatPos();
+  an(e.in,[{transform:`translate(${(x-e.x)*IU}px,${(y-e.y)*IU}px) scale(.2)`},{transform:`translate(${(x-e.x)*.5*IU}px,${((y-e.y)*.5-240)*IU}px) scale(1.15)`,offset:.55},{transform:"none"}],{duration:900,easing:"ease-in-out"});
+  setTimeout(()=>{puff(e.x,e.y-20);sfx("good");bubble(e.x,e.y-e.h,i,e.low)},850);
+  seq(e.low?["w"+i]:["k"+i]);drawCrates();
+}
+/* ---- small effects ---- */
+function fx(x,y,html,kf,ms,size=60){const s=document.createElement("span");s.className="ifx";s.style.cssText=`left:${x*IU}px;top:${y*IU}px;font-size:${size*IU}px`;s.innerHTML=html;IW.appendChild(s);const r=()=>s.remove();if(RM())setTimeout(r,500);else s.animate(kf,{duration:ms,easing:"ease-out",fill:"forwards"}).onfinish=r}
+const HEART=`<svg class="ic" viewBox="0 0 100 100"><path d="M50 88Q8 58 10 34Q14 12 34 14Q46 16 50 30Q54 16 66 14Q86 12 90 34Q92 58 50 88Z" fill="#f2564d" stroke="#1d3557" stroke-width="5"/></svg>`;
+const T0="translate(-50%,-50%)";
+const up=(dx=0,dy=-120)=>[{transform:T0+" scale(.3)",opacity:0},{transform:T0+" scale(1)",opacity:1,offset:.25},{transform:`translate(calc(-50% + ${dx*IU}px),calc(-50% + ${dy*IU}px)) scale(1)`,opacity:0}];
+const hearts=(x,y,n=3)=>{for(let k=0;k<n;k++)setTimeout(()=>fx(x+(k-1)*34,y,HEART,up((k-1)*30),1100,46),k*130)};
+const puff=(x,y)=>{for(let k=0;k<6;k++)fx(x,y,`<i class="pf"></i>`,up(Math.cos(k*1.05)*70,Math.sin(k*1.05)*46-12),520,40)};
+const stars3=(x,y)=>{for(let k=0;k<5;k++)fx(x+(k-2)*22,y,ic("star"),up((k-2)*60,-90-(k%2)*50),1000,48)};
+function bubble(x,y,i,low,txt){
+  IW.querySelectorAll(".ibub").forEach(b=>b.remove());const b=document.createElement("span");b.className="ibub";b.style.cssText=`left:${Math.max(150,Math.min(1450,x))*IU}px;top:${Math.max(120,y-14)*IU}px`;
+  b.innerHTML=txt!=null?`<span>${esc(showT(txt))}</span>`:`<b style="background:${col(i)}">${low?L[i][1]:L[i][0]}</b><span>${esc(showT(L[i][2]))}</span>`;IW.appendChild(b);setTimeout(()=>b.remove(),2300);
+}
+Object.assign(SFX,{
+  beep:()=>[0,.22].forEach(t=>{tone(392,t,.14,"square",.07);tone(494,t,.14,"square",.05)}),
+  toot:()=>[0,.42].forEach(t=>{tone(587,t,.32,"triangle",.14);tone(740,t,.32,"triangle",.12)}),
+  boing:()=>tone(180,0,.32,"sine",.25,520),splash:()=>{noise(0,.35,.3,900);tone(420,.02,.2,"sine",.08,160)},
+  roar:()=>{tone(150,0,.6,"sawtooth",.1,70);noise(0,.55,.12,200)},hoot:()=>[0,.36].forEach(t=>tone(330,t,.26,"sine",.2,290)),
+  bark:()=>[0,.22].forEach(t=>tone(420,t,.11,"sawtooth",.1,190)),meow:()=>{tone(520,0,.18,"triangle",.14,820);tone(820,.18,.32,"triangle",.14,430)},
+  baa:()=>{for(let k=0;k<6;k++)tone(k%2?330:300,k*.07,.08,"sawtooth",.07)},oink:()=>[0,.18].forEach(t=>{noise(t,.1,.14,500);tone(160,t,.1,"square",.05,110)}),
+  ribbit:()=>[0,.24].forEach(t=>{for(let k=0;k<4;k++)tone(170+k*22,t+k*.035,.04,"square",.08)}),sneeze:()=>{tone(300,0,.3,"sine",.08,620);noise(.36,.22,.35,1500)},
+  jingle:()=>[659,784,988,784].forEach((f,k)=>tone(f,k*.12,.18,"triangle",.13)),rainy:()=>{for(let k=0;k<5;k++)noise(k*.9,1.1,.07,1800)}
+});
+/* ---- what each thing does when touched ---- */
+const HOP=[{transform:"none"},{transform:"translateY(-26%) scale(.96,1.06)"},{transform:"scale(1.08,.9)",offset:.8},{transform:"none"}];
+const WIG=[{transform:"none"},{transform:"rotate(-9deg)"},{transform:"rotate(8deg)"},{transform:"rotate(-6deg)"},{transform:"none"}];
+const HUG=[{transform:"none"},{transform:"scale(1.18)"},{transform:"scale(.95)"},{transform:"none"}];
+const VOICE={17:"meow",21:"bark",20:"baa",15:"roar",19:"oink",29:"ribbit",28:"hop"};
+async function drive(e,riders=[]){
+  if(e.busy)return;e.busy=true;const tr=e.kind==="train",v=e.low?.6:1;sfx(tr?"toot":"beep");
+  const d=tr?[-(e.x-600),1040-e.x]:[-(e.x-250),1330-e.x],k=[{transform:"none"},{transform:`translateX(${d[0]*IU}px)`,offset:.3},{transform:`translateX(${d[0]*IU}px) scaleX(-1)`,offset:.32},{transform:`translateX(${d[1]*IU}px) scaleX(-1)`,offset:.78},{transform:`translateX(${d[1]*IU}px)`,offset:.8},{transform:"none"}];
+  const o={duration:5200*v+900,easing:"ease-in-out"},rk=k.map(f=>({...f,transform:f.transform.replace(" scaleX(-1)","")}));
+  riders.forEach(r=>{r.el.classList.add("ride");an(r.in,rk,o)});const puffs=tr&&setInterval(()=>{const b=e.in.getBoundingClientRect(),w=IW.getBoundingClientRect();fx((b.left+b.width*.3-w.left)/IU,(b.top-w.top)/IU,ic("cloud"),up(-30,-110),1200,60)},480);
+  await an(e.in,k,o).finished.catch(()=>{});clearInterval(puffs);riders.forEach(r=>r.el.classList.remove("ride"));e.busy=false;
+}
+function act(e){
+  const x=e.x,s=kz(e.y),y=e.y-e.h*s,i=e.i;
+  switch(e.kind){
+    case "car":case "train":drive(e);break;
+    case "balloon":an(e.in,[{transform:"none"},{transform:`translateY(${-230*IU}px) rotate(6deg)`},{transform:"none"}],{duration:3000,easing:"ease-in-out"});sfx("whoosh");break;
+    case "tree":an(e.in,WIG,{duration:700});sfx("whoosh");for(let k=0;k<4;k++)setTimeout(()=>fx(x-90+k*56,y+90,picH(13),[{transform:T0,opacity:1},{transform:`translate(-50%,calc(-50% + ${(e.h*s-120)*IU}px)) rotate(200deg)`,opacity:1,offset:.6},{transform:`translate(-50%,calc(-50% + ${(e.h*s-120)*IU}px)) rotate(240deg)`,opacity:0}],1300,44),k*140);break;
+    case "flower":an(e.in,HUG,{duration:600});for(let k=0;k<4;k++)setTimeout(()=>fx(x-110+k*72,e.y-10,picH(2),[{transform:T0+" scale(0)"},{transform:T0+" scale(1.1)",offset:.25},{transform:T0+" scale(1)",offset:.8},{transform:T0+" scale(0)"}],2200,72),k*150);sfx("good");break;
+    case "house":IS.light=!IS.light;saveIsle();setTimeout(glows);e.el.classList.toggle("lit",!!IS.light);an(e.in,HUG,{duration:450});for(let k=0;k<3;k++)setTimeout(()=>fx(x+70*s,y+18,ic("cloud"),up(24,-120),1600,56),k*330);sfx("place");break;
+    case "ball":an(e.in,[{transform:"none"},{transform:`translate(${120*IU}px,${-190*IU}px) rotate(300deg)`},{transform:`translate(${190*IU}px,0) rotate(480deg)`},{transform:`translate(${90*IU}px,${-60*IU}px) rotate(200deg)`},{transform:"none"}],{duration:1500,easing:"ease-in-out"});sfx("boing");break;
+    case "mush":an(e.in,[{transform:"none"},{transform:"scale(1.25,.55)"},{transform:"scale(.85,1.3)"},{transform:"none"}],{duration:560});sfx("boing");break;
+    case "tv":an(e.in,WIG,{duration:500});sfx("jingle");for(let k=0;k<4;k++)setTimeout(()=>fx(x-60+k*40,y,ic("note"),up((k-1.5)*40),1100,50),k*150);break;
+    case "ear":an(e.in,HUG,{duration:600});sfx("jingle");for(let k=0;k<4;k++)setTimeout(()=>fx(x-160+k*20,y-40,ic("note"),[{transform:T0,opacity:0},{transform:T0,opacity:1,offset:.2},{transform:`translate(calc(-50% + ${120*IU}px),calc(-50% + ${90*IU}px)) scale(.4)`,opacity:0}],1000,52),k*170);break;
+    case "bag":an(e.in,HOP,{duration:600});sfx("pop");["book","pencil","abc"].forEach((n,k)=>setTimeout(()=>fx(x,y+20,ic(n),up((k-1)*90,-150),1300,64),k*140));break;
+    case "food":an(e.in,i===25?HUG:WIG,{duration:600});if(i===25){sfx("fanfare");rain(["🎉","⭐","🎈"])}else sfx("pop");break;
+    case "hat":an(e.in,WIG,{duration:500});sfx("pop");fx(x,y+10,`<svg class="ill" viewBox="-4 -4 108 108">${PG}${PIC[28]}</g></svg>`,[{transform:T0+" scale(.3)",opacity:0},{transform:`translate(-50%,-110%) scale(1)`,opacity:1,offset:.3},{transform:`translate(-50%,-110%) scale(1)`,opacity:1,offset:.75},{transform:T0+" scale(.3)",opacity:0}],1500,84);break;
+    case "ladder":an(e.in,WIG,{duration:700});sfx("dice");break;
+    case "sock":an(e.in,WIG,{duration:900});sfx("whoosh");break;
+    case "fish":an(e.in,[{transform:"none"},{transform:`translate(${-60*IU}px,${-170*IU}px) rotate(50deg)`},{transform:`translate(${-120*IU}px,0) rotate(-50deg)`},{transform:"none"}],{duration:1300,easing:"ease-in-out"});sfx("splash");setTimeout(()=>puff(x-100,e.y-10),650);break;
+    case "owl":an(e.in,WIG,{duration:900});sfx("hoot");fx(x-80,y+30,ic("moon"),up(-20,-80),1300,50);break;
+    case "man":an(e.in,[{transform:"none"},{transform:"rotate(-10deg) scale(1.05)"},{transform:"rotate(16deg)",offset:.6},{transform:"none"}],{duration:900});sfx("sneeze");bubble(x,y,0,false,"Apćiha!");break;
+    case "toy":an(e.in,[...WIG,...WIG.slice(1)],{duration:1200});sfx("jingle");break;
+    case "animal":an(e.in,i===28||i===29?[{transform:"none"},{transform:`translate(${60*IU}px,${-90*IU}px)`},{transform:`translate(${120*IU}px,0)`},{transform:`translate(${60*IU}px,${-90*IU}px)`},{transform:"none"}]:i===15?HUG:HOP,{duration:i===28||i===29?1400:700});sfx(VOICE[i]||"hop");break;
+    case "person":wave(e);hearts(x,y+20);break;
+    case "me":wave(e);sfx("jingle");break;
+    case "deco":an(e.in,["ljuljacka","vjetrenjaca"].includes(e.dn)?HUG:WIG,{duration:600});if(e.dn==="snjesko")rain(["❄️"]);sfx(e.dn==="fontana"||e.dn==="brod"?"splash":"pop");break;
+    default:an(e.in,HOP,{duration:600});sfx("pop");
+  }
+}
+function wave(e){an(e.in,HOP,{duration:620});e.el.classList.remove("hiya");void e.el.offsetWidth;e.el.classList.add("hiya");setTimeout(()=>e.el.classList.remove("hiya"),1300)}
+function touch(e){
+  if(IQ&&IQ.t==="find"&&e.i===IQ.i&&(e.kind!=="hat"||!IS.hat)){act(e);bubble(e.x,e.y-e.h*kz(e.y),e.i,e.low);winQ(e,["k"+e.i]);return}
+  act(e);const y=e.y-e.h*kz(e.y);
+  if(e.i!=null){if(e.kind!=="man")bubble(e.x,y,e.i,e.low);seq(["w"+e.i])}
+  else if(e.kind==="person"){bubble(e.x,y,0,false,e.word);seq(recs["fg_"+e.id]?["fg_"+e.id]:famSnd(e.id))}
+  else if(e.kind==="me"){if(IQ)sayQ();else newQ()}
+  else if(e.kind==="deco")bubble(e.x,y,0,false,e.word);
+}
+/* ---- drag and drop ---- */
+const onLand=(x,y)=>((x-800)/735)**2+((y-685)/245)**2<=1;
+const inPond=(x,y)=>((x-1062)/118)**2+((y-690)/36)**2<=1;
+function nearest(e,x,y,test){let b=null,bd=1e9;for(const k in EL){const q=EL[k];if(q===e||k==="L24"&&IS.hat||!test(q))continue;const s=kz(q.y),d=Math.hypot(q.x-x,(q.y-q.h*s*.45-y)*.9);if(d<q.w*s*.5+62&&d<bd){b=q;bd=d}}return b}
+let DR=null;
+$("isW").addEventListener("pointerdown",e=>{
+  const b=e.target.closest(".it");if(!b||DR)return;const q=EL[b.dataset.k];if(!q||q.busy)return;e.preventDefault();ac();
+  DR={q,id:e.pointerId,sx:e.clientX,sy:e.clientY,x:q.x,y:q.y,mv:false,worn:q.k==="L24"&&IS.hat};try{b.setPointerCapture(e.pointerId)}catch(_){}
+});
+$("isW").addEventListener("pointermove",e=>{
+  if(!DR||e.pointerId!==DR.id)return;const dx=e.clientX-DR.sx,dy=e.clientY-DR.sy;
+  if(!DR.mv){if(Math.hypot(dx,dy)<12)return;DR.mv=true;DR.q.el.classList.add("drag");sfx("flip");if(DR.worn){IS.hat=null;DR.q.el.classList.remove("worn")}
+    if(DR.q.k[0]==="D")$("isTrash").hidden=false}
+  DR.q.el.style.translate=`${dx}px ${dy-18}px`;
+  if(!$("isTrash").hidden){const r=$("isTrash").getBoundingClientRect();$("isTrash").classList.toggle("hot",e.clientX>r.left-20&&e.clientX<r.right+20&&e.clientY>r.top-20)}
+});
+function endDrag(e){
+  if(!DR||e.pointerId!==DR.id)return;const d=DR,q=d.q;DR=null;const hot=$("isTrash").classList.contains("hot");$("isTrash").hidden=true;$("isTrash").classList.remove("hot");
+  if(!d.mv){if(e.type==="pointerup")touch(q);return}
+  q.el.classList.remove("drag");q.el.style.translate="";
+  const dx=(e.clientX-d.sx)/IU,dy=(e.clientY-d.sy-18)/IU;let x=d.x+dx,y=d.y+dy;
+  if(d.worn){const r=IW.getBoundingClientRect();x=(e.clientX-r.left)/IU;y=(e.clientY-r.top)/IU+30}
+  if(hot){IS.deco=IS.deco.filter(z=>z.id!==q.k);q.el.remove();delete EL[q.k];saveIsle();sfx("whoosh");return}
+  dropOn(q,x,y,d);
+}
+$("isW").addEventListener("pointerup",endDrag);$("isW").addEventListener("pointercancel",endDrag);
+const back=(q,d)=>{q.x=d.x;q.y=d.y;putEnt(q)};
+function dropOn(q,x,y,d){
+  const cy=y-q.h*kz(y)*.5;
+  if(q.kind==="food"){const t=nearest(q,x,cy,z=>EATS.includes(z.kind));if(t){back(q,d);eat(q,t);return}}
+  if(q.kind==="hat"){const t=nearest(q,x,cy,z=>HEADED.includes(z.kind));if(t){IS.hat=t.k;saveIsle();hatPos();sfx("good");wave(t);hearts(t.x,t.y-t.h*kz(t.y));if(IQ&&IQ.t==="hat"&&IQ.b===t.k)winQ(t);return}}
+  if(RIDES.includes(q.kind)){const t=nearest(q,x,cy,z=>z.kind==="car"||z.kind==="train");if(t&&!t.busy){ride(q,t,d);return}
+    const f=nearest(q,x,cy,z=>z.kind==="balloon");if(f&&!f.busy){fly(q,f,d);return}}
+  if(q.kind==="ball"){const t=nearest(q,x,cy,z=>EATS.includes(z.kind));if(t){back(q,d);act(q);wave(t);return}}
+  if(q.kind==="fish"&&!inPond(x,y)&&onLand(x,y)){q.x=x;q.y=y;putEnt(q);sfx("boing");an(q.in,[...WIG,...WIG.slice(1)],{duration:700}).finished.then(()=>{back(q,{x:1062,y:705});sfx("splash");puff(1062,690)});return}
+  if(!onLand(x,y)&&q.kind!=="fish"&&q.dn!=="brod"&&q.kind!=="stk"){
+    if(y>430){sfx("splash");puff(x,y)}
+    const a=Math.atan2((y-685)/245,(x-800)/735);x=800+Math.cos(a)*715;y=685+Math.sin(a)*235}
+  q.x=Math.max(20,Math.min(1580,x));q.y=Math.max(440,Math.min(985,y));
+  if(q.k[0]==="D"){const z=IS.deco.find(w=>w.id===q.k);if(z){z.x=q.x;z.y=q.y}}else IS.pos[q.k]=[Math.round(q.x),Math.round(q.y)];
+  putEnt(q);hatPos();glows();saveIsle();sfx("place");an(q.in,[{transform:"scale(1.08,.88)"},{transform:"none"}],{duration:220});if(q.k==="me")drawQ();
+}
+async function eat(q,t){
+  q.busy=true;const s=kz(t.y),mx=t.x+(t.a.hx||0)*t.w*s,my=t.y-t.h*s*.62,o=kz(q.y);
+  const a=an(q.in,[{transform:"none"},{transform:`translate(${(mx-q.x)*IU}px,${(my-q.y+q.h*o*.5)*IU}px) scale(.7)`,offset:.55},{transform:`translate(${(mx-q.x)*IU}px,${(my-q.y+q.h*o*.5)*IU}px) scale(0)`}],{duration:900,fill:"forwards"});
+  setTimeout(()=>{sfx("chomp");an(t.in,[{transform:"none"},{transform:"scale(1.08,.92)"},{transform:"scale(.96,1.05)"},{transform:"scale(1.06,.94)"},{transform:"none"}],{duration:620})},520);
+  await wait(1100);hearts(t.x,t.y-t.h*s);const won=IQ&&IQ.t==="feed"&&IQ.a===q.k&&IQ.b===t.k;if(!won)seq(["yum"]);
+  await wait(700);a.cancel();q.busy=false;an(q.in,[{transform:"scale(0)"},{transform:"scale(1.15)"},{transform:"none"}],{duration:420});if(won)winQ(t,["yum"]);
+}
+async function ride(q,t,d){
+  const st=kz(t.y);q.x=t.x+(t.kind==="train"?12:0);q.y=t.y-1;putEnt(q);q.el.style.top=(t.y-t.h*st*.56)*IU+"px";q.el.style.zIndex=Math.round(t.y)-1;hatPos();sfx("good");
+  const hat=IS.hat===q.k&&EL.L24;await drive(t,hat?[q,hat]:[q]);if(!on("isle")||!EL[q.k])return;
+  back(q,{x:Math.min(1500,t.x+130),y:Math.min(900,t.y+26)});IS.pos[q.k]=[Math.round(q.x),Math.round(q.y)];saveIsle();hatPos();wave(q);
+  if(IQ&&IQ.t==="ride"&&IQ.a===q.k&&IQ.b===t.k)winQ(q);
+}
+async function fly(q,f,d){
+  f.busy=q.busy=true;q.x=f.x;q.y=f.y+40;putEnt(q);hatPos();sfx("whoosh");const k=[{transform:"none"},{transform:`translateY(${-300*IU}px) rotate(5deg)`,offset:.45},{transform:`translateY(${-260*IU}px) rotate(-5deg)`,offset:.6},{transform:"none"}],o={duration:4200,easing:"ease-in-out"};
+  an(q.in,k,o);if(IS.hat===q.k&&EL.L24)an(EL.L24.in,k,o);await an(f.in,k,o).finished.catch(()=>{});f.busy=q.busy=false;if(!on("isle"))return;IS.pos[q.k]=[Math.round(q.x),Math.round(q.y)];saveIsle();hearts(q.x,q.y-q.h);
+  if(IQ&&IQ.t==="ride"&&IQ.a===q.k&&IQ.b===f.k)winQ(q);
+}
+/* ---- wishes: the friend asks for something, in pictures ---- */
+const ks=t=>Object.values(EL).filter(e=>!e.low&&t(e));
+function newQ(){
+  if(!on("isle"))return;const L1=ks(e=>e.i!=null&&!(e.k==="L24"&&IS.hat)),eat1=ks(e=>EATS.includes(e.kind)),fd=ks(e=>e.kind==="food"),go1=ks(e=>["car","train","balloon"].includes(e.kind)),rd=ks(e=>RIDES.includes(e.kind)),c=[],pk=a=>a[rnd(a.length)];
+  if(L1.length>=2)c.push("find","find");if(fd.length)c.push("feed");if(EL.L24&&!IS.hat)c.push("hat");if(go1.length)c.push("ride");
+  if(!c.length)return;let t=pk(c);if(IS.lq===t&&c.some(x=>x!==t))t=pk(c.filter(x=>x!==t));IS.lq=t;
+  if(t==="find"){const w=L1.map(e=>e.i),tot=w.reduce((a,i)=>a+weight(i),0);let r=Math.random()*tot,i=w[0];for(const q of w){r-=weight(q);if(r<=0){i=q;break}}IQ={t,i}}
+  else if(t==="feed")IQ={t,a:pk(fd).k,b:pk(eat1).k};
+  else if(t==="hat")IQ={t,a:"L24",b:pk(eat1).k};
+  else IQ={t,a:pk(rd).k,b:pk(go1).k};
+  drawQ();sayQ();
+}
+const mini=k=>{const e=EL[k];return e?`<svg class="mn" viewBox="0 0 ${e.a.vb[0]} ${e.a.vb[1]}"><g stroke="#1d3557" stroke-width="2.8" stroke-linejoin="round" stroke-linecap="round">${e.a.d}</g></svg>`:""};
+function drawQ(){
+  if(!IW)return;IW.querySelectorAll(".iq").forEach(b=>b.remove());const m=EL.me;if(!IQ||!m)return;if(IQ.a&&!EL[IQ.a]||IQ.b&&!EL[IQ.b]){IQ=null;return}
+  const b=document.createElement("button");b.className="iq";b.setAttribute("aria-label","Želja");b.style.cssText=`left:${Math.max(200,Math.min(1400,m.x))*IU}px;top:${(m.y-m.h*kz(m.y)-16)*IU}px`;
+  b.innerHTML=IQ.t==="find"?`${ic("search")}<b style="background:${col(IQ.i)}">${L[IQ.i][0]}</b>`:`${mini(IQ.a)}${ic("fwd")}${mini(IQ.b)}`;IW.appendChild(b);
+}
+function sayQ(){if(!IQ)return;const m=EL.me;if(m)wave(m);
+  if(IQ.t==="find")seq([X("i1"),"l"+IQ.i].filter(Boolean));
+  else{const n=k=>{const e=EL[k];return !e?[]:e.i!=null?["w"+e.i]:e.kind==="person"?famSnd(e.id):e.k==="me"?famSnd("ja"):[]};seq([...n(IQ.a),...n(IQ.b)])}}
+async function winQ(e,snd=[]){
+  const q=IQ;IQ=null;drawQ();if(q.t==="find")track(q.i,true);stars3(e.x,e.y-e.h*kz(e.y));sfx("good");
+  if(IS.q.d!==today())IS.q={d:today(),n:0};if(IS.q.n<10){IS.q.n++;stars++;sv("slova-stars",stars);showStars()}saveIsle();
+  const t=iTok;await seq([...snd,praise()]);await wait(2200);if(on("isle")&&t===iTok&&!IQ)newQ();
+}
+/* ---- life on its own ---- */
+function isleIdle(){
+  if(!on("isle")||document.hidden||DR)return;const a=ks(e=>["animal","person","toy","me","flower"].includes(e.kind)&&!e.busy);if(!a.length)return;const e=a[rnd(a.length)];
+  if(IS.night&&e.kind==="animal"){fx(e.x,e.y-e.h*kz(e.y),`<b class="zz">z z</b>`,up(30,-90),1800,54);return}
+  an(e.in,Math.random()<.5?WIG:HOP,{duration:800});
+}
+function weather(){
+  if(iRain)return;iRain=true;const r=$("isRain");let h="";for(let k=0;k<80;k++)h+=`<i style="left:${(k*23)%100}%;animation-delay:${(k*.137%1).toFixed(2)}s;animation-duration:${(.7+k%4*.12).toFixed(2)}s"></i>`;r.innerHTML=h;$("isle").classList.add("wet");sfx("rainy");const t=iTok;
+  ks(e=>e.kind==="flower"||e.i===29).forEach((e,n)=>setTimeout(()=>act(e),1500+n*700));
+  setTimeout(()=>{r.innerHTML="";$("isle").classList.remove("wet");iRain=false;if(t!==iTok||!MAP.done[23]||IS.night)return;$("isle").classList.add("bow");sfx("jingle");setTimeout(()=>$("isle").classList.remove("bow"),7000)},5000);
+}
+$("isSky").addEventListener("click",e=>{
+  if(e.target.closest("#isSun")){IS.night=!IS.night;saveIsle();sfx(IS.night?"hoot":"good");sky();glows();seq([IS.night?null:"w23"].filter(Boolean));return}
+  if(e.target.closest("[data-cl]"))weather()});
+$("isW").addEventListener("click",e=>{
+  const c=e.target.closest(".crate");if(c){openCrate(c);return}
+  if(e.target.closest(".iq")){sayQ();return}
+  if(e.target.closest("#isCas")){sfx("fanfare");const n=[0,1,2,3,4,5].filter(g=>MAP.castle[g]).length;bubble(1200,300,0,false,n>=6?"Moj dvorac!":"Dvorac raste!");stars3(1204,330);return}
+  if(e.target.closest(".it"))return;
+  /* touch the ground and the friend walks there */
+  const m=EL.me,r=IW.getBoundingClientRect(),x=(e.clientX-r.left)/IU,y=(e.clientY-r.top)/IU;if(!m||m.busy||!onLand(x,y)||y<460)return;
+  const ox=m.x,oy=m.y,ms=Math.min(1900,Math.max(420,Math.hypot(x-ox,y-oy)*2.4));m.busy=true;m.x=x;m.y=y;putEnt(m);hatPos();IW.querySelectorAll(".iq").forEach(b=>b.remove());
+  const n=Math.max(2,Math.round(ms/230)),kf=[];for(let k=0;k<=n*2;k++){const f=1-k/(n*2);kf.push({transform:`translate(${(ox-x)*f*IU}px,${((oy-y)*f-(k%2?26:0))*IU}px)`})}
+  sfx("hop");if(IS.hat==="me"&&EL.L24)an(EL.L24.in,kf,{duration:ms});an(m.in,kf,{duration:ms}).finished.catch(()=>{}).then(()=>{m.busy=false;IS.pos.me=[Math.round(x),Math.round(y)];saveIsle();if(on("isle"))drawQ()});
+});
+/* ---- decorations drawer ---- */
+const closeDrawer=()=>{$("isDraw").classList.remove("on")};
+function openDrawer(){
+  $("isDL").innerHTML=DEC.map(d=>{const ok=stars>=d[1]||P.unlockAll;return `<button data-dd="${d[0]}" class="${ok?"":"no"}" aria-label="${d[3]}"><svg viewBox="0 0 ${d[4][0]} ${d[4][1]}"><g stroke="#1d3557" stroke-width="3" stroke-linejoin="round" stroke-linecap="round">${d[5]}</g></svg>${ok?"":`<small>${ic("star")}${d[1]}</small>`}</button>`}).join("")+owned.map(s=>`<button data-ds="${s}" class="noic">${s}</button>`).join("");
+  $("isDraw").classList.add("on");
+}
+$("isDec").onclick=()=>{sfx("tap");$("isDraw").classList.contains("on")?closeDrawer():openDrawer()};
+$("isDC").onclick=closeDrawer;
+$("isDL").addEventListener("click",e=>{
+  const b=e.target.closest("button");if(!b)return;const d=b.dataset.dd&&DEC.find(q=>q[0]===b.dataset.dd);
+  if(d&&b.classList.contains("no")){sfx("bad");toast("⭐",`Za ovo treba ${d[1]} zvjezdica. Imaš ${stars}.`);return}
+  if(IS.deco.length>=40){toast("🗑️","Ostrvo je puno! Odvuci nešto u kantu.");return}
+  const S=$("isS"),r=IW.getBoundingClientRect(),sr=S.getBoundingClientRect();let x=(sr.left+sr.width/2-r.left)/IU+(rnd(260)-130),y=640+rnd(130);if(!onLand(x,y))x=800;
+  const id="D"+(++IS.n);IS.deco.push(d?{id,d:d[0],x,y}:{id,s:b.dataset.ds,x,y});saveIsle();const q=addEnt(id);glows();closeDrawer();sfx("place");an(q.in,[{transform:`translateY(${-500*IU}px)`},{transform:"none",offset:.7},{transform:"scale(1.1,.86)",offset:.85},{transform:"none"}],{duration:700});if(q.word)bubble(q.x,q.y-q.h,0,false,q.word);
+});
+$("isTidy").onclick=()=>{ASK=()=>{IS.pos={};IS.hat=null;saveIsle();renderIsle();sfx("whoosh");toast("✨","Sve je na svom mjestu!")};modal(`<div class="skipbox"><div class="mp">🧺</div><div class="mw">Vratiti sve na svoje mjesto?</div><div class="row2"><button class="ok" data-ask="1">Da</button><button class="ok" data-ask="0" style="background:#8d99ae">Ne</button></div></div>`)};
+let iRS=0;addEventListener("resize",()=>{clearTimeout(iRS);iRS=setTimeout(()=>{if(on("isle"))renderIsle()},180)});
+
 /* ================= start ================= */
-showStars();drawBuddies();loadRecs();
+gWords();showStars();drawBuddies();loadRecs();
 let picked=false;try{picked=sessionStorage.getItem("slova-picked")==="1"}catch(e){}
-if(!hadPrefs){suNew(false);go("welcome");suShow(0)}else if(!picked){renderWho();go("who")}else{go("home");maybeWarmup()}
+if(!hadPrefs){suNew(false);go("welcome");suShow(0)}else if(!picked){renderWho();go("who")}else if(!P.g)enter();else{go("home");maybeWarmup()}
 tickUsage(0);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
