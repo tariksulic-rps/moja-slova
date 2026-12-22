@@ -138,9 +138,17 @@ def eleven(kljuc, glas, model="eleven_v3", samo=None):
         print("✓", ime, tekst)
 
 
+# Verzija 6.6: čitanje (rečenice, priče, pitanja, riječi) je u citanje.json pored ove skripte.
+# Samo te: python glasovi.py eleven KLJUC GLAS [model] citanje
 if len(sys.argv) >= 4 and sys.argv[1] == "eleven":
-    args = [a for a in sys.argv[4:] if a != "nove"]
-    eleven(sys.argv[2], sys.argv[3], *(args[:1]), samo=NOVI if "nove" in sys.argv[4:] else None)
+    import json
+    args = [a for a in sys.argv[4:] if a not in ("nove", "citanje")]
+    samo = None
+    if "nove" in sys.argv[4:]:
+        samo = NOVI
+    if "citanje" in sys.argv[4:]:
+        samo = json.load(open(os.path.join(os.path.dirname(os.path.abspath(__file__)), "citanje.json"), encoding="utf-8"))
+    eleven(sys.argv[2], sys.argv[3], *(args[:1]), samo=samo)
 else:
     asyncio.run(edge())
 print("Gotovo! Folder 'a' ima nove glasove.")

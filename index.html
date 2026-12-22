@@ -117,6 +117,33 @@ input{font:inherit}
 #paint .prow{margin-top:clamp(6px,1.4vh,14px)}
 /* words */
 #wordv .wpic{font-size:min(170px,30vw,24vh)}
+#rdBody{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,1.8vh,18px);text-align:center}
+#rdBody .hint{margin:0;font-size:clamp(16px,2.4vh,24px)}
+.rpics{display:flex;gap:10px;justify-content:center;align-items:center;flex-wrap:wrap;background:var(--card);border-radius:28px;padding:10px 18px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.rpics .ill{width:min(150px,21vw,17vh);height:min(150px,21vw,17vh)}
+.remo{font-size:min(86px,16vw,12vh);line-height:1}
+.rwords{display:flex;flex-wrap:wrap;gap:min(10px,2vw);justify-content:center;max-width:96vw}
+.rw{background:var(--card);border-radius:18px;padding:4px 14px;font-size:min(46px,8vw,6.2vh);font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.12);color:var(--ink);min-height:1.4em}
+.rw.next{animation:pl 1.2s ease-in-out infinite;outline:4px solid #3a86ff}
+.rw.read{background:var(--ok);color:#fff}
+.rw.hl{background:#ffe066}
+.rw.slot{border:3px dashed #b8c2d6;min-width:min(90px,16vw);box-shadow:none;background:#fff}
+.rw.no{animation:shake .45s}
+.rbar{display:flex;gap:14px;align-items:center;justify-content:center}
+.rnext,.rsay{background:var(--ok);color:#fff;font-size:min(38px,5.5vh);border-radius:24px;padding:6px 28px;font-weight:700;box-shadow:0 5px 0 rgba(0,0,0,.15)}
+.rsay{background:var(--card);color:var(--ink)}
+.ropts{display:flex;flex-direction:column;gap:10px;width:min(680px,94vw)}
+.ropts button{background:var(--card);border-radius:20px;padding:8px 16px;font-size:min(34px,6.2vw,4.8vh);font-weight:700;box-shadow:0 4px 0 rgba(0,0,0,.12)}
+.ropts button.good,.qopts button.good{background:var(--ok);color:#fff}
+.ropts button.bad,.qopts button.bad{animation:shake .45s;background:#ffd6d6}
+.qopts{display:flex;gap:14px;justify-content:center;flex-wrap:wrap}
+.qopts button{background:var(--card);border-radius:26px;padding:10px;box-shadow:0 5px 0 rgba(0,0,0,.14);display:grid;place-items:center;width:min(150px,28vw,20vh);height:min(150px,28vw,20vh)}
+.qopts .ill{width:85%;height:85%}
+.qopts .remo{font-size:min(90px,17vw,12vh)}
+.rq{font-size:min(40px,7vw,5.5vh);font-weight:700;margin:0}
+.rpg{font-size:15px;opacity:.7;margin:0}
+.isl.rd{width:170px}
+.isl.rd b{font-size:17px!important;letter-spacing:0!important;line-height:1.15;white-space:normal;max-width:150px}
 #syBody{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2vh,22px)}
 #syBody .hint{margin:0;font-size:clamp(18px,2.6vh,26px)}
 #sylv .blend{display:flex;justify-content:center;align-items:center;gap:clamp(30px,12vw,190px);width:100%}
@@ -406,7 +433,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 .skipbox{display:grid;gap:14px;text-align:center}
 .skipbox .mw{font-size:22px}
 .skipbox .row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-@media(max-width:600px){.rtabs{flex-wrap:nowrap;gap:6px}.rtabs button{min-width:0;flex-direction:column;gap:0;padding:4px 2px;font-size:12.5px;line-height:1.1;min-height:48px}.rtabs button b{font-size:18px}.wtile,.wslot{min-width:62px;height:76px;font-size:46px}.wopts button{font-size:30px;padding:10px 16px}}
+@media(max-width:600px){.rtabs{flex-wrap:nowrap;gap:5px}.rtabs button{min-width:0;flex-direction:column;gap:0;padding:4px 1px;font-size:11.5px;line-height:1.1;min-height:48px}.rtabs button b{font-size:18px}.wtile,.wslot{min-width:62px;height:76px;font-size:46px}.wopts button{font-size:30px;padding:10px 16px}}
 </style>
 <section class="v" id="hunt">
   <div class="top"><button class="back" data-go="home">← Nazad</button><p class="ttl">Pronađi sva slova</p><div class="stars" data-stars>⭐ 0</div></div>
@@ -421,6 +448,10 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 <section class="v" id="wordv">
   <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="wvTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
   <div id="wvBody"></div>
+</section>
+<section class="v" id="readv">
+  <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="rdTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
+  <div id="rdBody"></div>
 </section>
 <section class="v" id="sylv">
   <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="syTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
@@ -807,7 +838,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
     <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 6.5</p>
+  <p class="ver">Moja slova · verzija 6.6</p>
 </section>
 
 <section class="v" id="par">
@@ -883,6 +914,11 @@ const FIXED={q1:"Kojim slovom počinje?",q2:"Pronađi isto slovo!",q3:"Prati slo
   n1:"Jedan",n2:"Dva",n3:"Tri",n4:"Četiri",n5:"Pet",n6:"Šest",ime:"Ime djeteta (samo vaša snimka)"};
 COLORS.forEach((c,i)=>FIXED["f"+i]=`Pronađi ${c[0]} boju!`);
 function clipText(n){
+  let mm=/^z(\d+)$/.exec(n);if(mm&&typeof RSENT!=="undefined"&&RSENT[+mm[1]])return RSENT[+mm[1]].t;
+  mm=/^x(\d+)_(\d+)$/.exec(n);if(mm&&typeof STORIES!=="undefined")return STORIES[+mm[1]].pg[+mm[2]][0];
+  mm=/^u(\d+)_(\d+)$/.exec(n);if(mm&&typeof STORIES!=="undefined")return STORIES[+mm[1]].q[+mm[2]][0];
+  mm=/^t(\d+)$/.exec(n);if(mm&&typeof STORIES!=="undefined"&&STORIES[+mm[1]])return "Priča: "+STORIES[+mm[1]].n;
+  if(n.startsWith("v_")&&typeof VWORDS!=="undefined")return VWORDS[n]||n;
   const y=/^y(\d+)_(\d)$/.exec(n);if(y)return (L[+y[1]][0]+L[[0,8,12,20,26][+y[2]]][0]).toLowerCase()+" (slog)";
   const m=/^([klw])(\d+)$/.exec(n);
   if(m){const l=L[+m[2]];return m[1]==="k"?`${l[0]}, kao ${l[2]}`:m[1]==="l"?`${l[0]} (samo slovo)`:l[2]}
@@ -897,7 +933,9 @@ const NEWTXT={q9:"Koje slovo čuješ?",q10:"Pronađi sva ova slova!",q11:"Prona�
  o5:"Novo ostrvo te čeka sutra!",o6:"Iznenađenje! Dodirni poklon!",o7:"Novi stiker!",o8:"Nova kartica za tvoju kolekciju!",o9:"Dnevni poklon! Bravo što učiš svaki dan!",
  o10:"Riječ je pročitana! Bravo!",o11:"Zlatna kartica! Znaš i malo slovo!",o12:"Otvoren je novi paket stikera!",o13:"Paket je pun! Novi pehar!",
  r0:"mama.",r1:"babo.",r2:"nena.",r3:"Alma.",r4:"dedo.",r5:"beba.",
- q20:"Spoji glasove i pročitaj slog!",q21:"Koji slog čuješ?",q22:"Složi riječ od slogova!",q23:"Složi slog koji čuješ!",o14:"Bravo! Znaš nove slogove!"};
+ q20:"Spoji glasove i pročitaj slog!",q21:"Koji slog čuješ?",q22:"Složi riječ od slogova!",q23:"Složi slog koji čuješ!",o14:"Bravo! Znaš nove slogove!",
+ q24:"Dodiruj riječi jednu po jednu i čitaj!",q25:"Složi rečenicu!",q26:"Koja rečenica ide uz sliku?",q27:"Slušaj priču!",q28:"Sada čitaj sam! Dodirni riječ ako trebaš pomoć.",q29:"Odgovori na pitanja o priči!",
+ o15:"Priča je pročitana! Bravo!",o16:"Otvorena je nova priča!"};
 const EXTRA=new Set(["o1", "o10", "o11", "o12", "o13", "o14", "o2", "o3", "o4", "o5", "o6", "o7", "o8", "o9", "q10", "q11", "q12", "q13", "q14", "q15", "q16", "q17", "q18", "q19", "q20", "q21", "q22", "q23", "q9", "r0", "r1", "r2", "r3", "r4", "r5", "y10_0", "y10_1", "y10_2", "y10_3", "y10_4", "y11_0", "y11_1", "y11_2", "y11_3", "y11_4", "y13_0", "y13_1", "y13_2", "y13_3", "y13_4", "y14_0", "y14_1", "y14_2", "y14_3", "y14_4", "y15_0", "y15_1", "y15_2", "y15_3", "y15_4", "y16_0", "y16_1", "y16_2", "y16_3", "y16_4", "y17_0", "y17_1", "y17_2", "y17_3", "y17_4", "y18_0", "y18_1", "y18_2", "y18_3", "y18_4", "y19_0", "y19_1", "y19_2", "y19_3", "y19_4", "y1_0", "y1_1", "y1_2", "y1_3", "y1_4", "y21_0", "y21_1", "y21_2", "y21_3", "y21_4", "y22_0", "y22_1", "y22_2", "y22_3", "y22_4", "y23_0", "y23_1", "y23_2", "y23_3", "y23_4", "y24_0", "y24_1", "y24_2", "y24_3", "y24_4", "y25_0", "y25_1", "y25_2", "y25_3", "y25_4", "y27_0", "y27_1", "y27_2", "y27_3", "y27_4", "y28_0", "y28_1", "y28_2", "y28_3", "y28_4", "y29_0", "y29_1", "y29_2", "y29_3", "y29_4", "y2_0", "y2_1", "y2_2", "y2_3", "y2_4", "y3_0", "y3_1", "y3_2", "y3_3", "y3_4", "y4_0", "y4_1", "y4_2", "y4_3", "y4_4", "y5_0", "y5_1", "y5_2", "y5_3", "y5_4", "y6_0", "y6_1", "y6_2", "y6_3", "y6_4", "y7_0", "y7_1", "y7_2", "y7_3", "y7_4", "y9_0", "y9_1", "y9_2", "y9_3", "y9_4"]);
 const X=n=>recs[n]||EXTRA.has(n)?n:null;
 function aud(n){if(recs[n])return new Audio(recs[n]);return cache[n]||(cache[n]=new Audio("a/"+n+".mp3"))}
@@ -996,7 +1034,7 @@ function islandState(k,r=REG()){
   }
   return "open";
 }
-function curIsland(r=REG()){if(r==="words"||r==="syl")return -1;const o=ORD();for(let k=0;k<o.length;k++){const st=islandState(k,r);if(st==="open"||st==="moon")return k}return -1}
+function curIsland(r=REG()){if(r==="words"||r==="syl"||r==="read")return -1;const o=ORD();for(let k=0;k<o.length;k++){const st=islandState(k,r);if(st==="open"||st==="moon")return k}return -1}
 function learnedSet(){return ORD().filter(i=>MAP.done[i])}
 function allowed(){
   if(P.unlockAll)return L.map((_,i)=>i);
@@ -1137,9 +1175,9 @@ $("buddy").onclick=()=>{anim("dance");seq(["ime","hi"])};
 $("helloBtn").onclick=()=>{anim("dance");seq(["ime","hi"])};
 
 /* ================= views ================= */
-const FIT={me:".mepick",home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",sylv:"#syBody",scene:".scwrap"};
+const FIT={me:".mepick",home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",sylv:"#syBody",readv:"#rdBody",scene:".scwrap"};
 Object.entries(FIT).forEach(([v,sel])=>{const el=$(v);if(!el)return;el.classList.add("fit");const g=el.querySelector(sel);if(g)g.setAttribute("data-grow","")});
-const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write","who","me","rep","sylv"];
+const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write","who","me","rep","sylv","readv"];
 let HUB="home",MISSION=null;
 function go(v){
   if(v!=="bal")stopBal();
@@ -1219,7 +1257,7 @@ $("gX").onclick=()=>{$("gate").classList.remove("on");gateCb=null};
 /* ================= progress report for parents ================= */
 let REPK=CUR;
 function repData(id){
-  const map=Object.assign({done:{},st:{},castle:{},started:{}},ldP(id,"slova-map",{}));map.sy=Object.assign({done:{},castle:{}},map.sy||{});map.low=Object.assign({done:{},castle:{}},map.low||{});map.wd=Object.assign({done:{}},map.wd||{});map.fin=map.fin||{};
+  const map=Object.assign({done:{},st:{},castle:{},started:{}},ldP(id,"slova-map",{}));map.sy=Object.assign({done:{},castle:{}},map.sy||{});map.rd=Object.assign({done:{}},map.rd||{});map.low=Object.assign({done:{},castle:{}},map.low||{});map.wd=Object.assign({done:{}},map.wd||{});map.fin=map.fin||{};
   return{p:profP(id),map,stats:ldP(id,"slova-stats",{})||{},hist:ldP(id,"slova-hist",{})||{},daily:Object.assign({streak:0,best:0,d:""},ldP(id,"slova-daily",{})),stars:+ldP(id,"slova-stars",0)||0,owned:(ldP(id,"slova-stickers",[])||[]).length};
 }
 function renderRep(){
@@ -1243,6 +1281,7 @@ function renderRep(){
     ${split?`<div class="kpi"><b>${lowN}/30</b><span>malih slova naučeno</span></div>`:""}
     <div class="kpi"><b>${Object.keys(d.map.sy.done).length}/25</b><span>ostrva slogova</span></div>
     <div class="kpi"><b>${wdN}/${WORDS.length}</b><span>pročitanih riječi</span></div>
+    <div class="kpi"><b>${Object.keys(d.map.rd.done).filter(k=>k[0]==="i").length}/${RISL.length} · ${Object.keys(d.map.rd.done).filter(k=>k[0]==="s").length}/${STORIES.length}</b><span>rečenice · priče</span></div>
     <div class="kpi"><b>${cast}</b><span>položenih dvoraca${d.map.fin.cap?" · 👑 završni ispit":""}</span></div>
     <div class="kpi"><b>${week} min</b><span>ove sedmice</span></div>
     <div class="kpi"><b>${d.daily.best||0}</b><span>najviše dana zaredom</span></div>
@@ -2007,6 +2046,7 @@ $("pSave").onclick=()=>{
 function mapLayout(r){
   const nodes=[];let x=110;
   if(r==="words"){WORDORD().forEach((k,n)=>{nodes.push({t:"word",k,x,y:50+22*Math.sin(n*1.1)});x+=170});return{nodes,w:x+60}}
+  if(r==="read"){rdNodes().forEach((n,j)=>{nodes.push({t:"rd",j,x,y:50+22*Math.sin(j*1.1)});x+=j===RISL.length-1?260:220});return{nodes,w:x+60}}
   if(r==="syl"){CONS().forEach((c,k)=>{nodes.push({t:"syl",k,i:c,x,y:50+24*Math.sin(k*0.9)});x+=132;
       if(k%5===4){const g=Math.floor(k/5);nodes.push({t:"scastle",g,x,y:50+24*Math.sin(k*0.9+0.45)});x+=104;nodes.push({t:"bridge",g,sy:1,x:x-52,y:50});x+=40}});
     nodes.push({t:"towords",x:x+40,y:50});return{nodes,w:x+220}}
@@ -2019,7 +2059,7 @@ function mapLayout(r){
   return{nodes,w:x+200};
 }
 function renderTabs(){
-  const t=[["cap","ABC","Velika slova"]];if(SPLIT())t.push(["low","abc","Mala slova"]);t.push(["syl","MA","Slogovi"]);t.push(["words","📖","Riječi"]);
+  const t=[["cap","ABC","Velika slova"]];if(SPLIT())t.push(["low","abc","Mala slova"]);t.push(["syl","MA","Slogovi"]);t.push(["words","📖","Riječi"]);t.push(["read","📚","Čitanje"]);
   const r=REG();
   $("rTabs").innerHTML=t.map(([k,ic,nm])=>{const lk=k==="low"&&!lowOpen();return `<button data-reg="${k}" class="${r===k?"sel":""}${lk?" locked":""}"><b>${ic}</b><span>${nm}${lk?" 🔒":""}</span></button>`}).join("");
 }
@@ -2053,6 +2093,10 @@ function renderMap(){
     else if(n.t==="scastle"){const cs=CONS().slice(n.g*5,n.g*5+5),ready=cs.every(i=>MAP.sy.done[i]),pass=MAP.sy.castle[n.g];
       html+=`<button class="isl castle${ready||pass?"":" lock"}${ready&&!pass?" cur":""}" data-scastle="${n.g}" style="${st}" aria-label="Dvorac slogova">${pass?"🏰":"🏯"}<small>${pass?"🚩":""}</small></button>`;
       if(ready&&!pass&&!tokenAt)tokenAt=[n.x,Y(n.y)]}
+    else if(n.t==="rd"){const s=rdState(n.j),nd=rdNodes()[n.j],nm=rdName(nd);
+      if(!tokenAt&&s!=="done")tokenAt=[n.x,Y(n.y)];
+      const stars=MAP.rd.done[rdKey(nd)]?"⭐⭐⭐":(MAP.rd.st[rdKey(nd)]||[]).map(x=>x?"⭐":"").join("");
+      html+=`<button class="isl word rd ${s==="done"?"done":s==="open"?"open":"lock"}${s==="open"&&tokenAt&&tokenAt[0]===n.x?" cur":""}" data-rd="${n.j}" style="${st}" aria-label="${esc(nm)}"><b>${s==="open"||s==="done"?"":"🔒 "}${nd.kind==="i"?"📝":"📖"} ${esc(nm)}</b><small>${stars}</small></button>`}
     else if(n.t==="towords"){html+=`<button class="isl region" style="${st}" data-towords="1">📖<br>Riječi<br><small style="position:static">➜</small></button>`}
     else if(n.t==="final"){html+=`<button class="isl final${MAP.fin[r]?"":" cur"}" data-final="1" style="${st}" aria-label="Završni ispit">👑<small>${MAP.fin[r]?"🏆":"ispit"}</small></button>`;
       if(!tokenAt&&cur<0)tokenAt=[n.x,Y(n.y)]}
@@ -2070,6 +2114,9 @@ function renderMap(){
   if(r==="words"){const n=WORDS.filter((_,k)=>MAP.wd.done[k]).length,wo=WORDORD(),open=wo.find(k=>wordState(k)==="open"),nx=open!=null?open:wo.find(k=>wordState(k)!=="done");
     if(nx==null)note=`Bravo! Sve riječi su pročitane (${n}/${WORDS.length}).`;else
     note=wordState(nx)==="letters"?`Za riječ ${WORDS[nx].w} prvo nauči slova: ${wLetters(WORDS[nx].w).filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}.`:`Sljedeća riječ: ${WORDS[nx].w} · Pročitane riječi: ${n}/${WORDS.length}`}
+  else if(r==="read"){const ns=rdNodes(),j=ns.findIndex((_,j)=>rdState(j)!=="done"),s=j>=0?rdState(j):"",ni=Object.keys(MAP.rd.done).filter(k=>k[0]==="i").length,nsx=Object.keys(MAP.rd.done).filter(k=>k[0]==="s").length;
+    note=j<0?`Bravo! Sve rečenice i sve priče su pročitane! 🎉`:s==="letters"?`Za „${rdName(ns[j])}“ prvo nauči slova: ${[...rdLetters(ns[j])].filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}.`:
+      `Sljedeće: ${ns[j].kind==="i"?"rečenice":"priča"} „${rdName(ns[j])}“ · Rečenice ${ni}/${RISL.length} · Priče ${nsx}/${STORIES.length}`}
   else if(r==="syl"){const cs=CONS(),n=cs.filter(i=>MAP.sy.done[i]).length,k=cs.findIndex((_,k)=>sylState(k)!=="done"),s=k>=0?sylState(k):"";
     note=k<0?`Bravo! Svi slogovi su naučeni (${n}/25) 🎉`:s==="letters"?`Za slogove ${VOW.map(v=>SYL(cs[k],v)).join(" ")} prvo nauči slova: ${[cs[k],...VOW].filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}.`:
       s==="lock"?`Položi dvorac slogova da otvoriš nova ostrva. Naučeno: ${n}/25`:`Sljedeće: ${VOW.map(v=>SYL(cs[k],v)).join(" ")} · Naučeno: ${n}/25 ostrva slogova`}
@@ -2112,6 +2159,11 @@ $("seain").addEventListener("click",e=>{
     if(ready||MAP.sy.castle[g]){startSylCastle(g);return}
     if((g===0||MAP.sy.castle[g-1])&&(P.unlockAll||[...cs,...VOW].every(i=>MAP.done[i]))){askSkip(`Već zna ove slogove (${cs.map(c=>SYL(c,0)).join(" ")}…)? Položite dvorac slogova i preskočite ova ostrva.`,()=>startSylCastle(g));return}
     sfx("bad");toast("🏯","Prvo završi ostrva slogova!");return}
+  const rdb=e.target.closest("[data-rd]");
+  if(rdb){const j=+rdb.dataset.rd,s=rdState(j),nd=rdNodes()[j];
+    if(s==="letters"){sfx("bad");toast("🔤",`Prvo nauči slova: ${[...rdLetters(nd)].filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}`);return}
+    if(s==="lock"){sfx("bad");toast("🔒",nd.kind==="s"?"Prvo pročitaj prethodnu priču!":"Prvo završi prethodne rečenice!");return}
+    openRdIsland(j);return}
   if(e.target.closest("[data-towords]")){MAP.reg="words";saveMap();sfx("flip");renderMap()}
 });
 
@@ -2126,6 +2178,10 @@ function renderIsland(){
   let st,done,stn,title;
   if(ISL.kind==="word"){const k=ISL.k,wd=WORDS[k];st=MAP.wd.st[k]||[false,false,false];done=MAP.wd.done[k];stn=WSTN;title="Riječ "+wd.w;
     $("iLetter").style.background="#fff";$("iLetter").style.color="var(--ink)";$("iLetter").innerHTML=`<span style="font-size:.55em;letter-spacing:4px">${wd.w}</span>`;$("iPic").innerHTML=wordPic(k)}
+  else if(ISL.kind==="rd"){const nd=rdNodes()[ISL.j],key=rdKey(nd);st=MAP.rd.st[key]||[false,false,false];done=MAP.rd.done[key];stn=nd.kind==="i"?RSTN:PSTN;
+    title=(nd.kind==="i"?"Rečenice: ":"Priča: ")+rdName(nd);
+    $("iLetter").style.background=nd.kind==="i"?"#3a86ff":"#8338ec";$("iLetter").style.color="#fff";$("iLetter").innerHTML=`<span class="sylist">${nd.kind==="i"?"📝":"📖"}<br>${esc(rdName(nd))}</span>`;
+    $("iPic").innerHTML=picOne(rdPics(nd)[0])}
   else if(ISL.kind==="syl"){const c=ISL.c;st=MAP.sy.st[c]||[false,false,false];done=MAP.sy.done[c];stn=SSTN;title="Ostrvo slogova "+UP(L[c][0]);
     $("iLetter").style.background=col(c);$("iLetter").style.color="";$("iLetter").innerHTML=`<span class="sylist">${VOW.map(v=>SYL(c,v)).join(" ")}</span>`;$("iPic").innerHTML=picH(c)}
   else{const i=ISL.i,l=L[i],c=CH(ISL.r);st=c.st[i]||[false,false,false];done=c.done[i];stn=STN;
@@ -2134,11 +2190,11 @@ function renderIsland(){
     $("iLetter").innerHTML=!SPLIT()?`${l[0]}<small>${l[1]}</small>`:`${l[ci]}`;$("iPic").innerHTML=picH(i)}
   const next=st.indexOf(false);
   $("iTitle").textContent=title;
-  $("iMsg").textContent=done?"Ostrvo je završeno! Možeš ga igrati ponovo.":next===0?(ISL.kind==="word"?"Hajde da pročitamo riječ!":ISL.kind==="syl"?"Hajde da spojimo slova u slogove!":"Hajde da naučimo novo slovo!"):"Bravo! Idemo dalje!";
+  $("iMsg").textContent=done?"Ostrvo je završeno! Možeš ga igrati ponovo.":next===0?(ISL.kind==="word"?"Hajde da pročitamo riječ!":ISL.kind==="syl"?"Hajde da spojimo slova u slogove!":ISL.kind==="rd"?(rdNodes()[ISL.j].kind==="s"?"Hajde da čitamo priču!":"Hajde da čitamo rečenice!"):"Hajde da naučimo novo slovo!"):"Bravo! Idemo dalje!";
   $("stations").innerHTML=stn.map((s,k)=>`<button class="stn${st[k]?" done":""}${k===next?" next":""}" data-stn="${k}" style="background:${s[2]}" ${!done&&k>next&&next>=0?"disabled":""}><b>${st[k]?"✅":s[0]}</b>${s[1]}</button>`).join("");
 }
-$("iLetter").onclick=()=>seq(ISL.kind==="syl"?sylIntro(ISL.c):ISL.kind==="word"?[...wLetters(WORDS[ISL.k].w).map(i=>"l"+i),...wordClips(ISL.k)]:["k"+ISL.i]);
-$("iWord").onclick=()=>seq(ISL.kind==="syl"?sylIntro(ISL.c):ISL.kind==="word"?wordClips(ISL.k):["k"+ISL.i]);
+$("iLetter").onclick=()=>seq(ISL.kind==="rd"?rdIntro(rdNodes()[ISL.j]):ISL.kind==="syl"?sylIntro(ISL.c):ISL.kind==="word"?[...wLetters(WORDS[ISL.k].w).map(i=>"l"+i),...wordClips(ISL.k)]:["k"+ISL.i]);
+$("iWord").onclick=()=>seq(ISL.kind==="rd"?rdIntro(rdNodes()[ISL.j]):ISL.kind==="syl"?sylIntro(ISL.c):ISL.kind==="word"?wordClips(ISL.k):["k"+ISL.i]);
 function nextGame(){
   const all=["bal","hunt","pairs","paint"],last=MAP.lastG||[];
   const fresh=all.filter(g=>!last.includes(g)),pick=(fresh.length?fresh:all)[rnd((fresh.length?fresh:all).length)];
@@ -2148,6 +2204,7 @@ $("stations").addEventListener("click",e=>{
   const b=e.target.closest("[data-stn]");if(!b||b.disabled)return;const k=+b.dataset.stn;
   if(ISL.kind==="word"){MISSION={w:ISL.k,st:k,word:true};go("wordv");wordStation(ISL.k,k);return}
   if(ISL.kind==="syl"){MISSION={sy:true,c:ISL.c,st:k};go("sylv");sylStation(ISL.c,k);return}
+  if(ISL.kind==="rd"){MISSION={rd:true,j:ISL.j,st:k};go("readv");rdStation(ISL.j,k);return}
   const i=ISL.i,low=ISL.r==="low";
   MISSION={i,st:k,n:0,r:ISL.r};
   if(k===0)openTrace(i,true,low);
@@ -2161,6 +2218,18 @@ $("stations").addEventListener("click",e=>{
 $("lDone").onclick=()=>{};
 async function missionDone(){
   const m=MISSION;if(!m)return;MISSION=null;
+  if(m.rd){
+    const nd=rdNodes()[m.j],key=rdKey(nd),st=MAP.rd.st[key]||(MAP.rd.st[key]=[false,false,false]);st[m.st]=true;
+    const finished=st.every(Boolean)&&!MAP.rd.done[key];if(finished)MAP.rd.done[key]=true;
+    saveMap();ISL={kind:"rd",j:m.j};go("island");renderIsland();
+    if(finished){sfx("fanfare");rain(nd.kind==="s"?["📖","⭐","🎉"]:["📝","⭐","🎉"]);
+      const got=nd.kind==="s"?giveSticker(true):null;
+      toast(got||(nd.kind==="s"?"📖":"📝"),nd.kind==="s"?`Priča „${rdName(nd)}“ je pročitana!`+(got?" Novi stiker!":""):`Rečenice „${rdName(nd)}“ su pročitane!`);
+      await seq([X(nd.kind==="s"?"o15":"o10")||"win"]);
+      const nx=rdNodes()[m.j+1];if(nx&&nx.kind==="s"&&rdState(m.j+1)==="open"){toast("📖",`Nova priča: „${rdName(nx)}“!`);await seq([X("o16")].filter(Boolean))}
+      afterProgress();await wait(600);if(on("island"))go("home")}
+    else{sfx("good");rain(["⭐"])}
+    return}
   if(m.sy){
     const st=MAP.sy.st[m.c]||(MAP.sy.st[m.c]=[false,false,false]);st[m.st]=true;
     const finished=st.every(Boolean)&&!MAP.sy.done[m.c];if(finished)MAP.sy.done[m.c]=true;
@@ -2225,6 +2294,167 @@ $("wvBody").addEventListener("click",async e=>{
   const b=e.target.closest("[data-wo]");if(!b)return;
   if(+b.dataset.wo===WV.k){WV.lock=true;b.classList.add("good");right();await seq([praise(),...wordClips(WV.k)]);if(on("wordv")&&MISSION)missionDone()}
   else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");wrong();seq(["no"])}
+});
+
+/* ===== Čitanje content: 8 sentence islands x 4 sentences, 10 stories x 5 pages + 3 questions ===== */
+const RISL=[
+ {n:"Porodica",s:[["Ovo je mama.",["mama"]],["Ovo je babo.",["babo"]],["Mama i babo.",["mama","babo"]],["Nena i dedo.",["nena","dedo"]]]},
+ {n:"Beba",s:[["Beba je mala.",["beba"]],["Alma ljubi bebu.",["alma","beba"]],["Nena nosi bebu.",["nena","beba"]],["Beba ima balon.",["beba","balon"]]]},
+ {n:"Životinje",s:[["Mačka je mala.",["mačka"]],["Pas je veliki.",["pas"]],["Zec ima duge uši.",["zec"]],["Lav je jak.",["lav"]]]},
+ {n:"Hrana",s:[["Ovo je jabuka.",["jabuka"]],["Dedo jede hljeb.",["dedo","hljeb"]],["Alma voli džem.",["alma","džem"]],["Torta je slatka.",["torta"]]]},
+ {n:"Igra",s:[["Đak ima fudbal.",["đak","fudbal"]],["Balon leti.",["balon"]],["Voz ide brzo.",["voz"]],["Igračka je na stolu.",["igračka"]]]},
+ {n:"Napolju",s:[["Sunce sija.",["sunce"]],["Drvo je zeleno.",["drvo"]],["Cvijet je lijep.",["cvijet"]],["Gljiva je u šumi.",["gljiva","drvo"]]]},
+ {n:"Kod kuće",s:[["Kuća je velika.",["kuća"]],["Mama nosi šešir.",["mama","šešir"]],["Babo ima ljestve.",["babo","ljestve"]],["Riba pliva.",["riba"]]]},
+ {n:"Smiješno",s:[["Žaba skače.",["žaba"]],["Ovca kaže: Beee!",["ovca"]],["Ćuk spava danju.",["ćuk"]],["Pas ima veliku njušku.",["pas","njuška"]]]}
+];
+const STORIES=[
+ {n:"Almin balon",pg:[["Alma ima balon.",["alma","balon"]],["Alma se igra s balonom.",["alma","balon"]],["Vjetar puše. Balon leti!",["balon","💨"]],["Balon je na drvetu.",["drvo","balon"]],["Babo uzme ljestve i spusti balon. Alma je sretna!",["babo","ljestve","balon"]]],
+  q:[["Šta Alma ima?",["balon","riba","auto"]],["Gdje je balon?",["drvo","kuća","voz"]],["Ko je spustio balon?",["babo","nena","beba"]]]},
+ {n:"Gladna mačka",pg:[["Mačka je gladna.",["mačka"]],["Mačka vidi ribu.",["mačka","riba"]],["Riba je u vodi.",["riba","💧"]],["Nena daje mački mlijeko.",["nena","mačka","🥛"]],["Sada je mačka sita. Mačka spava.",["mačka","💤"]]],
+  q:[["Ko je gladan?",["mačka","pas","zec"]],["Šta mačka vidi?",["riba","jabuka","šešir"]],["Ko daje mlijeko?",["nena","dedo","beba"]]]},
+ {n:"Zec i jabuka",pg:[["Zec ide kroz šumu.",["zec","drvo"]],["Na drvetu je jabuka.",["drvo","jabuka"]],["Zec skače, ali ne može.",["zec"]],["Žaba kaže: Ja ću ti pomoći!",["žaba","zec"]],["Žaba skoči i jabuka padne. Zec i žaba jedu jabuku.",["zec","žaba","jabuka"]]],
+  q:[["Šta je na drvetu?",["jabuka","riba","lav"]],["Ko pomaže zecu?",["žaba","ovca","mačka"]],["Ko jede jabuku?",["zec","pas","lav"]]]},
+ {n:"Dedin voz",pg:[["Dedo ima mali voz.",["dedo","voz"]],["Voz ide oko kuće.",["voz","kuća"]],["U vozu su lav, pas i ovca.",["voz","lav","pas","ovca"]],["Tu-tu! Voz staje.",["voz"]],["Svi izlaze. Dedo se smije.",["dedo"]]],
+  q:[["Ko ima voz?",["dedo","mama","đak"]],["Ko je u vozu?",["lav","riba","ćuk"]],["Oko čega ide voz?",["kuća","sunce","gljiva"]]]},
+ {n:"Rođendan",pg:[["Danas je Almin rođendan.",["alma","🎉"]],["Mama pravi tortu.",["mama","torta"]],["Nena donosi poklon.",["nena","🎁"]],["U poklonu je igračka.",["🎁","igračka"]],["Alma puše svjećice. Sretan rođendan!",["alma","torta"]]],
+  q:[["Šta pravi mama?",["torta","hljeb","džem"]],["Ko donosi poklon?",["nena","babo","beba"]],["Šta je u poklonu?",["igračka","čarapa","gljiva"]]]},
+ {n:"Izgubljena čarapa",pg:[["Beba ima jednu čarapu.",["beba","čarapa"]],["Gdje je druga čarapa?",["čarapa","❓"]],["Mama traži po kući.",["mama","kuća"]],["Pas ima nešto u njušci.",["pas","njuška"]],["To je čarapa! Pas se igra.",["pas","čarapa"]]],
+  q:[["Šta je izgubljeno?",["čarapa","šešir","balon"]],["Ko traži čarapu?",["mama","dedo","ovca"]],["Ko je imao čarapu?",["pas","mačka","zec"]]]},
+ {n:"Đak i ćuk",pg:[["Đak ide u školu.",["đak","🏫"]],["U torbi ima hljeb i jabuku.",["hljeb","jabuka"]],["Na putu vidi ćuka na drvetu.",["ćuk","drvo"]],["Ćuk kaže: Hu-hu!",["ćuk"]],["Đak se smije i maše ćuku.",["đak","ćuk"]]],
+  q:[["Gdje ide đak?",["🏫","🏖️","🛒"]],["Šta je u torbi?",["hljeb","lav","voz"]],["Ko kaže hu-hu?",["ćuk","žaba","ovca"]]]},
+ {n:"Žaba i gljiva",pg:[["Pada kiša.",["🌧️"]],["Mala gljiva raste u šumi.",["gljiva","drvo"]],["Žaba se krije pod gljivom.",["žaba","gljiva"]],["Onda izađe sunce.",["sunce"]],["Žaba skače i pjeva: Kre-kre!",["žaba","sunce"]]],
+  q:[["Šta pada?",["🌧️","❄️","🍂"]],["Gdje se krije žaba?",["gljiva","šešir","auto"]],["Šta izađe na kraju?",["sunce","lav","beba"]]]},
+ {n:"Dino i fudbal",pg:[["Dino ima novi fudbal.",["👦","fudbal"]],["Dino i pas igraju fudbal.",["👦","pas","fudbal"]],["Pas udari loptu. Gol!",["pas","fudbal"]],["Lopta je u cvijeću.",["fudbal","cvijet"]],["Dino kaže: Bravo, pse!",["👦","pas"]]],
+  q:[["Šta Dino ima?",["fudbal","ljestve","torta"]],["Ko daje gol?",["pas","mačka","zec"]],["Gdje je lopta?",["cvijet","voz","kuća"]]]},
+ {n:"Laku noć",pg:[["Vani je mrak.",["🌙"]],["Ovca spava. Lav spava.",["ovca","lav"]],["Ćuk ne spava. Ćuk gleda.",["ćuk"]],["Mama čita priču.",["mama","📖"]],["Alma zatvori oči. Laku noć, Alma!",["alma","🌙"]]],
+  q:[["Ko ne spava?",["ćuk","ovca","lav"]],["Šta mama čita?",["📖","🎁","⚽"]],["Šta je vani?",["🌙","sunce","🌈"]]]}
+];
+
+/* ===== Čitanje engine ===== */
+MAP.rd=Object.assign({done:{},st:{}},MAP.rd||{});
+const RSTN=[["👆","Čitaj","#3a86ff"],["🧩","Složi rečenicu","#ff5d5d"],["🖼️","Pronađi rečenicu","#8338ec"]];
+const PSTN=[["👂","Slušaj priču","#3a86ff"],["📖","Čitaj sam","#ff5d5d"],["❓","Pitanja","#8338ec"]];
+const RSENT=[];RISL.forEach((isl,k)=>isl.s.forEach((x,j)=>RSENT.push({t:x[0],p:x[1],i:k,z:k*4+j})));
+const LETRX=/[^A-ZČĆŽŠĐ]/g;
+const txtLetters=t=>new Set(t.toUpperCase().split(/\s+/).map(w=>w.replace(LETRX,"")).filter(Boolean).flatMap(wLetters));
+function rdLetters(nd){const ts=nd.kind==="i"?RISL[nd.k].s.map(x=>x[0]):STORIES[nd.k].pg.map(x=>x[0]);const out=new Set();ts.forEach(t=>txtLetters(t).forEach(i=>out.add(i)));return out}
+function RORD(){const o=ORD(),pos=i=>o.indexOf(i);const mx=k=>Math.max(...[...rdLetters({kind:"i",k})].map(pos));return RISL.map((_,k)=>k).sort((a,b)=>mx(a)-mx(b)||a-b)}
+const rdNodes=()=>[...RORD().map(k=>({kind:"i",k})),...STORIES.map((_,k)=>({kind:"s",k}))];
+const rdKey=nd=>nd.kind+nd.k;
+const rdName=nd=>nd.kind==="i"?RISL[nd.k].n:STORIES[nd.k].n;
+const rdPics=nd=>nd.kind==="i"?RISL[nd.k].s[0][1]:STORIES[nd.k].pg[0][1];
+function rdState(j){
+  const ns=rdNodes(),nd=ns[j];
+  if(MAP.rd.done[rdKey(nd)])return "done";
+  if(P.unlockAll)return "open";
+  if(![...rdLetters(nd)].every(i=>MAP.done[i]))return "letters";
+  if(j>0&&!MAP.rd.done[rdKey(ns[j-1])])return "lock";
+  return "open";
+}
+function picOne(x){if(WPIC[x])return `<svg class="ill" viewBox="-4 -4 108 108" aria-hidden="true">${PG}${WPIC[x]}</g></svg>`;const i=L0.findIndex(l=>l[2]===x);return i>=0?picH(i):`<span class="remo">${x}</span>`}
+const picsH=list=>`<div class="rpics">${list.map(picOne).join("")}</div>`;
+const showT=w=>CAPSONLY()?w.toUpperCase():w;
+const rdWords=t=>t.split(" ");
+const wClean=w=>w.toLowerCase().replace(/[^a-zčćžšđ]/g,"");
+const wSlug=w=>wClean(w).replace(/dž/g,"dzx").replace(/č/g,"cx").replace(/ć/g,"cy").replace(/ž/g,"zx").replace(/š/g,"sx").replace(/đ/g,"dx");
+const RNAMES={mama:"r0",babo:"r1",nena:"r2",alma:"r3",dedo:"r4",beba:"r5"};
+const VWORDS={};[...RISL.flatMap(i=>i.s.map(x=>x[0])),...STORIES.flatMap(S=>[...S.pg.map(x=>x[0]),...S.q.map(x=>x[0])])].forEach(t=>rdWords(t).forEach(w=>{const c=wClean(w);if(c&&L0.findIndex(l=>l[2]===c)<0)VWORDS["v_"+wSlug(w)]=c}));
+/* one word: its own clip, else the letter-word clip, else sounded out (syllables and letter sounds) */
+function wordSnd(w){
+  const c=wClean(w);if(!c)return [];
+  if(X("v_"+wSlug(w)))return ["v_"+wSlug(w)];
+  const li=L0.findIndex(l=>l[2]===c);if(li>=0)return ["w"+li];
+  if(RNAMES[c]&&X(RNAMES[c]))return [RNAMES[c]];
+  const ls=wLetters(c.toUpperCase()),out=[];
+  for(let k=0;k<ls.length;k++){const a=ls[k],b=ls[k+1];
+    if(!VOW.includes(a)&&b!=null&&VOW.includes(b)){out.push(...sylSnd(a,b));k++}else out.push("l"+a)}
+  return out;
+}
+const textSnd=t=>rdWords(t).flatMap(wordSnd);
+const sentSnd=z=>X("z"+z)?["z"+z]:textSnd(RSENT[z].t);
+const pageSnd=(s,g)=>X(`x${s}_${g}`)?[`x${s}_${g}`]:textSnd(STORIES[s].pg[g][0]);
+const qSnd=(s,q)=>X(`u${s}_${q}`)?[`u${s}_${q}`]:[];
+const rdIntro=nd=>nd.kind==="s"?(X("t"+nd.k)?["t"+nd.k]:[]):sentSnd(nd.k*4);
+function openRdIsland(j){ISL={kind:"rd",j};MISSION=null;go("island");renderIsland();seq(rdIntro(rdNodes()[j]))}
+let RD=null;
+const wordsH=(t,cls="")=>`<div class="rwords" id="rdW">${rdWords(t).map((w,n)=>`<button class="rw ${cls}" data-n="${n}">${esc(showT(w))}</button>`).join("")}</div>`;
+async function hlWords(t,tok){
+  const ws=rdWords(t);
+  for(let n=0;n<ws.length;n++){if(RD!==tok||!on("readv"))return;const b=document.querySelector(`#rdW [data-n="${n}"]`);if(b)b.classList.add("hl");await seq(wordSnd(ws[n]));if(b)b.classList.remove("hl")}
+}
+function rdStation(j,st){
+  const nd=rdNodes()[j];RD={j,nd,st,k:0,lock:false};
+  $("rdTitle").textContent=(nd.kind==="i"?RSTN:PSTN)[st][1]+": "+rdName(nd);
+  if(nd.kind==="i"){const zs=RISL[nd.k].s.map((_,x)=>nd.k*4+x);RD.list=st===0?zs:shuffle(zs.slice());rdRound(true)}
+  else{RD.n=st===2?3:STORIES[nd.k].pg.length;storyRound(true)}
+}
+const rdDone=async()=>{rain(["⭐","📚","✨"]);await seq([praise()]);if(on("readv")&&MISSION)missionDone()};
+function rdRound(first){
+  const z=RD.list[RD.k],S=RSENT[z],dots=dotsH(RD.list.length,RD.k);RD.z=z;RD.pos=0;RD.lock=false;
+  if(RD.st===0){
+    $("rdBody").innerHTML=`${picsH(S.p)}${wordsH(S.t)}<p class="hint">Dodiruj riječi jednu po jednu.</p>${dots}`;
+    document.querySelector('#rdW [data-n="0"]').classList.add("next");
+    if(first)seq([X("q24")].filter(Boolean));
+  }else if(RD.st===1){
+    const ws=rdWords(S.t),tiles=shuffle(ws.map((w,n)=>({w,n})));
+    $("rdBody").innerHTML=`${picsH(S.p)}<div class="rwords">${ws.map((_,n)=>`<span class="rw slot" id="rs${n}"></span>`).join("")}</div><div class="rwords" id="rdB">${tiles.map(t=>`<button class="rw" data-w="${esc(t.w)}">${esc(showT(t.w))}</button>`).join("")}</div><button class="rsay" id="rdSay">🔊</button>${dots}`;
+    $("rdSay").onclick=()=>seq(sentSnd(z));
+    seq([...(first?[X("q25")]:[]),...sentSnd(z)].filter(Boolean));
+  }else{
+    const okL=x=>P.unlockAll||[...txtLetters(x.t)].every(i=>MAP.done[i]);
+    let pool=RSENT.filter(x=>x.z!==z&&x.p.join()!==S.p.join()&&!x.p.every(p=>S.p.includes(p)));const good=pool.filter(okL);if(good.length>=2)pool=good;
+    const opts=shuffle([S,...shuffle(pool).slice(0,2)]);
+    $("rdBody").innerHTML=`<p class="hint">Koja rečenica ide uz sliku?</p>${picsH(S.p)}<div class="ropts" id="rdO">${opts.map(x=>`<button data-z="${x.z}">${esc(showT(x.t))}</button>`).join("")}</div>${dots}`;
+    if(first)seq([X("q26")].filter(Boolean));
+  }
+}
+async function rdNext(){if(!on("readv")||!RD)return;RD.k++;if(RD.k<RD.list.length){await wait(400);if(on("readv")&&RD)rdRound(false);return}rdDone()}
+function storyRound(first){
+  const s=RD.nd.k,ST=STORIES[s],g=RD.k,tok=RD;RD.lock=false;
+  if(RD.st===2){
+    const Q=ST.q[g],opts=shuffle(Q[1].slice());RD.ans=Q[1][0];
+    $("rdBody").innerHTML=`<p class="rpg">Pitanje ${g+1} od ${ST.q.length}</p><p class="rq">${esc(showT(Q[0]))}</p><button class="rsay" id="rdSay">🔊</button><div class="qopts" id="rdQ">${opts.map(o=>`<button data-o="${esc(o)}">${picOne(o)}</button>`).join("")}</div>`;
+    $("rdSay").onclick=()=>seq([...qSnd(s,g)].length?qSnd(s,g):textSnd(Q[0]));
+    seq([...(first?[X("q29")]:[]),...(qSnd(s,g).length?qSnd(s,g):textSnd(Q[0]))].filter(Boolean));
+    return}
+  const [t,p]=ST.pg[g];
+  $("rdBody").innerHTML=`<p class="rpg">${esc(ST.n)} · strana ${g+1} od ${ST.pg.length}</p>${picsH(p)}${wordsH(t)}<div class="rbar">${RD.st===1?`<button class="rsay" id="rdSay">🔊</button>`:""}<button class="rnext" id="rdNx" ${RD.st===0?'style="visibility:hidden"':""}>➜</button></div>`;
+  $("rdNx").onclick=async()=>{if(RD!==tok)return;hush();sfx("flip");RD.k++;if(RD.k<RD.n){storyRound(false);return}right();rdDone()};
+  if(RD.st===1){$("rdSay").onclick=()=>seq(pageSnd(s,g));if(first)seq([X("q28")].filter(Boolean));return}
+  (async()=>{
+    if(first)await seq([X("t"+s),X("q27")].filter(Boolean));
+    if(RD!==tok||!on("readv"))return;
+    if(X(`x${s}_${g}`)){document.querySelectorAll("#rdW .rw").forEach(b=>b.classList.add("hl"));await seq([`x${s}_${g}`]);document.querySelectorAll("#rdW .rw").forEach(b=>b.classList.remove("hl"))}
+    else await hlWords(t,tok);
+    if(RD===tok&&on("readv")&&$("rdNx"))$("rdNx").style.visibility="visible";
+  })();
+}
+$("rdBody").addEventListener("click",async e=>{
+  if(!RD||RD.lock)return;
+  const wb=e.target.closest("#rdW .rw");
+  if(wb){const n=+wb.dataset.n,ws=rdWords(RD.nd.kind==="i"?RSENT[RD.z].t:STORIES[RD.nd.k].pg[RD.k][0]);
+    if(RD.nd.kind==="i"&&RD.st===0){
+      if(n!==RD.pos){seq(wordSnd(ws[n]));return}
+      wb.classList.remove("next");wb.classList.add("read");sfx("pop");RD.pos++;
+      const nx=document.querySelector(`#rdW [data-n="${RD.pos}"]`);if(nx)nx.classList.add("next");
+      if(RD.pos<ws.length){seq(wordSnd(ws[n]));return}
+      RD.lock=true;await seq(wordSnd(ws[n]));await seq(sentSnd(RD.z));right();await seq([praise()]);rdNext();return}
+    if(RD.st===1||RD.nd.kind==="s"){wb.classList.add("hl");await seq(wordSnd(ws[n]));wb.classList.remove("hl")}
+    return}
+  const t=e.target.closest("#rdB .rw");
+  if(t&&!t.disabled){const ws=rdWords(RSENT[RD.z].t);
+    if(t.dataset.w!==ws[RD.pos]){t.classList.remove("no");void t.offsetWidth;t.classList.add("no");sfx("bad");streak=0;return}
+    const sl=$("rs"+RD.pos);sl.textContent=t.textContent;sl.classList.remove("slot");sl.classList.add("read");
+    t.disabled=true;t.style.visibility="hidden";sfx("pop");RD.pos++;
+    if(RD.pos<ws.length){seq(wordSnd(t.dataset.w));return}
+    RD.lock=true;await seq(sentSnd(RD.z));right();await seq([praise()]);rdNext();return}
+  const o=e.target.closest("#rdO [data-z]");
+  if(o){if(+o.dataset.z===RD.z){RD.lock=true;o.classList.add("good");right();await seq([...sentSnd(RD.z),praise()]);rdNext()}
+    else{o.classList.remove("bad");void o.offsetWidth;o.classList.add("bad");wrong();seq(["no"])}
+    return}
+  const q=e.target.closest("#rdQ [data-o]");
+  if(q){if(q.dataset.o===RD.ans){RD.lock=true;q.classList.add("good");right();await seq([praise()]);if(!on("readv")||!RD)return;RD.k++;if(RD.k<RD.n){await wait(300);storyRound(false)}else rdDone()}
+    else{q.classList.remove("bad");void q.offsetWidth;q.classList.add("bad");wrong();seq(["no"])}}
 });
 
 /* ================= syllables (Slogovi): consonant + A E I O U ================= */
@@ -2498,6 +2728,7 @@ function trophies(){
   const t=[],cap=n=>["A M B O I","E N S L U","D T J V R","K Z P G H","C Č Ć Š Ž","F Đ Dž Lj Nj"][n];
   for(let g=0;g<6;g++)t.push({i:"🏰",n:`Dvorac ${g+1}: velika slova`,d:P.order==="abc"?"":cap(g),ok:!!MAP.castle[g]});
   t.push({i:"👑",n:"Završni ispit: velika slova",d:"sva velika slova",ok:!!MAP.fin.cap});
+  STORIES.forEach((S,k)=>t.push({i:"📖",n:`Priča: ${S.n}`,d:"",ok:!!MAP.rd.done["s"+k]}));
   for(let g=0;g<5;g++)t.push({i:"🧩",n:`Dvorac slogova ${g+1}`,d:CONS().slice(g*5,g*5+5).map(c=>SYL(c,0)).join(" "),ok:!!MAP.sy.castle[g]});
   if(SPLIT()){for(let g=0;g<6;g++)t.push({i:"🏯",n:`Dvorac ${g+1}: mala slova`,d:P.order==="abc"?"":cap(g).toLowerCase(),ok:!!MAP.low.castle[g]});
     t.push({i:"💎",n:"Završni ispit: mala slova",d:"sva mala slova",ok:!!MAP.fin.low})}
@@ -2541,6 +2772,9 @@ const GROUPS=[
   ["Riječi",L.map((_,i)=>"w"+i)],
   ["Riječi s ostrva (mama, babo, nena, Alma, dedo, beba)",["r0","r1","r2","r3","r4","r5"]],
   ["Nova uputstva",Object.keys(NEWTXT).filter(k=>k[0]!=="r")],
+  ["Rečenice (čitanje)",RSENT.map(x=>"z"+x.z)],
+  ["Priče: naslovi, strane i pitanja",STORIES.flatMap((S,s)=>["t"+s,...S.pg.map((_,g)=>`x${s}_${g}`),...S.q.map((_,q)=>`u${s}_${q}`)])],
+  ["Riječi iz rečenica i priča",Object.keys(VWORDS)],
   ["Slogovi (ma, me, mi…)",L.map((_,c)=>c).filter(c=>![0,8,12,20,26].includes(c)).flatMap(c=>[0,1,2,3,4].map(v=>"y"+c+"_"+v))],
   ["Brojevi",["n1","n2","n3","n4","n5","n6"]],
   ["Boje",COLORS.map((_,i)=>"f"+i)],
