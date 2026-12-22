@@ -117,6 +117,23 @@ input{font:inherit}
 #paint .prow{margin-top:clamp(6px,1.4vh,14px)}
 /* words */
 #wordv .wpic{font-size:min(170px,30vw,24vh)}
+#syBody{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:clamp(6px,2vh,22px)}
+#syBody .hint{margin:0;font-size:clamp(18px,2.6vh,26px)}
+#sylv .blend{display:flex;justify-content:center;align-items:center;gap:clamp(30px,12vw,190px);width:100%}
+#sylv .blend .wtile{height:min(170px,24vh);min-width:min(150px,28vw);font-size:min(120px,16vh);touch-action:none;user-select:none;position:relative;z-index:2}
+#sylv .blend .wtile.merged{min-width:min(300px,60vw);background:var(--ok)!important;letter-spacing:6px;animation:pop .5s}
+#sylv .bplus{font-size:min(56px,7vh);opacity:.45}
+#sylv .sydots{display:flex;gap:10px}
+#sylv .sydots i{width:18px;height:18px;border-radius:50%;background:#fff;box-shadow:0 2px 0 rgba(0,0,0,.12)}
+#sylv .sydots i.on{background:var(--ok)}
+#sylv .sypl{font-size:min(64px,9vh);background:var(--card);border-radius:50%;width:min(120px,16vh);height:min(120px,16vh);box-shadow:0 6px 0 rgba(0,0,0,.14);animation:pl 1.6s ease-in-out infinite}
+#sylv .wopts button{font-size:min(56px,7.5vh);min-width:min(150px,24vw);letter-spacing:4px}
+#sylv .wpic{font-size:min(130px,24vw,18vh)}
+#sylv .wslot{min-width:min(130px,22vw);font-size:min(60px,8vh);height:min(100px,13vh)}
+#sylv .wtiles .wtile{font-size:min(56px,7.5vh);height:min(100px,13vh);min-width:min(110px,20vw)}
+.isl.sy b{font-size:26px;letter-spacing:1px}
+.isl.sy.letters b{background:#c9d1de!important;color:#6b7280;font-size:18px}
+#iLetter .sylist{display:block;font-size:.3em;line-height:1.2;letter-spacing:1px;padding:0 6px}
 #wordv .wtiles{margin:clamp(6px,1.6vh,16px) 0}
 @media(max-height:700px){.wtile,.wslot{height:min(100px,12vh);font-size:min(64px,7.5vh)}}
 /* welcome (parent setup) also fits */
@@ -389,7 +406,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 .skipbox{display:grid;gap:14px;text-align:center}
 .skipbox .mw{font-size:22px}
 .skipbox .row2{display:flex;gap:12px;justify-content:center;flex-wrap:wrap}
-@media(max-width:600px){.rtabs button{font-size:16px;min-height:48px}.rtabs button b{font-size:19px}.wtile,.wslot{min-width:62px;height:76px;font-size:46px}.wopts button{font-size:30px;padding:10px 16px}}
+@media(max-width:600px){.rtabs{flex-wrap:nowrap;gap:6px}.rtabs button{min-width:0;flex-direction:column;gap:0;padding:4px 2px;font-size:12.5px;line-height:1.1;min-height:48px}.rtabs button b{font-size:18px}.wtile,.wslot{min-width:62px;height:76px;font-size:46px}.wopts button{font-size:30px;padding:10px 16px}}
 </style>
 <section class="v" id="hunt">
   <div class="top"><button class="back" data-go="home">← Nazad</button><p class="ttl">Pronađi sva slova</p><div class="stars" data-stars>⭐ 0</div></div>
@@ -404,6 +421,10 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 <section class="v" id="wordv">
   <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="wvTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
   <div id="wvBody"></div>
+</section>
+<section class="v" id="sylv">
+  <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="syTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
+  <div id="syBody"></div>
 </section>
 <section class="v" id="island">
   <div class="top"><button class="back" data-go="home">🗺️ Mapa</button><p class="ttl" id="iTitle"></p><div class="stars" data-stars>⭐ 0</div></div>
@@ -786,7 +807,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
     <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 6.3</p>
+  <p class="ver">Moja slova · verzija 6.4</p>
 </section>
 
 <section class="v" id="par">
@@ -862,6 +883,7 @@ const FIXED={q1:"Kojim slovom počinje?",q2:"Pronađi isto slovo!",q3:"Prati slo
   n1:"Jedan",n2:"Dva",n3:"Tri",n4:"Četiri",n5:"Pet",n6:"Šest",ime:"Ime djeteta (samo vaša snimka)"};
 COLORS.forEach((c,i)=>FIXED["f"+i]=`Pronađi ${c[0]} boju!`);
 function clipText(n){
+  const y=/^y(\d+)_(\d)$/.exec(n);if(y)return (L[+y[1]][0]+L[[0,8,12,20,26][+y[2]]][0]).toLowerCase()+" (slog)";
   const m=/^([klw])(\d+)$/.exec(n);
   if(m){const l=L[+m[2]];return m[1]==="k"?`${l[0]}, kao ${l[2]}`:m[1]==="l"?`${l[0]} (samo slovo)`:l[2]}
   return FIXED[n]||NEWTXT[n]||n;
@@ -874,7 +896,8 @@ const NEWTXT={q9:"Koje slovo čuješ?",q10:"Pronađi sva ova slova!",q11:"Prona�
  o1:"Ostrvo je završeno! Bravo!",o2:"Most je spušten! Idemo dalje!",o3:"Ispit je položen! Sva slova su tvoja!",o4:"Skoro! Još malo vježbe, pa probaj ponovo.",
  o5:"Novo ostrvo te čeka sutra!",o6:"Iznenađenje! Dodirni poklon!",o7:"Novi stiker!",o8:"Nova kartica za tvoju kolekciju!",o9:"Dnevni poklon! Bravo što učiš svaki dan!",
  o10:"Riječ je pročitana! Bravo!",o11:"Zlatna kartica! Znaš i malo slovo!",o12:"Otvoren je novi paket stikera!",o13:"Paket je pun! Novi pehar!",
- r0:"mama.",r1:"babo.",r2:"nena.",r3:"Alma.",r4:"dedo.",r5:"beba."};
+ r0:"mama.",r1:"babo.",r2:"nena.",r3:"Alma.",r4:"dedo.",r5:"beba.",
+ q20:"Spoji glasove i pročitaj slog!",q21:"Koji slog čuješ?",q22:"Složi riječ od slogova!",q23:"Složi slog koji čuješ!",o14:"Bravo! Znaš nove slogove!"};
 const EXTRA=new Set([]);
 const X=n=>recs[n]||EXTRA.has(n)?n:null;
 function aud(n){if(recs[n])return new Audio(recs[n]);return cache[n]||(cache[n]=new Audio("a/"+n+".mp3"))}
@@ -973,7 +996,7 @@ function islandState(k,r=REG()){
   }
   return "open";
 }
-function curIsland(r=REG()){if(r==="words")return -1;const o=ORD();for(let k=0;k<o.length;k++){const st=islandState(k,r);if(st==="open"||st==="moon")return k}return -1}
+function curIsland(r=REG()){if(r==="words"||r==="syl")return -1;const o=ORD();for(let k=0;k<o.length;k++){const st=islandState(k,r);if(st==="open"||st==="moon")return k}return -1}
 function learnedSet(){return ORD().filter(i=>MAP.done[i])}
 function allowed(){
   if(P.unlockAll)return L.map((_,i)=>i);
@@ -992,6 +1015,10 @@ const WORDS=[{w:"MAMA",p:"mama",a:"r0"},{w:"BABO",p:"babo",a:"r1"},{w:"NENA",p:"
  ...[["BALON",1],["LAV",15],["RIBA",22],["TORTA",25],["DRVO",5],["AUTO",0],["PAS",21],["UHO",26],["VOZ",27],["EKRAN",8],["JABUKA",13],["ZEC",28],["SUNCE",23],["KUĆA",14],
   ["MAČKA",17],["ŽABA",29],["OVCA",20],["ŠEŠIR",24],["DŽEM",6],["FUDBAL",9],["GLJIVA",10],["HLJEB",11],["ĐAK",7],["NJUŠKA",19],["LJESTVE",16],["ČARAPA",3],["ĆUK",4],["CVIJET",2],["IGRAČKA",12]]
   .map(([w,p])=>({w,p,a:"w"+p}))];
+/* syllable splits of the word islands (for "Složi riječ od slogova") */
+const WSPL={MAMA:"MA-MA",BABO:"BA-BO",NENA:"NE-NA",ALMA:"AL-MA",BEBA:"BE-BA",DEDO:"DE-DO",BALON:"BA-LON",RIBA:"RI-BA",TORTA:"TOR-TA",DRVO:"DR-VO",AUTO:"A-U-TO",UHO:"U-HO",
+  EKRAN:"E-KRAN",JABUKA:"JA-BU-KA",SUNCE:"SUN-CE",KUĆA:"KU-ĆA",MAČKA:"MAČ-KA",ŽABA:"ŽA-BA",OVCA:"OV-CA",ŠEŠIR:"ŠE-ŠIR",FUDBAL:"FUD-BAL",GLJIVA:"GLJI-VA",
+  NJUŠKA:"NJUŠ-KA",LJESTVE:"LJES-TVE",ČARAPA:"ČA-RA-PA",CVIJET:"CVI-JET",IGRAČKA:"I-GRAČ-KA"};
 /* map order: words whose letters come earliest in the letter order first */
 function WORDORD(){const o=ORD(),pos=i=>o.indexOf(i);return WORDS.map((_,k)=>k).sort((a,b)=>Math.max(...wLetters(WORDS[a].w).map(pos))-Math.max(...wLetters(WORDS[b].w).map(pos))||a-b)}
 function wLetters(w){const out=[];let s=w;while(s){let m=L0.findIndex(l=>l[0].length===2&&l[0].toUpperCase()===s.slice(0,2));if(m<0)m=L0.findIndex(l=>l[0]===s[0]);out.push(m);s=s.slice(L0[m][0].length)}return out}
@@ -1110,9 +1137,9 @@ $("buddy").onclick=()=>{anim("dance");seq(["ime","hi"])};
 $("helloBtn").onclick=()=>{anim("dance");seq(["ime","hi"])};
 
 /* ================= views ================= */
-const FIT={me:".mepick",home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",scene:".scwrap"};
+const FIT={me:".mepick",home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",sylv:"#syBody",scene:".scwrap"};
 Object.entries(FIT).forEach(([v,sel])=>{const el=$(v);if(!el)return;el.classList.add("fit");const g=el.querySelector(sel);if(g)g.setAttribute("data-grow","")});
-const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write","who","me","rep"];
+const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write","who","me","rep","sylv"];
 let HUB="home",MISSION=null;
 function go(v){
   if(v!=="bal")stopBal();
@@ -1192,7 +1219,7 @@ $("gX").onclick=()=>{$("gate").classList.remove("on");gateCb=null};
 /* ================= progress report for parents ================= */
 let REPK=CUR;
 function repData(id){
-  const map=Object.assign({done:{},st:{},castle:{},started:{}},ldP(id,"slova-map",{}));map.low=Object.assign({done:{},castle:{}},map.low||{});map.wd=Object.assign({done:{}},map.wd||{});map.fin=map.fin||{};
+  const map=Object.assign({done:{},st:{},castle:{},started:{}},ldP(id,"slova-map",{}));map.sy=Object.assign({done:{},castle:{}},map.sy||{});map.low=Object.assign({done:{},castle:{}},map.low||{});map.wd=Object.assign({done:{}},map.wd||{});map.fin=map.fin||{};
   return{p:profP(id),map,stats:ldP(id,"slova-stats",{})||{},hist:ldP(id,"slova-hist",{})||{},daily:Object.assign({streak:0,best:0,d:""},ldP(id,"slova-daily",{})),stars:+ldP(id,"slova-stars",0)||0,owned:(ldP(id,"slova-stickers",[])||[]).length};
 }
 function renderRep(){
@@ -1200,7 +1227,7 @@ function renderRep(){
   $("repKids").innerHTML=PROFS.length>1?PROFS.map(p=>{const q=profP(p.id);return `<button data-rk="${p.id}" class="${p.id===REPK?"sel":""}"><span class="bd">${chH(q.char)}</span>${esc(q.name||"?")}</button>`}).join(""):"";
   const d=repData(REPK),o=ORD(),split=d.p.route!=="together";
   const capN=o.filter(i=>d.map.done[i]).length,lowN=o.filter(i=>d.map.low.done[i]).length,wdN=Object.keys(d.map.wd.done).length;
-  const cast=Object.values(d.map.castle).filter(Boolean).length+Object.values(d.map.low.castle||{}).filter(Boolean).length;
+  const cast=Object.values(d.map.castle).filter(Boolean).length+Object.values(d.map.low.castle||{}).filter(Boolean).length+Object.values(d.map.sy.castle).filter(Boolean).length;
   const days=[];for(let k=6;k>=0;k--){const t=new Date();t.setDate(t.getDate()-k);const key=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate();days.push([["Ned","Pon","Uto","Sri","Čet","Pet","Sub"][t.getDay()],Math.round((d.hist[key]||0)/60)])}
   const week=days.reduce((a,x)=>a+x[1],0),mx=Math.max(10,...days.map(x=>x[1]));
   const acc=i=>{const s=d.stats[i];return s&&s.c+s.w?Math.round(100*s.c/(s.c+s.w)):null};
@@ -1214,6 +1241,7 @@ function renderRep(){
   <div class="kpis">
     <div class="kpi"><b>${capN}/30</b><span>velikih slova naučeno</span></div>
     ${split?`<div class="kpi"><b>${lowN}/30</b><span>malih slova naučeno</span></div>`:""}
+    <div class="kpi"><b>${Object.keys(d.map.sy.done).length}/25</b><span>ostrva slogova</span></div>
     <div class="kpi"><b>${wdN}/${WORDS.length}</b><span>pročitanih riječi</span></div>
     <div class="kpi"><b>${cast}</b><span>položenih dvoraca${d.map.fin.cap?" · 👑 završni ispit":""}</span></div>
     <div class="kpi"><b>${week} min</b><span>ove sedmice</span></div>
@@ -1979,6 +2007,9 @@ $("pSave").onclick=()=>{
 function mapLayout(r){
   const nodes=[];let x=110;
   if(r==="words"){WORDORD().forEach((k,n)=>{nodes.push({t:"word",k,x,y:50+22*Math.sin(n*1.1)});x+=170});return{nodes,w:x+60}}
+  if(r==="syl"){CONS().forEach((c,k)=>{nodes.push({t:"syl",k,i:c,x,y:50+24*Math.sin(k*0.9)});x+=132;
+      if(k%5===4){const g=Math.floor(k/5);nodes.push({t:"scastle",g,x,y:50+24*Math.sin(k*0.9+0.45)});x+=104;nodes.push({t:"bridge",g,sy:1,x:x-52,y:50});x+=40}});
+    nodes.push({t:"towords",x:x+40,y:50});return{nodes,w:x+220}}
   const o=ORD();
   for(let k=0;k<o.length;k++){
     nodes.push({t:"isl",k,i:o[k],x,y:50+24*Math.sin(k*0.9)});x+=128;
@@ -1988,9 +2019,9 @@ function mapLayout(r){
   return{nodes,w:x+200};
 }
 function renderTabs(){
-  const t=[["cap","ABC","Velika slova"]];if(SPLIT())t.push(["low","abc","Mala slova"]);t.push(["words","📖","Riječi"]);
+  const t=[["cap","ABC","Velika slova"]];if(SPLIT())t.push(["low","abc","Mala slova"]);t.push(["syl","MA","Slogovi"]);t.push(["words","📖","Riječi"]);
   const r=REG();
-  $("rTabs").innerHTML=t.map(([k,ic,nm])=>{const lk=k==="low"&&!lowOpen();return `<button data-reg="${k}" class="${r===k?"sel":""}${lk?" locked":""}"><b>${ic}</b>${nm}${lk?" 🔒":""}</button>`}).join("");
+  $("rTabs").innerHTML=t.map(([k,ic,nm])=>{const lk=k==="low"&&!lowOpen();return `<button data-reg="${k}" class="${r===k?"sel":""}${lk?" locked":""}"><b>${ic}</b><span>${nm}${lk?" 🔒":""}</span></button>`}).join("");
 }
 $("rTabs").addEventListener("click",e=>{const b=e.target.closest("[data-reg]");if(!b)return;MAP.reg=b.dataset.reg;saveMap();sfx("flip");renderMap();
   if(MAP.reg==="low"&&!lowOpen())toast("🔒","Mala slova se otvaraju kad završiš sva velika slova!")});
@@ -2014,7 +2045,15 @@ function renderMap(){
       const ready=ORD().slice(n.g*5,n.g*5+5).every(i=>c.done[i]),pass=c.castle[n.g];
       html+=`<button class="isl castle${ready||pass?"":" lock"}${ready&&!pass?" cur":""}" data-castle="${n.g}" style="${st}" aria-label="Dvorac">${pass?"🏰":"🏯"}<small>${pass?"🚩":""}</small></button>`;
       if(ready&&!pass&&(cur<0||groupOf(cur)>n.g)&&!tokenAt)tokenAt=[n.x,Y(n.y)];
-    }else if(n.t==="bridge"){html+=`<span class="bridge" style="${st}">${c.castle[n.g]?"🌉":"🚧"}</span>`}
+    }else if(n.t==="bridge"){html+=`<span class="bridge" style="${st}">${(n.sy?MAP.sy.castle:c.castle)[n.g]?"🌉":"🚧"}</span>`}
+    else if(n.t==="syl"){const s=sylState(n.k);
+      if(!tokenAt&&s!=="done")tokenAt=[n.x,Y(n.y)];
+      const stars=MAP.sy.done[n.i]?"⭐⭐⭐":(MAP.sy.st[n.i]||[]).map(x=>x?"⭐":"").join("");
+      html+=`<button class="isl sy ${s==="done"?"done":s==="open"?"open":"lock "+s}${s==="open"&&tokenAt&&tokenAt[0]===n.x?" cur":""}" data-syl="${n.k}" style="${st}" aria-label="Slogovi ${UP(L[n.i][0])}"><b style="background:${col(n.i)}">${s==="open"||s==="done"?SYL(n.i,0):s==="letters"?"🔒 "+SYL(n.i,0):"🔒"}</b><small>${stars}</small></button>`}
+    else if(n.t==="scastle"){const cs=CONS().slice(n.g*5,n.g*5+5),ready=cs.every(i=>MAP.sy.done[i]),pass=MAP.sy.castle[n.g];
+      html+=`<button class="isl castle${ready||pass?"":" lock"}${ready&&!pass?" cur":""}" data-scastle="${n.g}" style="${st}" aria-label="Dvorac slogova">${pass?"🏰":"🏯"}<small>${pass?"🚩":""}</small></button>`;
+      if(ready&&!pass&&!tokenAt)tokenAt=[n.x,Y(n.y)]}
+    else if(n.t==="towords"){html+=`<button class="isl region" style="${st}" data-towords="1">📖<br>Riječi<br><small style="position:static">➜</small></button>`}
     else if(n.t==="final"){html+=`<button class="isl final${MAP.fin[r]?"":" cur"}" data-final="1" style="${st}" aria-label="Završni ispit">👑<small>${MAP.fin[r]?"🏆":"ispit"}</small></button>`;
       if(!tokenAt&&cur<0)tokenAt=[n.x,Y(n.y)]}
     else if(n.t==="word"){const s=wordState(n.k),wd=WORDS[n.k];
@@ -2031,6 +2070,9 @@ function renderMap(){
   if(r==="words"){const n=WORDS.filter((_,k)=>MAP.wd.done[k]).length,wo=WORDORD(),open=wo.find(k=>wordState(k)==="open"),nx=open!=null?open:wo.find(k=>wordState(k)!=="done");
     if(nx==null)note=`Bravo! Sve riječi su pročitane (${n}/${WORDS.length}).`;else
     note=wordState(nx)==="letters"?`Za riječ ${WORDS[nx].w} prvo nauči slova: ${wLetters(WORDS[nx].w).filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}.`:`Sljedeća riječ: ${WORDS[nx].w} · Pročitane riječi: ${n}/${WORDS.length}`}
+  else if(r==="syl"){const cs=CONS(),n=cs.filter(i=>MAP.sy.done[i]).length,k=cs.findIndex((_,k)=>sylState(k)!=="done"),s=k>=0?sylState(k):"";
+    note=k<0?`Bravo! Svi slogovi su naučeni (${n}/25) 🎉`:s==="letters"?`Za slogove ${VOW.map(v=>SYL(cs[k],v)).join(" ")} prvo nauči slova: ${[cs[k],...VOW].filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}.`:
+      s==="lock"?`Položi dvorac slogova da otvoriš nova ostrva. Naučeno: ${n}/25`:`Sljedeće: ${VOW.map(v=>SYL(cs[k],v)).join(" ")} · Naučeno: ${n}/25 ostrva slogova`}
   else if(r==="low"&&!lowOpen())note="🔒 Mala slova se otvaraju kad završiš sva velika slova (ili položiš završni ispit 👑).";
   else{const done=ORD().filter(i=>c.done[i]).length,st=cur>=0?islandState(cur,r):"",nm=r==="low"?"mala slova":"velika slova";
     note=st==="moon"?`🌙 Novo ostrvo te čeka sutra! Naučeno: ${done}/30 (${nm}). Danas možeš ponoviti stara ostrva ili se igrati u Igraonici.`:
@@ -2061,6 +2103,16 @@ $("seain").addEventListener("click",e=>{
     if(s==="letters"){sfx("bad");toast("🔤",`Prvo nauči slova: ${wLetters(WORDS[k].w).filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}`);return}
     openWordIsland(k);return}
   if(e.target.closest("[data-soon]"))toast("📖","Još riječi stiže uskoro!");
+  const sy=e.target.closest("[data-syl]"),sc=e.target.closest("[data-scastle]");
+  if(sy){const k=+sy.dataset.syl,s=sylState(k),c=CONS()[k];
+    if(s==="letters"){sfx("bad");toast("🔤",`Prvo nauči slova: ${[c,...VOW].filter(i=>!MAP.done[i]).map(i=>L[i][0]).join(", ")}`);return}
+    if(s==="lock"){sfx("bad");toast("🔒",k%5===0?"Prvo položi dvorac slogova!":"Prvo završi prethodna ostrva!");return}
+    openSylIsland(c);return}
+  if(sc){const g=+sc.dataset.scastle,cs=CONS().slice(g*5,g*5+5),ready=cs.every(i=>MAP.sy.done[i]);
+    if(ready||MAP.sy.castle[g]){startSylCastle(g);return}
+    if((g===0||MAP.sy.castle[g-1])&&(P.unlockAll||[...cs,...VOW].every(i=>MAP.done[i]))){askSkip(`Već zna ove slogove (${cs.map(c=>SYL(c,0)).join(" ")}…)? Položite dvorac slogova i preskočite ova ostrva.`,()=>startSylCastle(g));return}
+    sfx("bad");toast("🏯","Prvo završi ostrva slogova!");return}
+  if(e.target.closest("[data-towords]")){MAP.reg="words";saveMap();sfx("flip");renderMap()}
 });
 
 /* ================= one island: trace, write alone, game ================= */
@@ -2074,17 +2126,19 @@ function renderIsland(){
   let st,done,stn,title;
   if(ISL.kind==="word"){const k=ISL.k,wd=WORDS[k];st=MAP.wd.st[k]||[false,false,false];done=MAP.wd.done[k];stn=WSTN;title="Riječ "+wd.w;
     $("iLetter").style.background="#fff";$("iLetter").style.color="var(--ink)";$("iLetter").innerHTML=`<span style="font-size:.55em;letter-spacing:4px">${wd.w}</span>`;$("iPic").innerHTML=wordPic(k)}
+  else if(ISL.kind==="syl"){const c=ISL.c;st=MAP.sy.st[c]||[false,false,false];done=MAP.sy.done[c];stn=SSTN;title="Ostrvo slogova "+UP(L[c][0]);
+    $("iLetter").style.background=col(c);$("iLetter").style.color="";$("iLetter").innerHTML=`<span class="sylist">${VOW.map(v=>SYL(c,v)).join(" ")}</span>`;$("iPic").innerHTML=picH(c)}
   else{const i=ISL.i,l=L[i],c=CH(ISL.r);st=c.st[i]||[false,false,false];done=c.done[i];stn=STN;
     const ci=islandCase();title=(ISL.r==="low"?"Ostrvo malog slova ":"Ostrvo ")+l[ci];
     $("iLetter").style.background=col(i);$("iLetter").style.color="";
     $("iLetter").innerHTML=!SPLIT()?`${l[0]}<small>${l[1]}</small>`:`${l[ci]}`;$("iPic").innerHTML=picH(i)}
   const next=st.indexOf(false);
   $("iTitle").textContent=title;
-  $("iMsg").textContent=done?"Ostrvo je završeno! Možeš ga igrati ponovo.":next===0?(ISL.kind==="word"?"Hajde da pročitamo riječ!":"Hajde da naučimo novo slovo!"):"Bravo! Idemo dalje!";
+  $("iMsg").textContent=done?"Ostrvo je završeno! Možeš ga igrati ponovo.":next===0?(ISL.kind==="word"?"Hajde da pročitamo riječ!":ISL.kind==="syl"?"Hajde da spojimo slova u slogove!":"Hajde da naučimo novo slovo!"):"Bravo! Idemo dalje!";
   $("stations").innerHTML=stn.map((s,k)=>`<button class="stn${st[k]?" done":""}${k===next?" next":""}" data-stn="${k}" style="background:${s[2]}" ${!done&&k>next&&next>=0?"disabled":""}><b>${st[k]?"✅":s[0]}</b>${s[1]}</button>`).join("");
 }
-$("iLetter").onclick=()=>seq(ISL.kind==="word"?[...wLetters(WORDS[ISL.k].w).map(i=>"l"+i),...wordClips(ISL.k)]:["k"+ISL.i]);
-$("iWord").onclick=()=>seq(ISL.kind==="word"?wordClips(ISL.k):["k"+ISL.i]);
+$("iLetter").onclick=()=>seq(ISL.kind==="syl"?sylIntro(ISL.c):ISL.kind==="word"?[...wLetters(WORDS[ISL.k].w).map(i=>"l"+i),...wordClips(ISL.k)]:["k"+ISL.i]);
+$("iWord").onclick=()=>seq(ISL.kind==="syl"?sylIntro(ISL.c):ISL.kind==="word"?wordClips(ISL.k):["k"+ISL.i]);
 function nextGame(){
   const all=["bal","hunt","pairs","paint"],last=MAP.lastG||[];
   const fresh=all.filter(g=>!last.includes(g)),pick=(fresh.length?fresh:all)[rnd((fresh.length?fresh:all).length)];
@@ -2093,6 +2147,7 @@ function nextGame(){
 $("stations").addEventListener("click",e=>{
   const b=e.target.closest("[data-stn]");if(!b||b.disabled)return;const k=+b.dataset.stn;
   if(ISL.kind==="word"){MISSION={w:ISL.k,st:k,word:true};go("wordv");wordStation(ISL.k,k);return}
+  if(ISL.kind==="syl"){MISSION={sy:true,c:ISL.c,st:k};go("sylv");sylStation(ISL.c,k);return}
   const i=ISL.i,low=ISL.r==="low";
   MISSION={i,st:k,n:0,r:ISL.r};
   if(k===0)openTrace(i,true,low);
@@ -2106,6 +2161,13 @@ $("stations").addEventListener("click",e=>{
 $("lDone").onclick=()=>{};
 async function missionDone(){
   const m=MISSION;if(!m)return;MISSION=null;
+  if(m.sy){
+    const st=MAP.sy.st[m.c]||(MAP.sy.st[m.c]=[false,false,false]);st[m.st]=true;
+    const finished=st.every(Boolean)&&!MAP.sy.done[m.c];if(finished)MAP.sy.done[m.c]=true;
+    saveMap();ISL={kind:"syl",c:m.c};go("island");renderIsland();
+    if(finished){sfx("fanfare");rain(["⭐","🧩","🎉",SYL(m.c,0)]);toast("🧩",`Slogovi ${VOW.map(v=>SYL(m.c,v)).join(" ")} su naučeni!`);await seq([X("o14")||X("o1")||"win"]);afterProgress();await wait(600);if(on("island"))go("home")}
+    else{sfx("good");rain(["⭐"])}
+    return}
   if(m.word){
     const st=MAP.wd.st[m.w]||(MAP.wd.st[m.w]=[false,false,false]);st[m.st]=true;
     const finished=st.every(Boolean)&&!MAP.wd.done[m.w];if(finished)MAP.wd.done[m.w]=true;
@@ -2164,6 +2226,148 @@ $("wvBody").addEventListener("click",async e=>{
   if(+b.dataset.wo===WV.k){WV.lock=true;b.classList.add("good");right();await seq([praise(),...wordClips(WV.k)]);if(on("wordv")&&MISSION)missionDone()}
   else{b.classList.remove("bad");void b.offsetWidth;b.classList.add("bad");wrong();seq(["no"])}
 });
+
+/* ================= syllables (Slogovi): consonant + A E I O U ================= */
+const VOW=[0,8,12,20,26];/* A E I O U */
+const CONS=()=>ORD().filter(i=>!VOW.includes(i));
+MAP.sy=Object.assign({done:{},st:{},castle:{}},MAP.sy||{});
+const UP=x=>x.toUpperCase();
+const SYL=(c,v)=>UP(L[c][0]+L[v][0]);
+const yClip=(c,v)=>"y"+c+"_"+v;
+/* until the recorded syllable exists, play the two sounds one after the other */
+const sylSnd=(c,v)=>X(yClip(c,v))?[yClip(c,v)]:["l"+c,"l"+v];
+const sylIntro=c=>X(yClip(c,0))?VOW.map(v=>yClip(c,v)).filter(X):["k"+c];
+const SSTN=[["🧲","Spoji glasove","#3a86ff"],["👂","Koji slog čuješ?","#ff5d5d"],["🧩","Složi","#8338ec"]];
+function sylState(k){
+  const cs=CONS(),c=cs[k],g=Math.floor(k/5);
+  if(MAP.sy.done[c])return "done";
+  if(P.unlockAll)return "open";
+  if(!MAP.done[c]||!VOW.every(v=>MAP.done[v]))return "letters";
+  if(k>0&&!MAP.sy.done[cs[k-1]])return "lock";
+  if(g>0&&!MAP.sy.castle[g-1])return "lock";
+  return "open";
+}
+const sylKnownCons=()=>CONS().filter(i=>P.unlockAll||MAP.done[i]);
+function openSylIsland(c){ISL={kind:"syl",c};MISSION=null;go("island");renderIsland();seq(sylIntro(c))}
+const dotsH=(n,k)=>`<div class="sydots">${Array.from({length:n},(_,j)=>`<i class="${j<k?"on":""}"></i>`).join("")}</div>`;
+/* one syllable of a word, e.g. "MA" -> [M,A] if it is consonant+vowel */
+function sylParts(x){const ls=wLetters(x);return ls.length===2&&!VOW.includes(ls[0])&&VOW.includes(ls[1])?ls:null}
+const partSnd=x=>{const p=sylParts(x);return p&&X(yClip(p[0],p[1]))?[yClip(p[0],p[1])]:[]};
+let SY=null;
+function sylStation(c,st){
+  SY={c,st,k:0,lock:false};$("syTitle").textContent=SSTN[st][1]+": "+UP(L[c][0]);
+  if(st===0){SY.order=VOW.slice();SY.n=5;blendRound(true)}
+  else if(st===1){SY.order=shuffle(VOW.slice());SY.n=5;hearRound(true)}
+  else{
+    const ws=WORDS.map((_,k)=>k).filter(k=>{const sp=WSPL[WORDS[k].w];return sp&&sp.split("-").some(x=>wLetters(x)[0]===c)&&(P.unlockAll||wLetters(WORDS[k].w).every(i=>MAP.done[i]))});
+    const pick=shuffle(ws).slice(0,2);
+    SY.rounds=shuffle([...pick.map(k=>({w:k})),...shuffle(VOW.slice()).slice(0,3-pick.length).map(v=>({v}))]);SY.n=3;buildRound(true)}
+}
+function blendRound(first){
+  const c=SY.c,v=SY.order[SY.k];SY.v=v;SY.lock=false;
+  $("syBody").innerHTML=`<p class="hint">Povuci slovo do slova i spoji ih!</p><div class="blend" id="syBl"><button class="wtile" id="syC" style="background:${col(c)}">${UP(L[c][0])}</button><span class="bplus">➜</span><button class="wtile" id="syV" style="background:${col(v)}">${L[v][0]}</button></div>${dotsH(SY.n,SY.k)}`;
+  const C=$("syC");let sx=0,sy=0,drag=false,moved=0;
+  C.onpointerdown=e=>{if(SY.lock)return;drag=true;moved=0;sx=e.clientX;sy=e.clientY;C.style.transition="none";try{C.setPointerCapture(e.pointerId)}catch(_){}seq(["l"+c])};
+  C.onpointermove=e=>{if(!drag)return;const dx=e.clientX-sx,dy=e.clientY-sy;moved=Math.max(moved,Math.hypot(dx,dy));C.style.transform=`translate(${dx}px,${dy}px)`};
+  C.onpointerup=C.onpointercancel=e=>{if(!drag)return;drag=false;
+    const a=C.getBoundingClientRect(),b=$("syV").getBoundingClientRect(),d=Math.hypot((a.left+a.right)/2-(b.left+b.right)/2,(a.top+a.bottom)/2-(b.top+b.bottom)/2);
+    if(moved<12||d<b.width*1.1)blendMerge();else{C.style.transition="transform .3s";C.style.transform="";sfx("flip")}};
+  $("syV").onclick=()=>{if(!SY.lock)seq(["l"+v])};
+  if(first)seq([X("q20"),"l"+c,"l"+v].filter(Boolean));
+}
+async function blendMerge(){
+  if(SY.lock)return;SY.lock=true;const c=SY.c,v=SY.v,C=$("syC"),V=$("syV");
+  const a=C.getBoundingClientRect(),b=V.getBoundingClientRect();
+  C.style.transition="transform .35s ease-in";C.style.transform=`translate(${b.left-a.left-a.width*.55}px,${b.top-a.top}px)`;sfx("pop");
+  await wait(380);
+  $("syBl").innerHTML=`<button class="wtile merged" id="syM">${SYL(c,v)}</button>`;
+  $("syM").onclick=()=>seq(sylSnd(c,v));
+  await seq(["l"+c,"l"+v,...(X(yClip(c,v))?[yClip(c,v)]:[])]);
+  if(!on("sylv")||!SY)return;right(c);SY.k++;
+  if(SY.k<SY.n){await wait(500);if(on("sylv")&&SY)blendRound(false);return}
+  rain(["⭐","🧲","✨"]);await seq([praise()]);if(on("sylv")&&MISSION)missionDone();
+}
+function sylOpts(c,v,n){
+  const out=new Set([SYL(c,v)]),vs=shuffle(VOW.filter(x=>x!==v)),ok=sylKnownCons().filter(x=>x!==c),cs=shuffle(ok.length?ok:CONS().filter(x=>x!==c));
+  if(cs.length)out.add(SYL(cs[0],v));
+  for(const x of vs){if(out.size>=n-(n>4&&cs[1]!=null?1:0))break;out.add(SYL(c,x))}
+  if(n>4&&cs[1]!=null)out.add(SYL(cs[1],vs[0]));
+  for(const x of vs){if(out.size>=n)break;out.add(SYL(c,x))}
+  return shuffle([...out]);
+}
+function hearRound(first){
+  const c=SY.c,v=SY.order[SY.k];SY.v=v;SY.lock=false;SY.t=SYL(c,v);
+  $("syBody").innerHTML=`<p class="hint">Koji slog čuješ?</p><button class="sypl" id="syPl" aria-label="Slušaj ponovo">🔊</button><div class="wopts" id="syO">${sylOpts(c,v,4).map(x=>`<button data-so="${x}">${x}</button>`).join("")}</div>${dotsH(SY.n,SY.k)}`;
+  $("syPl").onclick=()=>seq(sylSnd(c,v));
+  seq([...(first?[X("q21")||null]:[]),...sylSnd(c,v)].filter(Boolean));
+}
+function buildRound(first){
+  const R=SY.rounds[SY.k],c=SY.c;SY.lock=false;SY.pos=0;
+  if(R.w!=null){
+    const parts=WSPL[WORDS[R.w].w].split("-");let ex;
+    for(const v of shuffle(VOW.slice())){if(!parts.includes(SYL(c,v))){ex=SYL(c,v);break}}
+    SY.parts=parts;
+    const tiles=shuffle([...parts.map((x,n)=>({x,n})),{x:ex,n:-1}]);
+    $("syBody").innerHTML=`<p class="hint">Složi riječ od slogova!</p><span class="wpic">${wordPic(R.w)}</span><div class="wtiles">${parts.map((_,n)=>`<div class="wslot" id="ys${n}"></div>`).join("")}</div><div class="wtiles" id="syB">${tiles.map((t,j)=>`<button class="wtile" data-px="${t.x}" style="background:${col(c+j*3)}">${t.x}</button>`).join("")}</div>${dotsH(SY.n,SY.k)}`;
+    seq([...(first?[X("q22")]:[]),...wordClips(R.w)].filter(Boolean));
+  }else{
+    const v=R.v,oc=shuffle(sylKnownCons().filter(x=>x!==c))[0]??CONS().find(x=>x!==c),ov=shuffle(VOW.filter(x=>x!==v))[0];
+    SY.parts=[UP(L[c][0]),L[v][0]];SY.v=v;
+    const tiles=shuffle([c,oc,v,ov]);
+    $("syBody").innerHTML=`<p class="hint">Složi slog koji čuješ!</p><button class="sypl" id="syPl" aria-label="Slušaj ponovo">🔊</button><div class="wtiles"><div class="wslot" id="ys0"></div><div class="wslot" id="ys1"></div></div><div class="wtiles" id="syB">${tiles.map(i=>`<button class="wtile" data-px="${UP(L[i][0])}" style="background:${col(i)}">${UP(L[i][0])}</button>`).join("")}</div>${dotsH(SY.n,SY.k)}`;
+    $("syPl").onclick=()=>seq(sylSnd(c,v));
+    seq([...(first?[X("q23")]:[]),...sylSnd(c,v)].filter(Boolean));
+  }
+}
+async function sylNext(){
+  if(!on("sylv")||!SY)return;SY.k++;
+  if(SY.k<SY.n){await wait(450);if(!on("sylv")||!SY)return;SY.st===1?hearRound(false):buildRound(false);return}
+  rain(["⭐","🧩","✨"]);await seq([praise()]);if(on("sylv")&&MISSION)missionDone();
+}
+$("syBody").addEventListener("click",async e=>{
+  if(!SY||SY.lock)return;
+  const o=e.target.closest("[data-so]");
+  if(o){
+    if(SY.castle!=null){castleAnswer(o);return}
+    if(o.dataset.so===SY.t){SY.lock=true;o.classList.add("good");right(SY.c);await seq([...sylSnd(SY.c,SY.v),praise()]);sylNext()}
+    else{o.classList.remove("bad");void o.offsetWidth;o.classList.add("bad");wrong(SY.c);seq(sylSnd(SY.c,SY.v))}
+    return}
+  const t=e.target.closest("#syB .wtile");
+  if(t&&!t.disabled){const x=t.dataset.px;
+    if(x!==SY.parts[SY.pos]){t.classList.remove("no");void t.offsetWidth;t.classList.add("no");sfx("bad");streak=0;return}
+    const sl=$("ys"+SY.pos);sl.textContent=x;sl.style.background=t.style.background;sl.style.color="#fff";sl.style.borderStyle="solid";
+    t.disabled=true;t.style.visibility="hidden";sfx("pop");SY.pos++;
+    const R=SY.rounds[SY.k];
+    if(SY.pos<SY.parts.length){if(R.w!=null)seq(partSnd(x));else seq(["l"+wLetters(x)[0]]);return}
+    SY.lock=true;
+    if(R.w!=null)await seq([...SY.parts.flatMap(partSnd),...wordClips(R.w)]);else await seq(sylSnd(SY.c,SY.v));
+    right(SY.c);await seq([praise()]);sylNext()}
+});
+/* castle of syllables: 8 questions, 5 options, 7 needed */
+function startSylCastle(g){
+  const cs=CONS().slice(g*5,g*5+5),vs=[];for(let k=0;k<8;k++)vs.push(VOW[rnd(5)]);
+  SY={castle:g,tasks:shuffle(cs.concat(shuffle(cs.slice()).slice(0,3))).map((c,k)=>({c,v:vs[k]})),k:0,ok:0,lock:false};
+  $("syTitle").textContent="🏰 Dvorac slogova "+(g+1);go("sylv");castleRound(true);
+}
+function castleRound(first){
+  const T=SY.tasks[SY.k];SY.c=T.c;SY.v=T.v;SY.t=SYL(T.c,T.v);SY.lock=false;
+  $("syBody").innerHTML=`<p class="hint">Zadatak ${SY.k+1} od ${SY.tasks.length}: koji slog čuješ?</p><button class="sypl" id="syPl" aria-label="Slušaj ponovo">🔊</button><div class="wopts" id="syO">${sylOpts(T.c,T.v,5).map(x=>`<button data-so="${x}">${x}</button>`).join("")}</div>`;
+  $("syPl").onclick=()=>seq(sylSnd(T.c,T.v));
+  seq([...(first?[X("q18")||null]:[]),...sylSnd(T.c,T.v)].filter(Boolean));
+}
+async function castleAnswer(o){
+  SY.lock=true;const ok=o.dataset.so===SY.t;
+  if(ok){SY.ok++;o.classList.add("good");right(SY.c)}else{o.classList.add("bad");wrong(SY.c);const g=[...document.querySelectorAll("#syO [data-so]")].find(b=>b.dataset.so===SY.t);if(g)g.classList.add("good")}
+  await seq(ok?[praise()]:sylSnd(SY.c,SY.v));await wait(300);
+  if(!on("sylv")||!SY)return;SY.k++;
+  if(SY.k<SY.tasks.length){castleRound(false);return}
+  const g=SY.castle,n=SY.ok,N=SY.tasks.length;SY=null;
+  if(n>=7){MAP.sy.castle[g]=true;CONS().slice(g*5,g*5+5).forEach(c=>{if(!MAP.sy.done[c]){MAP.sy.done[c]=true;MAP.sy.st[c]=[true,true,true]}});saveMap();
+    sfx("fanfare");rain(["🏰","🌉","🎉","⭐"]);const got=giveSticker(true);
+    toast(got||"🌉",`Most je spušten (${n}/${N})! Novi pehar`+(got?" i stiker!":"!"));await seq([X("o2")||"win"]);afterProgress()}
+  else{toast("💪",`Skoro! ${n} od ${N} tačno, treba 7. Vježbaj pa probaj ponovo.`);await seq([X("o4")||"miss"])}
+  if(on("sylv"))go("home");
+}
 
 /* ================= game: find all the letters ================= */
 let HU=null;
@@ -2294,6 +2498,7 @@ function trophies(){
   const t=[],cap=n=>["A M B O I","E N S L U","D T J V R","K Z P G H","C Č Ć Š Ž","F Đ Dž Lj Nj"][n];
   for(let g=0;g<6;g++)t.push({i:"🏰",n:`Dvorac ${g+1}: velika slova`,d:P.order==="abc"?"":cap(g),ok:!!MAP.castle[g]});
   t.push({i:"👑",n:"Završni ispit: velika slova",d:"sva velika slova",ok:!!MAP.fin.cap});
+  for(let g=0;g<5;g++)t.push({i:"🧩",n:`Dvorac slogova ${g+1}`,d:CONS().slice(g*5,g*5+5).map(c=>SYL(c,0)).join(" "),ok:!!MAP.sy.castle[g]});
   if(SPLIT()){for(let g=0;g<6;g++)t.push({i:"🏯",n:`Dvorac ${g+1}: mala slova`,d:P.order==="abc"?"":cap(g).toLowerCase(),ok:!!MAP.low.castle[g]});
     t.push({i:"💎",n:"Završni ispit: mala slova",d:"sva mala slova",ok:!!MAP.fin.low})}
   const wd=Object.keys(MAP.wd.done).length;
@@ -2335,7 +2540,8 @@ const GROUPS=[
   ["Samo slovo (A, Be, Ce…)",L.map((_,i)=>"l"+i)],
   ["Riječi",L.map((_,i)=>"w"+i)],
   ["Riječi s ostrva (mama, babo, nena, Alma, dedo, beba)",["r0","r1","r2","r3","r4","r5"]],
-  ["Nova uputstva (verzija 6.1)",Object.keys(NEWTXT).filter(k=>k[0]!=="r")],
+  ["Nova uputstva",Object.keys(NEWTXT).filter(k=>k[0]!=="r")],
+  ["Slogovi (ma, me, mi…)",L.map((_,c)=>c).filter(c=>![0,8,12,20,26].includes(c)).flatMap(c=>[0,1,2,3,4].map(v=>"y"+c+"_"+v))],
   ["Brojevi",["n1","n2","n3","n4","n5","n6"]],
   ["Boje",COLORS.map((_,i)=>"f"+i)],
   ["Pitanja i uputstva",["q1","q2","q3","q4","q5","q6","q7","q8","mem","roll"]],

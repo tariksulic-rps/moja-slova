@@ -51,7 +51,7 @@ TEKSTOVI.update({
     "n1": "Jedan!", "n2": "Dva!", "n3": "Tri!", "n4": "Četiri!", "n5": "Pet!", "n6": "Šest!",
 })
 
-# Verzija 6.1: nova uputstva i riječi s ostrva (samo ovi: python glasovi.py eleven KLJUC GLAS [model] nove)
+# Verzija 6.1: nova uputstva i riječi s ostrva. Sve nove (6.1 + 6.4): python glasovi.py eleven KLJUC GLAS [model] nove
 NOVI = {
     "q9": "Koje slovo čuješ?",
     "q10": "Pronađi sva ova slova!",
@@ -84,6 +84,21 @@ NOVI = {
     "r4": "dedo.",
     "r5": "beba.",
 }
+# Verzija 6.4: slogovi (ma, me, mi…) i nova uputstva.
+# Ime fajla: y<indeks suglasnika>_<samoglasnik 0-4 = a e i o u>, npr. y17_0 = "ma".
+SLOVA = ["A","B","C","Č","Ć","D","Dž","Đ","E","F","G","H","I","J","K","L","Lj","M","N","Nj","O","P","R","S","Š","T","U","V","Z","Ž"]
+SAMO = [0, 8, 12, 20, 26]  # A E I O U
+SLOGOVI = {f"y{c}_{v}": (SLOVA[c] + SLOVA[s]).lower() + "."
+           for c in range(len(SLOVA)) if c not in SAMO for v, s in enumerate(SAMO)}
+SLOGOVI.update({
+    "q20": "Spoji glasove i pročitaj slog!",
+    "q21": "Koji slog čuješ?",
+    "q22": "Složi riječ od slogova!",
+    "q23": "Složi slog koji čuješ!",
+    "o14": "Bravo! Znaš nove slogove!",
+})
+# "nove" pravi sve što još nedostaje: uputstva 6.1 i slogove 6.4.
+NOVI.update(SLOGOVI)
 TEKSTOVI.update(NOVI)
 
 os.makedirs("a", exist_ok=True)
