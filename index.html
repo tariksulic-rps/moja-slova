@@ -175,6 +175,74 @@ input{font:inherit}
 .chars button.sel{border-color:var(--ok);background:#e6f8ee}
 .wel .btn.go{margin-top:24px;width:100%;font-size:28px;min-height:70px}
 </style>
+<style>
+.whogrid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(180px,42vw),1fr));gap:18px;max-width:900px;margin:0 auto}
+.whogrid button{background:var(--card);border-radius:36px;padding:18px 10px;display:grid;justify-items:center;gap:6px;font-size:clamp(24px,3.4vw,34px);font-weight:700;box-shadow:0 8px 0 rgba(0,0,0,.14);border:5px solid transparent}
+.whogrid button .bd{font-size:clamp(90px,14vw,140px)}
+.whogrid button.cur{border-color:var(--ok)}
+#who h1{text-align:center;font-size:clamp(32px,5vw,52px);margin:2vh 0 3vh}
+.meprev{display:flex;align-items:center;justify-content:center;gap:20px;background:var(--card);border-radius:32px;padding:10px 20px;box-shadow:0 6px 0 rgba(0,0,0,.12)}
+.meprev .bd{font-size:min(120px,16vh)}
+.meprev b{font-size:clamp(24px,4vw,40px)}
+.mepick{display:grid;gap:14px;align-content:start;margin-top:14px}
+.mepick h3{margin:0;font-size:22px}
+.mepick .chars{grid-template-columns:repeat(10,minmax(0,1fr))}
+.mepick .chars button{font-size:min(56px,7vw,7vh)}
+.bgs{display:grid;grid-template-columns:repeat(10,minmax(0,1fr));gap:10px}
+.bgs button{aspect-ratio:1;border-radius:50%;border:5px solid #fff;box-shadow:0 4px 0 rgba(0,0,0,.15)}
+.bgs button.sel{border-color:var(--ink);transform:scale(1.1)}
+@media(max-width:700px){.mepick .chars,.bgs{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.kp{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin-top:10px}
+.kp button{background:var(--bg);border-radius:18px;font-size:30px;font-weight:700;min-height:62px}
+.kp button.ok{background:var(--ok);color:#fff}
+.gin{font-size:40px;font-weight:700;letter-spacing:6px;min-height:56px;background:#f3f5fa;border-radius:16px;margin:6px auto 0;width:min(260px,100%);display:grid;place-items:center}
+.gbox.shake{animation:shake .45s}
+.gbox .gsub{font-size:15px;opacity:.75;margin:0}
+.kids{display:grid;gap:10px}
+.kid{display:flex;align-items:center;gap:12px;background:#f3f5fa;border-radius:18px;padding:8px 12px;flex-wrap:wrap}
+.kid .bd{font-size:52px}
+.kid b{flex:1;font-size:20px}
+.kid button{background:var(--card);border-radius:14px;padding:6px 12px;font-weight:700;min-height:44px}
+.kid.cur{outline:3px solid var(--ok)}
+/* report */
+#rep h2{margin:6px 0}
+.rtabs2{display:flex;gap:8px;flex-wrap:wrap;margin:8px 0}
+.rtabs2 button{background:var(--card);border-radius:18px;padding:6px 14px;font-weight:700;display:flex;align-items:center;gap:6px;min-height:48px;border:3px solid transparent}
+.rtabs2 button.sel{border-color:var(--ok)}
+.rtabs2 .bd{font-size:32px}
+.kpis{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.kpi{background:var(--card);border-radius:20px;padding:12px 14px;box-shadow:0 4px 0 rgba(0,0,0,.08)}
+.kpi b{display:block;font-size:30px}
+.kpi span{font-size:14px;opacity:.75}
+.bars{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:8px;align-items:end;height:150px;margin-top:8px}
+.bars div{display:grid;align-content:end;justify-items:center;height:100%;font-size:13px;gap:4px}
+.bars i{display:block;width:70%;background:var(--acc,#3a86ff);border-radius:8px 8px 3px 3px;min-height:3px}
+.lgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:8px}
+.lgrid div{border-radius:14px;padding:6px 4px;text-align:center;font-weight:700;font-size:20px;line-height:1.15}
+.lgrid small{display:block;font-size:12px;font-weight:400}
+.legend{display:flex;gap:12px;flex-wrap:wrap;font-size:14px;margin-top:8px}
+.legend i{display:inline-block;width:14px;height:14px;border-radius:4px;vertical-align:-2px;margin-right:4px}
+.weak{display:flex;gap:10px;flex-wrap:wrap}
+.weak span{background:#ffe3e3;border-radius:14px;padding:6px 12px;font-weight:700;font-size:20px}
+</style>
+<section class="v" id="who">
+  <h1>Ko se igra?</h1>
+  <div class="whogrid" id="whoGrid"></div>
+</section>
+<section class="v" id="me">
+  <div class="top"><button class="back" data-go="home">← Nazad</button><p class="ttl">Moj drugar</p><div class="stars" data-stars>⭐ 0</div></div>
+  <div class="meprev"><span id="meBuddy"></span><b id="meName"></b></div>
+  <div class="mepick" data-grow>
+    <h3>Izaberi drugara</h3><div class="chars" id="meChars"></div>
+    <h3>Izaberi boju</h3><div class="bgs" id="meBgs"></div>
+    <button class="btn" data-go="album" style="justify-self:start">👕 Obuci drugara (stikeri)</button>
+  </div>
+</section>
+<section class="v" id="rep">
+  <div class="top"><button class="back" data-go="set">← Postavke</button><p class="ttl">Izvještaj o napretku</p></div>
+  <div class="rtabs2" id="repKids"></div>
+  <div id="repBody"></div>
+</section>
 <section class="v" id="welcome">
   <div class="wel">
     <h1>Dobro došli u Moja slova!</h1>
@@ -230,6 +298,8 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
   <header>
     <button class="hello" id="helloBtn"><span id="homeBuddy"></span><h1 class="hi" id="hiTxt">Moja slova</h1></button>
     <div class="stars" data-stars>⭐ 0</div>
+    <button class="gear" id="meBtn" aria-label="Moj drugar">🎨</button>
+    <button class="gear" id="whoBtn" aria-label="Ko igra" hidden>👥</button>
     <button class="gear" data-gate="set" aria-label="Postavke za roditelje">⚙️</button>
   </header>
   <div class="rtabs" id="rTabs"></div>
@@ -657,7 +727,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 .sleep button{margin-top:30px;background:rgba(255,255,255,.15);color:#fff;border-radius:20px;padding:10px 20px;font-size:16px;min-height:48px}
 #gate{z-index:40}
 </style>
-<div class="modal" id="gate"><div class="gbox"><h3>Samo za roditelje</h3><p>Koliko je</p><div class="q" id="gQ"></div><div class="row3" id="gA"></div><button class="x" id="gX">Odustani</button></div></div>
+<div class="modal" id="gate"><div class="gbox" id="gBox"><h3>Samo za roditelje</h3><p id="gP">Koliko je</p><div class="q" id="gQ"></div><div class="gin" id="gIn"></div><div class="kp" id="gKp"></div><div class="row3" id="gA" hidden></div><button class="x" id="gForgot" hidden>Zaboravili ste PIN?</button><button class="x" id="gX">Odustani</button></div></div>
 <div class="sleep" id="sleep"><div><div id="sleepBuddy"></div><h2>Vrijeme je za odmor! 😴</h2><p style="font-size:22px" id="sleepTxt">Bravo, danas si puno vježbao. Vidimo se kasnije!</p><button id="sleepMore">Roditelj: još 10 minuta</button></div></div>
 
 <style>
@@ -695,6 +765,11 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 <section class="v" id="set">
   <div class="top"><button class="back" data-go="home">← Nazad</button></div>
   <h2>Postavke za roditelje</h2>
+  <div class="panel"><h3>Djeca</h3><div class="kids" id="sKids"></div><p class="lg" id="sKidsMsg"></p></div>
+  <div class="panel"><h3>Napredak</h3><button class="btn" data-go="rep">📊 Otvori izvještaj o napretku ▶</button><p class="lg">Naučena slova i riječi, slova koja treba vježbati, vrijeme igranja po danima.</p></div>
+  <div class="panel"><h3>Zaključavanje za roditelje</h3><p class="lg" style="margin-top:0">Šta treba riješiti da se otvore postavke:</p><div class="segs" id="sGate"></div>
+    <div id="sPinBox" hidden style="margin-top:10px"><input type="password" inputmode="numeric" maxlength="4" id="sPin" placeholder="4 broja" style="font-size:22px;padding:8px 12px;border-radius:12px;border:2px solid #ccd;width:140px"> <button class="btn" id="sPinSave" style="display:inline-block">Spremi PIN</button></div>
+    <p class="lg" id="sGateMsg"></p></div>
   <div class="panel"><h3>Ime djeteta</h3><input type="text" id="sName" maxlength="20" autocomplete="off"></div>
   <div class="panel"><h3>Drugar</h3><div class="chars" id="sChars"></div></div>
   <div class="panel"><h3>Boja pozadine</h3><div class="pal" id="sPal"></div></div>
@@ -711,7 +786,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
     <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 6.2</p>
+  <p class="ver">Moja slova · verzija 6.3</p>
 </section>
 
 <section class="v" id="par">
@@ -757,8 +832,19 @@ const wait=ms=>new Promise(r=>setTimeout(r,ms));
 const esc=s=>String(s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 function shuffle(a){for(let i=a.length-1;i>0;i--){const j=rnd(i+1);[a[i],a[j]]=[a[j],a[i]]}return a}
 function pickOthers(t,n,ok){const s=new Set([t]);let pl=typeof pool==="function"?pool(n):L.map((_,i)=>i),g=0;while(s.size<n&&g++<600){const o=g<300?pl[rnd(pl.length)]:rnd(L.length);if(!ok||ok(o))s.add(o)}return shuffle([...s])}
-const ld=(k,d)=>{try{const v=localStorage.getItem(k);return v==null?d:JSON.parse(v)}catch(e){return d}};
-const sv=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};
+/* profiles: child 1 keeps the original keys (no data moves); children 2-4 use "key@p2" etc. Device-wide keys stay shared. */
+const CUR=(()=>{try{return JSON.parse(localStorage.getItem("slova-cur"))||"p1"}catch(e){return "p1"}})();
+const GLOBALK=new Set(["slova-profiles","slova-cur","slova-gate","slova-edit"]);
+const KP=(id,k)=>GLOBALK.has(k)||id==="p1"?k:k+"@"+id;
+const K=k=>KP(CUR,k);
+const IME=CUR==="p1"?"ime":"ime@"+CUR;
+const ldP=(id,k,d)=>{try{const v=localStorage.getItem(KP(id,k));return v==null?d:JSON.parse(v)}catch(e){return d}};
+const ld=(k,d)=>ldP(CUR,k,d);
+const sv=(k,v)=>{try{localStorage.setItem(K(k),JSON.stringify(v))}catch(e){}};
+let PROFS=ld("slova-profiles",null);if(!Array.isArray(PROFS)||!PROFS.length){PROFS=[{id:"p1"}];sv("slova-profiles",PROFS)}
+if(!PROFS.some(p=>p.id===CUR)){PROFS.push({id:CUR});sv("slova-profiles",PROFS)}
+const profP=id=>Object.assign({name:"",char:"🦄",bg:"#ffd23f"},ldP(id,"slova-prefs",{}));
+function switchProfile(id){try{sessionStorage.setItem("slova-picked","1")}catch(e){}sv("slova-cur",id);location.reload()}
 const today=()=>{const d=new Date();return d.getFullYear()+"-"+(d.getMonth()+1)+"-"+d.getDate()};
 
 let edits=ld("slova-edit",{})||{};
@@ -1024,9 +1110,9 @@ $("buddy").onclick=()=>{anim("dance");seq(["ime","hi"])};
 $("helloBtn").onclick=()=>{anim("dance");seq(["ime","hi"])};
 
 /* ================= views ================= */
-const FIT={home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",scene:".scwrap"};
+const FIT={me:".mepick",home:".mapwrap",island:".stations",letter:".card",trace:".tbox",write:".wrow",game:".opts",quiz:".opts",dice:".play",bal:".sky",memo:".gwrap",feed:".feed",studio:".stu",paint:".pwrap",hunt:".gwrap",pairs:".gwrap",wordv:"#wvBody",scene:".scwrap"};
 Object.entries(FIT).forEach(([v,sel])=>{const el=$(v);if(!el)return;el.classList.add("fit");const g=el.querySelector(sel);if(g)g.setAttribute("data-grow","")});
-const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write"];
+const NOBUDDY=["home","welcome","set","par","feed","album","studio","scene","play","island","quiz","paint","wordv","trace","write","who","me","rep"];
 let HUB="home",MISSION=null;
 function go(v){
   if(v!=="bal")stopBal();
@@ -1034,7 +1120,8 @@ function go(v){
   document.querySelectorAll(".v").forEach(s=>s.classList.toggle("on",s.id===v));
   $("buddy").hidden=NOBUDDY.includes(v);
   scrollTo(0,0);
-  if(v==="home"){drawBuddies();renderMap()}
+  if(v==="home"){drawBuddies();renderMap();$("whoBtn").hidden=PROFS.length<2}
+  if(v==="rep")renderRep();
   if(v!=="write"&&v!=="quiz"&&W.exam){W.exam=null;$("wHelp").hidden=false}
   if(v!=="quiz"&&v!=="write"&&QZ&&QZ.kind!=="warm"&&v!=="home")QZ=null;
   if(v==="play")renderGrid();
@@ -1071,27 +1158,103 @@ document.addEventListener("click",e=>{
 
 /* ================= parent gate ================= */
 let gateCb=null;
-function gate(cb){
-  const a=2+rnd(7),b=2+rnd(7),r=a+b;gateCb=cb;
-  $("gQ").textContent=`${a} + ${b} = ?`;
-  const s=new Set([r]);let g=0;while(s.size<3&&g++<50){const x=r+rnd(9)-4;if(x>0)s.add(x)}
-  $("gA").innerHTML=shuffle([...s]).map(x=>`<button data-g="${x===r?1:0}">${x}</button>`).join("");
-  $("gate").classList.add("on");
+/* parent lock: the parent chooses the type. Answers are typed on a keypad, so they can't be guessed from choices. */
+let GATE=Object.assign({type:"mul",pin:""},ld("slova-gate",{}));
+const NUMW=["nula","jedan","dva","tri","četiri","pet","šest","sedam","osam","devet"],TENW={2:"dvadeset",3:"trideset",4:"četrdeset",5:"pedeset",6:"šezdeset",7:"sedamdeset",8:"osamdeset",9:"devedeset"};
+const numWords=n=>n<10?NUMW[n]:TENW[Math.floor(n/10)]+(n%10?" i "+NUMW[n%10]:"");
+let GA={ans:"",inp:"",tries:0,hard:false};
+function gateQuestion(){
+  const t=GA.hard?"hard":GATE.type==="pin"&&GATE.pin?"pin":GATE.type;GA.inp="";
+  $("gForgot").hidden=t!=="pin";
+  if(t==="pin"){$("gP").textContent="Upišite PIN";$("gQ").textContent="🔒";GA.ans=GATE.pin}
+  else if(t==="words"){const n=21+rnd(78);$("gP").textContent="Upišite ovaj broj ciframa:";$("gQ").textContent=numWords(n);$("gQ").style.fontSize="30px";GA.ans=String(n)}
+  else if(t==="hard"){const a=12+rnd(8),b=3+rnd(6);$("gP").textContent="Koliko je";$("gQ").textContent=`${a} × ${b} = ?`;GA.ans=String(a*b)}
+  else{const a=6+rnd(4),b=6+rnd(4);$("gP").textContent="Koliko je";$("gQ").textContent=`${a} × ${b} = ?`;GA.ans=String(a*b)}
+  if(t!=="words")$("gQ").style.fontSize="";
+  $("gIn").textContent="";
 }
-$("gA").addEventListener("click",e=>{const b=e.target.closest("[data-g]");if(!b)return;$("gate").classList.remove("on");const cb=gateCb;gateCb=null;if(b.dataset.g==="1"&&cb)cb()});
+function gate(cb){gateCb=cb;GA.tries=0;GA.hard=false;gateQuestion();
+  $("gKp").innerHTML=["1","2","3","4","5","6","7","8","9","⌫","0","OK"].map(k=>`<button data-k="${k}" class="${k==="OK"?"ok":""}">${k}</button>`).join("");
+  $("gate").classList.add("on")}
+$("gKp").addEventListener("click",e=>{const b=e.target.closest("[data-k]");if(!b)return;const k=b.dataset.k;
+  if(k==="⌫")GA.inp=GA.inp.slice(0,-1);
+  else if(k==="OK"){
+    if(GA.inp===GA.ans){$("gate").classList.remove("on");const cb=gateCb;gateCb=null;if(cb)cb();return}
+    GA.tries++;const g=$("gBox");g.classList.remove("shake");void g.offsetWidth;g.classList.add("shake");
+    if(GA.tries>=3){$("gate").classList.remove("on");gateCb=null;return}
+    if(!(GATE.type==="pin"&&GATE.pin&&!GA.hard))gateQuestion();else GA.inp="";
+  }else if(GA.inp.length<4)GA.inp+=k;
+  $("gIn").textContent=GATE.type==="pin"&&GATE.pin&&!GA.hard?"•".repeat(GA.inp.length):GA.inp;
+});
+$("gForgot").onclick=()=>{GA.hard=true;GA.tries=0;gateQuestion()};
 $("gX").onclick=()=>{$("gate").classList.remove("on");gateCb=null};
+
+/* ================= progress report for parents ================= */
+let REPK=CUR;
+function repData(id){
+  const map=Object.assign({done:{},st:{},castle:{},started:{}},ldP(id,"slova-map",{}));map.low=Object.assign({done:{},castle:{}},map.low||{});map.wd=Object.assign({done:{}},map.wd||{});map.fin=map.fin||{};
+  return{p:profP(id),map,stats:ldP(id,"slova-stats",{})||{},hist:ldP(id,"slova-hist",{})||{},daily:Object.assign({streak:0,best:0,d:""},ldP(id,"slova-daily",{})),stars:+ldP(id,"slova-stars",0)||0,owned:(ldP(id,"slova-stickers",[])||[]).length};
+}
+function renderRep(){
+  if(!PROFS.some(p=>p.id===REPK))REPK=CUR;
+  $("repKids").innerHTML=PROFS.length>1?PROFS.map(p=>{const q=profP(p.id);return `<button data-rk="${p.id}" class="${p.id===REPK?"sel":""}"><span class="bd">${chH(q.char)}</span>${esc(q.name||"?")}</button>`}).join(""):"";
+  const d=repData(REPK),o=ORD(),split=d.p.route!=="together";
+  const capN=o.filter(i=>d.map.done[i]).length,lowN=o.filter(i=>d.map.low.done[i]).length,wdN=Object.keys(d.map.wd.done).length;
+  const cast=Object.values(d.map.castle).filter(Boolean).length+Object.values(d.map.low.castle||{}).filter(Boolean).length;
+  const days=[];for(let k=6;k>=0;k--){const t=new Date();t.setDate(t.getDate()-k);const key=t.getFullYear()+"-"+(t.getMonth()+1)+"-"+t.getDate();days.push([["Ned","Pon","Uto","Sri","Čet","Pet","Sub"][t.getDay()],Math.round((d.hist[key]||0)/60)])}
+  const week=days.reduce((a,x)=>a+x[1],0),mx=Math.max(10,...days.map(x=>x[1]));
+  const acc=i=>{const s=d.stats[i];return s&&s.c+s.w?Math.round(100*s.c/(s.c+s.w)):null};
+  const tries=i=>{const s=d.stats[i];return s?s.c+s.w:0};
+  const state=i=>d.map.done[i]?(split&&!d.map.low.done[i]?1:2):(d.map.st[i]&&d.map.st[i].some(Boolean))||tries(i)?0:-1;
+  const colr={2:"#9be3b9",1:"#c8f0d8",0:"#ffe08a","-1":"#e9ecf2"};
+  const weak=o.filter(i=>tries(i)>=4&&acc(i)<75).sort((a,b)=>acc(a)-acc(b)).slice(0,6);
+  let nxt=-1;for(let k=0;k<o.length;k++){if(!d.map.done[o[k]]){nxt=o[k];break}}
+  const name=esc(d.p.name||"Dijete");
+  $("repBody").innerHTML=`
+  <div class="kpis">
+    <div class="kpi"><b>${capN}/30</b><span>velikih slova naučeno</span></div>
+    ${split?`<div class="kpi"><b>${lowN}/30</b><span>malih slova naučeno</span></div>`:""}
+    <div class="kpi"><b>${wdN}/${WORDS.length}</b><span>pročitanih riječi</span></div>
+    <div class="kpi"><b>${cast}</b><span>položenih dvoraca${d.map.fin.cap?" · 👑 završni ispit":""}</span></div>
+    <div class="kpi"><b>${week} min</b><span>ove sedmice</span></div>
+    <div class="kpi"><b>${d.daily.best||0}</b><span>najviše dana zaredom</span></div>
+    <div class="kpi"><b>⭐ ${d.stars}</b><span>zvjezdica · ${d.owned} stikera</span></div>
+  </div>
+  <div class="panel"><h3>Vrijeme igranja, zadnjih 7 dana</h3><div class="bars">${days.map(x=>`<div><span>${x[1]}</span><i style="height:${Math.round(x[1]/mx*110)}px"></i><span>${x[0]}</span></div>`).join("")}</div></div>
+  <div class="panel"><h3>Treba vježbati</h3>${weak.length?`<div class="weak">${weak.map(i=>`<span>${L[i][0]} ${L[i][1]} · ${acc(i)}%</span>`).join("")}</div><p class="lg">Ova slova ${name} najčešće pogriješi. Igra ih zato češće ponavlja. Kod kuće pomaže: pokažite slovo na knjizi ili natpisu i recite njegov glas.</p>`:`<p class="lg" style="margin-top:0">Nema slova s puno grešaka. Bravo!</p>`}
+    ${nxt>=0?`<p class="lg">Sljedeće novo slovo na mapi: <b>${L[nxt][0]}</b>.</p>`:""}</div>
+  <div class="panel"><h3>Sva slova</h3><div class="lgrid">${o.map(i=>{const st=state(i),a=acc(i);return `<div style="background:${colr[st]}">${L[i][0]} ${L[i][1]}<small>${st===2?"naučeno":st===1?"veliko naučeno":st===0?"vježba":"novo"}${a!=null?" · "+a+"%":""}</small></div>`}).join("")}</div>
+    <div class="legend"><span><i style="background:#9be3b9"></i>naučeno${split?" (veliko i malo)":""}</span>${split?`<span><i style="background:#c8f0d8"></i>naučeno veliko</span>`:""}<span><i style="background:#ffe08a"></i>vježba</span><span><i style="background:#e9ecf2"></i>još nije počelo</span><span>% = tačni odgovori u igrama</span></div></div>`;
+}
+$("repKids").addEventListener("click",e=>{const b=e.target.closest("[data-rk]");if(!b)return;REPK=b.dataset.rk;renderRep()});
+
+/* ================= who is playing (several children) ================= */
+function renderWho(){$("whoGrid").innerHTML=PROFS.map(p=>{const q=profP(p.id);return `<button data-who="${p.id}" class="${p.id===CUR?"cur":""}"><span class="bd">${chH(q.char)}</span>${esc(q.name||"?")}</button>`}).join("")}
+$("whoGrid").addEventListener("click",e=>{const b=e.target.closest("[data-who]");if(!b)return;const id=b.dataset.who;
+  if(id===CUR){try{sessionStorage.setItem("slova-picked","1")}catch(_){}go("home");anim("dance");seq(["ime","hi"]);return}switchProfile(id)});
+$("whoBtn").onclick=()=>{renderWho();go("who")};
+/* ================= Moj drugar: the child changes her own character and colour ================= */
+function renderMe(){
+  $("meBuddy").innerHTML=buddyHTML();$("meName").textContent=P.name||"";
+  $("meChars").innerHTML=charsHTML(P.char);
+  $("meBgs").innerHTML=PALS.map(p=>`<button data-mbg="${p[1]}" style="background:${p[1]}" class="${p[1]===P.bg?"sel":""}" aria-label="${p[0]}"></button>`).join("");
+}
+$("meBtn").onclick=()=>{renderMe();go("me")};
+$("meChars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;P.char=b.dataset.ch;sv("slova-prefs",P);drawBuddies();renderMe();anim("dance");sfx("good")});
+$("meBgs").addEventListener("click",e=>{const b=e.target.closest("[data-mbg]");if(!b)return;P.bg=b.dataset.mbg;sv("slova-prefs",P);applyBg();renderMe();sfx("pop")});
 
 /* ================= welcome + settings ================= */
 function charsHTML(sel){return CHARS.map(c=>`<button data-ch="${c}" class="${c===sel?"sel":""}">${chH(c)}</button>`).join("")}
 let wChar=P.char;
 $("wChars").innerHTML=charsHTML(wChar);
 $("wChars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;wChar=b.dataset.ch;$("wChars").innerHTML=charsHTML(wChar)});
-$("wGo").onclick=()=>{P.name=$("wName").value.trim();P.char=wChar;sv("slova-prefs",P);drawBuddies();go("home");anim("dance");seq(["ime","hi"])};
+$("wGo").onclick=()=>{P.name=$("wName").value.trim();P.char=wChar;sv("slova-prefs",P);try{sessionStorage.setItem("slova-picked","1")}catch(e){}drawBuddies();go("home");anim("dance");seq(["ime","hi"])};
 function applyBg(){document.documentElement.style.setProperty("--bg",P.bg);const m=document.querySelector('meta[name=theme-color]');if(m)m.content=P.bg}
 applyBg();
 const LIMITS=[[0,"Bez ograničenja"],[10,"10 min"],[15,"15 min"],[20,"20 min"],[30,"30 min"],[45,"45 min"],[60,"60 min"]];
 function renderSet(){
   $("sName").value=P.name;
+  renderKids();
   $("sChars").innerHTML=charsHTML(P.char);
   $("sPal").innerHTML=PALS.map(p=>`<button data-bg="${p[1]}" style="background:${p[1]}" class="${p[1]===P.bg?"sel":""}">${p[0]}</button>`).join("");
   $("sLimit").innerHTML=LIMITS.map(l=>`<button data-lim="${l[0]}" class="${l[0]===P.limit?"sel":""}">${l[1]}</button>`).join("");
@@ -1105,7 +1268,27 @@ function renderSet(){
   $("sUnlock").textContent=P.unlockAll?"🔓 Sva ostrva otključana (dodirni za normalno)":"🔒 Otključaj sva ostrva";$("sUnlock").className=P.unlockAll?"sel":"";
   $("sSnd").innerHTML=`<button data-snd="sfx" class="${P.sfx!==false?"sel":""}">🔔 Zvučni efekti: ${P.sfx!==false?"uključeni":"isključeni"}</button><button data-snd="music" class="${P.music?"sel":""}">🎵 Muzika: ${P.music?"uključena":"isključena"}</button>`;
 }
-$("sName").addEventListener("input",()=>{P.name=$("sName").value.trim();sv("slova-prefs",P);drawBuddies()});
+function renderKids(){
+  $("sKids").innerHTML=PROFS.map(p=>{const q=profP(p.id),cur=p.id===CUR;return `<div class="kid${cur?" cur":""}"><span class="bd">${chH(q.char)}</span><b>${esc(q.name||"(bez imena)")}${cur?" · igra sada":""}</b>${cur?"":`<button data-sw="${p.id}">Prebaci</button><button data-delk="${p.id}" class="danger">Obriši</button>`}</div>`}).join("")+
+    (PROFS.length<4?`<button class="btn" id="sAddKid" style="justify-self:start">➕ Dodaj dijete</button>`:`<p class="lg">Najviše 4 djece.</p>`);
+  $("sGate").innerHTML=[["mul","Množenje (npr. 7 × 8)"],["words","Broj napisan riječima"],["pin","Moj PIN kod"]].map(g=>`<button data-gt="${g[0]}" class="${GATE.type===g[0]?"sel":""}">${g[1]}</button>`).join("");
+  $("sPinBox").hidden=GATE.type!=="pin";
+}
+let delArm="";
+$("sKids").addEventListener("click",e=>{
+  const sw=e.target.closest("[data-sw]");if(sw){switchProfile(sw.dataset.sw);return}
+  const dl=e.target.closest("[data-delk]");if(dl){const id=dl.dataset.delk;
+    if(delArm!==id){delArm=id;$("sKidsMsg").textContent="Pritisnite Obriši još jednom: sav napredak tog djeteta se briše.";setTimeout(()=>{delArm=""},5000);return}
+    for(let i=localStorage.length-1;i>=0;i--){const k=localStorage.key(i);if(k&&k.endsWith("@"+id))localStorage.removeItem(k)}
+    store("ime@"+id,null);PROFS=PROFS.filter(p=>p.id!==id);sv("slova-profiles",PROFS);delArm="";$("sKidsMsg").textContent="Obrisano.";renderKids();return}
+  if(e.target.closest("#sAddKid")){const id=["p1","p2","p3","p4"].find(x=>!PROFS.some(p=>p.id===x));if(!id)return;PROFS.push({id});sv("slova-profiles",PROFS);switchProfile(id)}
+});
+$("sGate").addEventListener("click",e=>{const b=e.target.closest("[data-gt]");if(!b)return;
+  if(b.dataset.gt==="pin"&&!GATE.pin){GATE.type="pin";renderKids();$("sGateMsg").textContent="Upišite 4 broja i pritisnite Spremi PIN.";return}
+  GATE.type=b.dataset.gt;sv("slova-gate",GATE);$("sGateMsg").textContent="Spremljeno.";renderKids()});
+$("sPinSave").onclick=()=>{const v=$("sPin").value.trim();if(!/^\d{4}$/.test(v)){$("sGateMsg").textContent="PIN mora imati tačno 4 broja.";return}
+  GATE.pin=v;GATE.type="pin";sv("slova-gate",GATE);$("sPin").value="";$("sGateMsg").textContent="PIN je spremljen. Ako ga zaboravite, otvara se težim računom.";renderKids()};
+$("sName").addEventListener("input",()=>{P.name=$("sName").value.trim();sv("slova-prefs",P);drawBuddies();renderKids()});
 $("sChars").addEventListener("click",e=>{const b=e.target.closest("[data-ch]");if(!b)return;P.char=b.dataset.ch;sv("slova-prefs",P);drawBuddies();renderSet()});
 $("sPal").addEventListener("click",e=>{const b=e.target.closest("[data-bg]");if(!b)return;P.bg=b.dataset.bg;sv("slova-prefs",P);applyBg();renderSet()});
 $("sPace").addEventListener("click",e=>{const b=e.target.closest("[data-pace]");if(!b)return;P.pace=+b.dataset.pace;sv("slova-prefs",P);renderSet()});
@@ -1120,14 +1303,16 @@ $("sLimit").addEventListener("click",e=>{const b=e.target.closest("[data-lim]");
 let resetArm=false;
 $("sReset").onclick=()=>{
   if(!resetArm){resetArm=true;$("sResetMsg").textContent="Pritisnite ponovo da potvrdite. Ovo se ne može vratiti.";setTimeout(()=>{resetArm=false;$("sResetMsg").textContent=""},5000);return}
-  stars=0;owned=[];wear="";stats={};recent=[];SPT=0;["slova-stars","slova-stickers","slova-wear","slova-stats","slova-recent","slova-sp","slova-daily","slova-gifts"].forEach(k=>{try{localStorage.removeItem(k)}catch(e){}});
+  stars=0;owned=[];wear="";stats={};recent=[];SPT=0;["slova-stars","slova-stickers","slova-wear","slova-stats","slova-recent","slova-sp","slova-daily","slova-gifts","slova-hist"].forEach(k=>{try{localStorage.removeItem(K(k))}catch(e){}});
   resetArm=false;$("sResetMsg").textContent="Obrisano.";showStars();drawBuddies();renderSet();
 };
 
 /* ================= gentle time limit ================= */
+let HIST=ld("slova-hist",{})||{};
 function tickUsage(add){
   if(usage.d!==today())usage={d:today(),s:0,extra:0};
-  if(add&&!document.hidden&&!$("sleep").classList.contains("on")&&!on("welcome")&&!on("set")&&!on("par"))usage.s+=add;
+  if(add&&!document.hidden&&!$("sleep").classList.contains("on")&&!on("welcome")&&!on("set")&&!on("par")&&!on("rep")&&!on("who")){usage.s+=add;
+    HIST[today()]=(HIST[today()]||0)+add;const ks=Object.keys(HIST);if(ks.length>70)ks.sort((a,b)=>new Date(a)-new Date(b)).slice(0,ks.length-70).forEach(k=>delete HIST[k]);sv("slova-hist",HIST)}
   sv("slova-usage",usage);
   if(P.limit>0&&usage.s>=(P.limit+(usage.extra||0))*60&&!$("sleep").classList.contains("on")){
     hush();stopBal();closeModal();drawBuddies();$("sleep").classList.add("on");seq(["ime","sleep"]);
@@ -2171,7 +2356,7 @@ function renderGroups(){
     return `<details data-g="${k}"${open.has(""+k)?" open":""}><summary>${g[0]} <small>(${cnt}/${g[1].length} snimljeno)</small></summary><div class="rows">${g[1].map(n=>rowHTML(n,g[2])).join("")}</div></details>`}).join("");
 }
 function openDB(){return new Promise((res,rej)=>{const r=indexedDB.open("slova",1);r.onupgradeneeded=()=>r.result.createObjectStore("rec");r.onsuccess=()=>res(r.result);r.onerror=()=>rej(r.error)})}
-function store(k,blob){return new Promise(res=>{if(!db)return res();const tx=db.transaction("rec","readwrite");blob?tx.objectStore("rec").put(blob,k):tx.objectStore("rec").delete(k);tx.oncomplete=res;tx.onerror=res})}
+function store(k,blob){if(k==="ime")k=IME;return new Promise(res=>{if(!db)return res();const tx=db.transaction("rec","readwrite");blob?tx.objectStore("rec").put(blob,k):tx.objectStore("rec").delete(k);tx.oncomplete=res;tx.onerror=res})}
 function dbAll(){return new Promise(res=>{if(!db)return res([]);const out=[];const req=db.transaction("rec").objectStore("rec").openCursor();req.onsuccess=()=>{const c=req.result;if(c){out.push([c.key,c.value]);c.continue()}else res(out)};req.onerror=()=>res(out)})}
 const toData=b=>new Promise(r=>{const f=new FileReader();f.onload=()=>r(f.result);f.onerror=()=>r(null);f.readAsDataURL(b)});
 $("bkSave").onclick=async()=>{
@@ -2208,6 +2393,7 @@ async function loadRecs(){
       if(old>=0){await store(k,null);if(!all.some(x=>x[0]==="k"+old)){await store("k"+old,v);recs["k"+old]=URL.createObjectURL(v)}}
       else recs[k]=URL.createObjectURL(v);
     }
+    if(CUR!=="p1"){if(recs[IME])recs.ime=recs[IME];else delete recs.ime}
   }catch(e){}
   if(on("par"))renderGroups();
 }
@@ -2245,7 +2431,8 @@ $("groups").addEventListener("click",async e=>{
 
 /* ================= start ================= */
 showStars();drawBuddies();loadRecs();
-if(!hadPrefs)go("welcome");else{go("home");maybeWarmup()}
+let picked=false;try{picked=sessionStorage.getItem("slova-picked")==="1"}catch(e){}
+if(!hadPrefs)go("welcome");else if(PROFS.length>1&&!picked){renderWho();go("who")}else{go("home");maybeWarmup()}
 tickUsage(0);
 if("serviceWorker" in navigator&&location.protocol==="https:"&&!/claude\.ai|claudeusercontent/.test(location.host)){navigator.serviceWorker.register("sw.js").catch(()=>{})}
 try{navigator.storage&&navigator.storage.persist&&navigator.storage.persist()}catch(e){}
