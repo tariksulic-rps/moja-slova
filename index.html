@@ -520,9 +520,9 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
 <style>
 .tbox{background:var(--card);border-radius:36px;box-shadow:0 8px 0 rgba(0,0,0,.15);padding:10px;display:grid;place-items:center}
 #tsvg{width:100%;height:min(60vh,540px);touch-action:none;display:block}
-#tsvg .g{fill:none;stroke:var(--guide);stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
+#tsvg .g{fill:none;stroke:var(--guide);stroke-width:30;stroke-linecap:round;stroke-linejoin:round}
 #tsvg .m{fill:none;stroke:#b8c2d4;stroke-width:1.6;stroke-dasharray:3 4;stroke-linecap:round}
-#tsvg .d{fill:none;stroke-width:16;stroke-linecap:round;stroke-linejoin:round}
+#tsvg .d{fill:none;stroke-width:20;stroke-linecap:round;stroke-linejoin:round}
 #tsvg .st{stroke:#fff;stroke-width:2}
 #tsvg text{font:700 9px Andika,sans-serif;fill:#fff;text-anchor:middle;dominant-baseline:central;pointer-events:none}
 #tsvg .pulse{animation:pl 1.1s ease-in-out infinite;transform-box:fill-box;transform-origin:center}
@@ -863,7 +863,7 @@ h1.hi{font-size:clamp(30px,5vw,48px);line-height:1.05;margin:0}
     <div class="segs"><button id="bkSave">💾 Spremi kopiju</button><label class="lbtn">📂 Vrati iz kopije<input type="file" id="bkFile" accept=".json,application/json" hidden></label><button id="bkGo" class="danger" hidden>Da, vrati kopiju</button></div>
     <p class="lg" id="bkMsg"></p></div>
   <div class="panel"><h3>Ispočetka</h3><button class="danger" id="sReset">Obriši zvjezdice, stikere i napredak</button> <span id="sResetMsg" class="lg"></span></div>
-  <p class="ver">Moja slova · verzija 8.3</p>
+  <p class="ver">Moja slova · verzija 8.4</p>
 </section>
 
 <section class="v" id="par">
@@ -1313,6 +1313,21 @@ button.rw{box-shadow:var(--wblock)}
  #wordv .wpic{font-size:18vh!important;padding:6px 16px}#wordv .wtile,#wordv .wslot{height:15vh!important;min-width:60px!important;font-size:9.5vh!important;border-radius:16px!important}#wordv .wtiles{margin:6px 0}
  #sylv .wtiles .wtile,#sylv .wslot{border-radius:18px!important;min-width:78px!important}
 }
+/* ---- 8.4 ---- */
+.bridges{position:absolute;left:0;top:0;z-index:2;pointer-events:none;overflow:visible}
+.pad{background:var(--card)!important;--g:#cfe0f2;--b:#8fb8e6}
+.pad::before{content:"";position:absolute;inset:0;pointer-events:none;background:linear-gradient(var(--g),var(--g)) 0 var(--g1,20%)/100% 2px no-repeat,linear-gradient(var(--b),var(--b)) 0 var(--g2,86%)/100% 3px no-repeat,repeating-linear-gradient(90deg,var(--g) 0 12px,transparent 12px 24px) 0 var(--gm,-9px)/100% 2px no-repeat}
+#wModel b{line-height:1.25;padding-top:.14em!important}
+#wvBody{display:grid;align-content:safe center}.mepick{align-content:safe center}
+#dice.fit>.setup:not([hidden]){margin-top:auto;margin-bottom:auto}
+@media(min-width:901px),(orientation:landscape) and (min-width:700px){#scene .scwrap{grid-template-columns:84px minmax(0,1fr) 84px}#scene .scstage{grid-column:2}#scene .trash{grid-column:3}}
+@media(max-width:900px) and (orientation:portrait){
+ #write .wrow{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr) auto}#write .wrow>div:last-child{display:flex;gap:10px;align-items:stretch}
+ #write .model{flex:0 0 auto;width:auto;padding:2px 18px 6px;min-width:84px;display:grid;place-items:center}#write .model b{font-size:52px;line-height:1.2}#write .model span{display:none}#write .wbtns{flex:1;margin:0;grid-template-columns:repeat(3,minmax(0,1fr))}
+}
+@media(max-width:900px) and (min-width:601px) and (orientation:portrait){#scene .scwrap{grid-template-columns:minmax(0,1fr);align-content:center;gap:18px}#scene .scstage{width:min(100%,calc((100cqh - 100px)*1.6))}#scene .trash{width:150px;min-height:70px;height:70px}}
+@media(max-width:600px){#write .model{min-width:0;padding:2px 11px 5px}#write .model b{font-size:40px}}
+@media(max-height:480px){#wModel b{line-height:1.2}.mbox{padding:10px 18px;border-radius:26px}.kp{grid-template-columns:repeat(6,minmax(0,1fr));gap:8px;margin-top:6px}.kp button{min-height:52px;font-size:24px}}
 </style>
 <script>
 {
@@ -1408,6 +1423,14 @@ function islandArt(kind,seed,wide){
   const W=wide?190:150,k=(W-150)/2,lk=kind==="lock";
   const g=lk?"#dfeccb":kind==="moon"?"#7fa6c9":"#86d266",g2=lk?"#d0e0b8":kind==="moon"?"#6c94b9":"#6fc04f",sand=lk?"#f7ecd0":"#ffe2a0";
   return `<svg class="art" viewBox="0 0 ${W} 122" aria-hidden="true"><ellipse cx="${W/2}" cy="88" rx="${W/2-3}" ry="31" fill="#fff" opacity=".4"/><g stroke="${INK}" stroke-width="${lk?2:2.6}" stroke-linejoin="round" stroke-linecap="round" ${lk?'stroke-opacity=".45"':""}><path d="M8 80Q6 50 ${W/2-20} 44Q${W-10} 42 ${W-8} 76Q${W-6} 108 ${W/2} 112Q10 112 8 80Z" fill="${sand}"/><path d="M20 74Q18 44 ${W/2-10} 40Q${W-22} 38 ${W-20} 70Q${W-20} 92 ${W/2} 96Q22 96 20 74Z" fill="${g}"/>${lk?"":`<path d="M22 80Q30 96 ${W/2} 96Q${W-24} 95 ${W-20} 74Q${W-30} 88 ${W/2} 88Q36 88 22 80Z" fill="${g2}" stroke="none"/><g transform="translate(${k} 6)">${DECO[seed%DECO.length]}</g>`}</g></svg>`;
+}
+/* the bridge is measured from island to island, so both ends always stand on land */
+function bridgeArt(a,b,Y,Z,open){
+  const half=n=>(/^(towords|word|rd)$/.test(n.t)?77:57)*Z,x1=a.x+half(a),y1=Y(a.y)+13*Z,x2=b.x-half(b),y2=Y(b.y)+13*Z,D=x2-x1,up=20*Z,th=11*Z;
+  const q=(t,o)=>[x1+D*t,(1-t)*y1+t*y2-4*up*t*(1-t)+o],P=(t,o)=>q(t,o).map(v=>v.toFixed(1)).join(" "),run=(t0,t1,o)=>Array.from({length:9},(_,k)=>P(t0+(t1-t0)*k/8,o)),sw=2.6*Z;
+  const part=(t0,t1)=>{const n=Math.max(2,Math.round((t1-t0)*D/(11*Z))),r=17*Z,m=Math.max(1,Math.round((t1-t0)*4));
+    return `<path d="M${run(t0,t1,0).join("L")}L${run(t0,t1,th).reverse().join("L")}Z" fill="#d9935a"/><path d="${Array.from({length:n-1},(_,k)=>{const t=t0+(t1-t0)*(k+1)/n;return `M${P(t,0)}L${P(t,th)}`}).join("")}" fill="none" stroke-width="${sw*.7}"/><path d="${Array.from({length:m+1},(_,k)=>{const t=t0+(t1-t0)*k/m;return `M${P(t,2*Z)}L${P(t,-r)}`}).join("")}" fill="none" stroke-width="${5.4*Z}"/><path d="M${run(t0,t1,-r).join("L")}" fill="none" stroke-width="${6.6*Z}"/><path d="M${run(t0,t1,-r).join("L")}" fill="none" stroke="#f2b27a" stroke-width="${2.6*Z}"/>`};
+  return `<g stroke="${INK}" stroke-width="${sw}" stroke-linejoin="round" stroke-linecap="round">${open?part(0,1):`<g opacity=".75">${part(0,.27)}${part(.73,1)}</g>`}</g>`;
 }
 const SEAD=[
  `<g transform="translate(X Y)"><path d="M0 18Q4 0 26 2Q46 4 50 18Q58 14 62 4Q70 10 64 20Q58 32 40 32Q4 34 0 18Z" fill="#5b8fd6"/><path d="M4 24Q22 34 42 31" fill="none" stroke="#dcecff"/><circle cx="14" cy="16" r="2" fill="${INK}"/><path d="M22 0Q22 -10 14 -12M22 0Q22 -10 30 -12" fill="none" stroke="#fff"/></g>`,
@@ -2351,7 +2374,7 @@ function openTrace(i,speak,low){
   T.i=(i+L.length)%L.length;T.s=0;T.p=0;T.done=false;
   const sh=T.low?shapeL(L[T.i][1]):shape(L[T.i][0].toUpperCase()),w=sh[0];
   T.st=sh.slice(1).map(s=>resample(s));
-  svg.setAttribute("viewBox",T.low?`${-24} -8 ${w+48} 162`:`${-22} -42 ${w+44} 160`);
+  svg.setAttribute("viewBox",T.low?`${-28} -16 ${w+56} 174`:`${-26} -46 ${w+52} 166`);
   $("tCase").textContent=T.low?"ABC":"abc";
   $("tLabel").textContent=T.low?L[T.i][1]:L[T.i][0];
   drawTrace();go("trace");
@@ -2376,16 +2399,18 @@ function drawTrace(){
   h+=`<circle id="demo" r="7" fill="#ff5d5d" opacity="0"/>`;
   svg.innerHTML=h;
 }
+/* how far from the middle of the road a finger may go (the letter is 100 high) */
+const TROAD=24;
 function toSvg(e){const m=svg.getScreenCTM();if(!m)return null;const p=svg.createSVGPoint();p.x=e.clientX;p.y=e.clientY;return p.matrixTransform(m.inverse())}
 function traceMove(e){
   if(T.done)return;
   const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];
   for(const ev of (evs.length?evs:[e])){
     const q=toSvg(ev);if(!q)continue;
-    const s=T.st[T.s];let np=T.p;
-    for(let k=T.p;k<Math.min(T.p+8,s.length);k++){if(Math.hypot(s[k][0]-q.x,s[k][1]-q.y)<15)np=k}
+    const s=T.st[T.s],n=s.length-1;let np=T.p,bd=TROAD;
+    for(let k=T.p;k<=Math.min(T.p+11,n);k++){const d=Math.hypot(s[k][0]-q.x,s[k][1]-q.y);if(d<bd-.01){bd=d;np=k}}
     if(np>T.p){T.p=np;$("live").setAttribute("points",pts(s.slice(0,T.p+1)))}
-    if(T.p>=s.length-1){T.s++;T.p=0;if(T.s>=T.st.length){finishTrace();return}drawTrace()}
+    if(T.p>=n-Math.min(3,n>>1)&&Math.hypot(s[n][0]-q.x,s[n][1]-q.y)<TROAD){T.s++;T.p=0;if(T.s>=T.st.length){finishTrace();return}drawTrace()}
   }
 }
 function traceNext(){
@@ -2401,9 +2426,9 @@ async function finishTrace(){
   if(ok){await wait(1200);if(T.i===i&&T.done&&on("trace")&&!$("tNextBox").hidden)traceNext()}
 }
 $("tGo").onclick=()=>{hush();traceNext()};
-svg.addEventListener("pointerdown",e=>{e.preventDefault();drawing=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}traceMove(e)});
-svg.addEventListener("pointermove",e=>{if(drawing)traceMove(e)});
-["pointerup","pointercancel"].forEach(t=>svg.addEventListener(t,()=>{drawing=false}));
+svg.addEventListener("pointerdown",e=>{e.preventDefault();if(drawing&&T.pid!==e.pointerId)return;T.pid=e.pointerId;drawing=true;try{svg.setPointerCapture(e.pointerId)}catch(x){}traceMove(e)});
+svg.addEventListener("pointermove",e=>{if(drawing&&e.pointerId===T.pid)traceMove(e)});
+["pointerup","pointercancel"].forEach(t=>svg.addEventListener(t,e=>{if(e.pointerId===T.pid)drawing=false}));
 $("tPrev").onclick=()=>openTrace(stepAllowed(T.i,-1),true);
 $("tCase").onclick=()=>openTrace(T.i,true,!T.low);
 $("tNext").onclick=()=>openTrace(stepAllowed(T.i,1),true);
@@ -2423,11 +2448,11 @@ const W={i:0,strokes:[],cur:null,busy:false};
 const wCan=$("wCan");let wCtx=wCan.getContext("2d");
 function fitCanvas(cv){const r=cv.getBoundingClientRect(),d=window.devicePixelRatio||1;cv.width=Math.max(1,Math.round(r.width*d));cv.height=Math.max(1,Math.round(r.height*d));const c=cv.getContext("2d");c.setTransform(d,0,0,d,0,0);return c}
 function wRedraw(){
-  wCtx=fitCanvas(wCan);wCtx.lineCap="round";wCtx.lineJoin="round";wCtx.strokeStyle=col(W.i);wCtx.lineWidth=16;
+  wCtx=fitCanvas(wCan);wCtx.lineCap="round";wCtx.lineJoin="round";wCtx.strokeStyle=col(W.i);wCtx.lineWidth=Math.max(13,Math.min(26,wCan.clientHeight*.042));
   for(const s of W.strokes){wCtx.beginPath();s.forEach((p,k)=>k?wCtx.lineTo(p[0],p[1]):wCtx.moveTo(p[0],p[1]));if(s.length===1)wCtx.lineTo(s[0][0]+.1,s[0][1]);wCtx.stroke()}
 }
 function newWrite(i,low){
-  W.low=!!low;W.i=i==null?pickLetter(W.i):i;W.strokes=[];W.busy=false;
+  W.low=!!low;W.i=i==null?pickLetter(W.i):i;W.strokes=[];W.busy=false;W.miss=0;W.cur=null;
   const ch=L[W.i][W.low?1:0];
   $("wLetter").textContent=ch;$("wLetter").style.color=col(W.i);
   $("wTitle").textContent=(W.exam?"🏰 ":"")+"Napiši slovo "+ch+(W.exam?" (bez pomoći)":"");
@@ -2436,14 +2461,21 @@ function newWrite(i,low){
 }
 function ghost(show){
   const sh=W.low?shapeL(L[W.i][1]):shape(L[W.i][0].toUpperCase()),w=sh[0],g=$("wGhost");
-  g.setAttribute("viewBox",W.low?`${-30} -10 ${w+60} 165`:`${-30} -45 ${w+60} 165`);
-  g.innerHTML=sh.slice(1).map(s=>`<polyline points="${pts(s)}" fill="none" stroke="${col(W.i)}" stroke-opacity=".28" stroke-width="16" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
+  W.vb=W.low?[-16,-10,w+32,160]:[-16,-38,w+32,148];g.setAttribute("viewBox",W.vb.join(" "));requestAnimationFrame(guides);
+  g.innerHTML=sh.slice(1).map(s=>`<polyline points="${pts(s)}" fill="none" stroke="${col(W.i)}" stroke-opacity=".28" stroke-width="20" stroke-linecap="round" stroke-linejoin="round"/>`).join("");
   g.classList.toggle("show",!!show);
 }
+/* the writing lines sit exactly where the example letter stands, whatever the shape of the pad */
+function guides(){const W0=wCan.clientWidth,H0=wCan.clientHeight,v=W.vb;if(!v||!W0)return;const k=Math.min(W0/v[2],H0/v[3]),y=t=>((H0-v[3]*k)/2+(t-v[1])*k).toFixed(1)+"px",p=$("wPad").style;
+  p.setProperty("--g1",y(0));p.setProperty("--g2",y(100));p.setProperty("--gm",W.low?y(45):"-9px")}
 function wPos(e){const r=wCan.getBoundingClientRect();return[e.clientX-r.left,e.clientY-r.top]}
-wCan.addEventListener("pointerdown",e=>{if(W.busy)return;e.preventDefault();try{wCan.setPointerCapture(e.pointerId)}catch(x){}W.cur=[wPos(e)];W.strokes.push(W.cur);wRedraw()});
-wCan.addEventListener("pointermove",e=>{if(!W.cur)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e]))W.cur.push(wPos(ev));wRedraw()});
-["pointerup","pointercancel"].forEach(t=>wCan.addEventListener(t,()=>{W.cur=null}));
+/* turning the tablet while writing: move the letter into the middle of the new pad, same shape, right size */
+let wBox=[0,0];
+new ResizeObserver(()=>{const r=wCan.getBoundingClientRect(),[ow,oh]=wBox;if(!r.width||!r.height)return;guides();wBox=[r.width,r.height];if(!ow||(Math.abs(ow-r.width)<2&&Math.abs(oh-r.height)<2))return;
+  const k=Math.min(r.width/ow,r.height/oh);W.strokes.forEach(s=>s.forEach(p=>{p[0]=(p[0]-ow/2)*k+r.width/2;p[1]=(p[1]-oh/2)*k+r.height/2}));wRedraw()}).observe(wCan);
+wCan.addEventListener("pointerdown",e=>{if(W.busy)return;e.preventDefault();if(W.cur&&W.pid!==e.pointerId)return;W.pid=e.pointerId;try{wCan.setPointerCapture(e.pointerId)}catch(x){}W.cur=[wPos(e)];W.strokes.push(W.cur);wRedraw()});
+wCan.addEventListener("pointermove",e=>{if(!W.cur||e.pointerId!==W.pid)return;const evs=e.getCoalescedEvents?e.getCoalescedEvents():[e];for(const ev of (evs.length?evs:[e]))W.cur.push(wPos(ev));wRedraw()});
+["pointerup","pointercancel"].forEach(t=>wCan.addEventListener(t,e=>{if(e.pointerId===W.pid)W.cur=null}));
 $("wClear").onclick=()=>{if(W.busy)return;W.strokes=[];wRedraw()};
 $("wHelp").onclick=()=>{ghost(true);setTimeout(()=>ghost(false),1800)};
 $("wModel").onclick=()=>seq(["l"+W.i,"k"+W.i]);
@@ -2475,19 +2507,10 @@ function rSplit(strokes){
 }
 function rUp(ms){if(ms.length>=2)return "v";const s=ms[0].s,b=ms[0].b;if(s.length<3)return "/";const lo=Math.max(s[0][1],s[s.length-1][1]);let mid=-1e9;for(let i=1;i<s.length-1;i++)mid=Math.max(mid,s[i][1]);return(mid-lo>.3*Math.max(b.h,1)&&Math.abs(s[0][1]-s[s.length-1][1])<.6*b.h)?"v":"/"}
 function rMarkType(m){const up=m.filter(x=>x.t==="up"),bar=m.filter(x=>x.t==="bar");if(bar.length&&!up.length)return "-";if(up.length)return rUp(up);return ""}
-function recognize(strokes,target){
-  strokes=strokes.filter(s=>s.length);
-  if(rDensify(strokes,2).length<6)return{ok:false};
-  const sp=rSplit(strokes),U=rPick(rNorm(rDensify(sp.body,2)),200);
-  const sc=RBASES.map(b=>[b,rDist(U,rBody(b))]).sort((a,b)=>a[1]-b[1]);
-  const tb=rBase(target),t=sc.find(x=>x[0]===tb)[1],best=sc[0],mk=rMarkType(sp.marks);
-  const bodyOk=t<=(tb.length>1?.28:.24)&&(best[0]===tb||t<=best[1]*1.06);
-  return{ok:bodyOk&&mk===rMark(target),score:t,best:best[0],mark:mk};
-}
 $("wDone").onclick=async()=>{
   if(W.busy)return;
   if(!W.strokes.length){seq(["q7","l"+W.i]);return}
-  const r=W.low?recognizeL(W.strokes,L[W.i][1]):recognize(W.strokes,L[W.i][0]);
+  const ease=1+.12*Math.min(3,W.exam?W.exam.tries:W.miss||0),r=W.low?recognizeL(W.strokes,L[W.i][1],ease):recognize(W.strokes,L[W.i][0],ease);
   W.busy=true;
   if(W.exam){
     if(r.ok){right(W.i);await seq([praise()]);W.busy=false;examAnswer(true);return}
@@ -2498,7 +2521,7 @@ $("wDone").onclick=async()=>{
   if(r.ok){right(W.i);const ok=await seq([praise(),"k"+W.i]);
     if(MISSION&&MISSION.st===1&&on("write")){if(!SPLIT()&&!W.low){newWrite(W.i,true);return}missionDone();return}
     if(ok&&on("write"))newWrite(null,W.low)}
-  else{wrong(W.i);await seq(["no"]);await wait(1300);ghost(false);W.strokes=[];wRedraw();W.busy=false}
+  else{W.miss=(W.miss||0)+1;wrong(W.i);await seq(["no"]);await wait(1300);ghost(false);W.strokes=[];wRedraw();W.busy=false}
 };
 /* small letters: same idea, with their own bodies and marks (dots on i, j, lj, nj; háček; accent; the đ bar) */
 const RMARKL={"č":["c","v"],"ć":["c","/"],"đ":["d","-"],"š":["s","v"],"ž":["z","v"],"dž":["dz","v"],"i":["ı","."],"j":["ȷ","."],"lj":["lȷ","."],"nj":["nȷ","."]};
@@ -2522,17 +2545,85 @@ function rSplitL(strokes,wantBar){
 }
 function rMarkTypeL(m){const dots=m.filter(x=>x.t==="dot"),up=m.filter(x=>x.t==="up"),bar=m.filter(x=>x.t==="bar");
   if(bar.length&&!up.length)return "-";if(up.length)return rUp(up);if(dots.length)return ".";return ""}
-function recognizeL(strokes,target){
-  strokes=strokes.filter(s=>s.length);
-  if(rDensify(strokes,2).length<4)return{ok:false};
-  const tb=rBaseL(target),sp=rSplitL(strokes,true);
-  if(!sp.body.length)return{ok:false};
-  const U=rPick(rNorm(rDensify(sp.body,2)),200);
-  const sc=RBASESL.map(b=>[b,rDist(U,rBodyL(b))]).sort((a,b)=>a[1]-b[1]);
-  const t=sc.find(x=>x[0]===tb)[1],best=sc[0],mk=rMarkTypeL(sp.marks);
-  const bodyOk=t<=(tb.length>1?LT.t2:LT.t)&&(best[0]===tb||t<=best[1]*LT.m)&&!(sp.extra&&!tplSmall(tb));
-  return{ok:bodyOk&&mk===rMarkL(target),score:t,best:best[0],mark:mk};
+/* ---- 8.4: the check follows the child, not the box ----
+   Before comparing, the drawing is stretched to the letter's own proportions (a wide letter on a wide screen and a
+   narrow one on a phone are both fine) and turned a few degrees if that helps. Marks are only looked for where
+   they matter (C/Č/Ć, S/Š, Z/Ž, D/Đ/Dž, dots on i j), so the bar of a T, E or H is never taken for a háček. */
+const RT={};
+function rTpl(b,low){const k=(low?"s":"C")+b;if(RT[k])return RT[k];
+  const st=low?bodyStrokesL(b):shape(b).slice(1).filter(s=>!s.every(p=>p[1]<0)),d=rDensify(st,1.2),q=rBox(d);
+  return RT[k]={p:rPick(rNorm(d),110),a:q.w/Math.max(1,q.h)}}
+const rTurn=(p,g)=>{const c=Math.cos(g),s=Math.sin(g);return p.map(([x,y])=>[x*c-y*s,x*s+y*c])};
+function rFit(turns,T){let m=9;
+  for(const [p,pen] of turns){const b=rBox(p),a=b.w/Math.max(1,b.h);let f=1;
+    if(T.a>.12){f=Math.max(.45,Math.min(2.2,T.a/Math.max(a,.02)))}
+    const l=Math.abs(Math.log(f)),v=rDist(rNorm(f===1?p:p.map(([x,y])=>[x*f,y])),T.p)+pen+Math.max(0,l-.3)*.05;if(v<m)m=v}
+  if(T.a<=.12)m+=Math.max(0,turns.a-.3)*.4;
+  return m}
+const RDOT=new Set(["i","j","lj","nj"]);
+/* pairs that differ in one small part: here the written letter itself must be the best match */
+const RTWIN={E:"FL",F:"EP",P:"FRD",R:"PKB",B:"REPD",D:"OBP",O:"DGCU",C:"GO",G:"COS",U:"VOJ",V:"UL",N:"MHV",M:"NH",H:"NMAK",K:"RHX",A:"HR",I:"LJT",L:"IVE",J:"IU",T:"IF",S:"GZBD",Z:"S",
+  a:"deosgu",b:"hpoku",c:"eo",d:"aougl",e:"coa",f:"tr",g:"dsoj",h:"nbk",k:"hb",m:"n",n:"hmru",o:"acedu",p:"bnor",r:"nfıv",s:"gzea",t:"fl",u:"vnao",v:"ur",z:"s",l:"ıft",ı:"lr",ȷ:"l"};
+/* Š Ž Dž: there is no other letter with a mark on S or Z, so anything drawn on top is the háček.
+   Č and Ć differ only by the mark: refuse it only when it is clearly the other one. */
+function rHat(ms,want,strict){
+  if(!strict)return want;if(ms.length>1)return want==="v"||ms.every(m=>m.t==="dot")?want:"v";
+  const s=ms[0].s,a=s[0],b=s[s.length-1],len=Math.hypot(b[0]-a[0],b[1]-a[1])||1;let dev=0,path=0;
+  for(let k=1;k<s.length;k++){path+=Math.hypot(s[k][0]-s[k-1][0],s[k][1]-s[k-1][1]);dev=Math.max(dev,Math.abs((b[0]-a[0])*(a[1]-s[k][1])-(a[0]-s[k][0])*(b[1]-a[1]))/len)}
+  const bend=dev/Math.max(path,1);
+  return want==="v"?(bend<.16?"/":"v"):(bend>.3?"v":"/");
 }
+function rCheck(strokes,target,low,ease=1){
+  strokes=strokes.filter(s=>s.length);if(!strokes.length||rDensify(strokes,2).length<(low?4:6))return{ok:false};
+  const tb=low?rBaseL(target):rBase(target),want=low?rMarkL(target):rMark(target),bases=low?RBASESL:RBASES;
+  let A=rBox(strokes.flat()),H=Math.max(A.w,A.h)||1;const dg=s=>{const b=rBox(s);return Math.hypot(b.w,b.h)};
+  /* a resting palm or finger leaves tiny specks: ignore them where no dot belongs */
+  if(!(low&&(RDOT.has(target)||target==="l"||target==="r"))&&strokes.length>1){const k=strokes.filter(s=>dg(s)>.05*H);if(k.length)strokes=k}
+  A=rBox(strokes.flat());H=Math.max(A.w,A.h)||1;
+  const last=tb[tb.length-1],canUp=/[CSZcsz]/.test(last)||(low&&/[ıȷl]/.test(last)),canBar=tb==="D"||tb==="d";
+  const flatE=/[EF]/.test(last);let body=strokes,marks=[];
+  if(canUp&&strokes.length>1){
+    const mx0=Math.max(...strokes.map(dg)),lim=low&&(/[ıȷl]/.test(last)||tb.length>1)?.5:want?.85:.72,sm=strokes.filter(s=>dg(s)<lim*mx0),big=strokes.filter(s=>dg(s)>=lim*mx0);
+    if(big.length&&sm.length){const bg=big.map(s=>({b:rBox(s),p:rDensify([s],3)}));
+      sm.forEach(s=>{const b=rBox(s);let top=1e9,near=null,nd=1e9;
+        for(const g of bg){const ov=Math.min(b.x1,g.b.x1)-Math.max(b.x0,g.b.x0);if(-ov<nd){nd=-ov;near=g}
+          if(ov>=.35*Math.max(b.w,1))for(const [x,y] of g.p)if(x>=b.x0&&x<=b.x1&&y<top)top=y}
+        if(top===1e9||(want&&tb.length===1))top=near.b.y0;
+        const mid=(b.y0+b.y1)/2;if(mid<top+(want?.05:-.03)*H&&b.y1<top+(want?.26:.03)*H)marks.push({t:low&&dg(s)<.13*H?"dot":"up",s,b})});
+      body=strokes.filter(s=>!marks.some(m=>m.s===s))}}
+  /* a mark that does not belong: a háček over a B, or the bar of Đ on an O */
+  if(!canUp&&strokes.length>1){
+    const big=strokes.filter(s=>dg(s)>=.42*H);if(big.length&&big.length<strokes.length){const bb=rBox(big.flat()),bp=rDensify(big,3),flat=/[TEF]/.test(last)&&!low;
+      for(const s of strokes){if(big.includes(s))continue;const b=rBox(s);
+        if(b.y1<bb.y0-(flat?.11:.035)*H)return{ok:false,mark:"up"}}}
+    if(!low&&/[BSOPRCGUEF]/.test(last))for(const s of strokes){const b=rBox(s),q=rBox(strokes.filter(x=>x!==s).flat()),cy=((b.y0+b.y1)/2-q.y0)/Math.max(1,q.h);
+      if(b.w>1.25*b.h&&b.h<.35*q.h&&cy>.22&&cy<.78&&b.x0<q.x0-(flatE?.24:.13)*q.w&&b.x1<q.x0+.8*q.w)return{ok:false,mark:"-"}}}
+  if(canBar&&strokes.length>1){
+    for(const s of strokes){const b=rBox(s),rest=strokes.filter(x=>x!==s),q=rBox(rest.flat());if(b.w<(want?1.1:1.25)*b.h||b.w>.95*A.w&&b.h>.3*A.h)continue;
+      const cy=((b.y0+b.y1)/2-q.y0)/Math.max(1,q.h),ex=low?b.x1>q.x1+(want?-.14:.05)*q.w&&b.x0>q.x0+.2*q.w&&cy<.42:b.x0<q.x0+(want?.12:-.04)*q.w&&b.x1<q.x0+.9*q.w&&cy>.22&&cy<.78;
+      if(ex&&b.h<.35*q.h){marks=[{t:"bar",s,b}];body=rest;break}}}
+  if(!body.length||(/^[SOCGsocg]$/.test(tb)&&body.length>2)||(/^[Ilı]$/.test(tb)&&body.some(s=>{const b=rBox(s);return b.w>1.2*b.h&&b.w>.12*H})))return{ok:false,mark:""};
+  let mk="";const up=marks.filter(m=>m.t==="up"),dots=marks.filter(m=>m.t==="dot");
+  if(low&&/[ft]/.test(tb)&&strokes.length<2)return{ok:false,mark:""};
+  if(marks.some(m=>m.t==="bar"))mk="-";
+  else if(want==="."||(low&&/[ıȷl]/.test(last)))mk=marks.length?".":"";
+  else if(up.length+dots.length)mk=want==="v"||want==="/"?rHat([...up,...dots],want,/[Cc]/.test(last)):rUp([...up,...dots]);
+  const raw=rPick(rDensify(body,2),110),turns=[-.2,-.1,0,.1,.2].map(g=>[g?rTurn(raw,g):raw,Math.abs(g)*.08]);
+  turns.a=(b=>b.w/Math.max(1,b.h))(rBox(body.flat()));
+  const t=rFit(turns,rTpl(tb,low)),lim=(tb.length>1?RLIM.d:RLIM.t)+(low?.02:0);const LM=lim*ease;
+  if(mk!==want||t>LM)return{ok:false,score:t,best:"",mark:mk};
+  let best=tb,bv=t,ok=true,why="";const tw=RTWIN[tb]||"";
+  for(const b of bases){if(b===tb)continue;const v=rFit(turns,rTpl(b,low));if(v<bv){bv=v;best=b}if(t>v*rMargin(tb,b,low,tw)*(ease>1?1.08:1)+.012){ok=false;why=b}}
+  return{ok,score:t,best:why||best,mark:mk};
+}
+function rMargin(t,b,low,tw){
+  if(t.length>1)return b.length>1?RLIM.twin:1.4;
+  if(/[Tt]/.test(t)&&/[Ilı]/.test(b)||t==="f"&&/[lı]/.test(b))return 3;
+  if(!low)return b==="I"?1.45:b.length>1?(t==="U"?1:1.25):tw.includes(b)?RLIM.twin:RLIM.other;
+  if(t==="g"&&b==="a")return 1.13;if(t==="r"&&/[ft]/.test(b))return 1.4;if(t==="f"&&b==="t"||t==="n"&&b==="p")return 1.25;if(t==="f"&&b==="r")return 1;
+  return b.length>1||/[tlıIr]/.test(b)&&!/[tlıfr]/.test(t)?1.45:tw.includes(b)?RLIM.twin:RLIM.other}
+const RLIM={t:.33,d:.35,twin:1.06,other:1.2};
+const recognize=(s,t,e)=>rCheck(s,t,false,e),recognizeL=(s,t,e)=>rCheck(s,t,true,e);
 window.__rec=recognize;window.__recL=recognizeL;
 
 /* ================= quick games ================= */
@@ -2957,7 +3048,7 @@ $("rTabs").addEventListener("click",e=>{const b=e.target.closest("[data-reg]");i
   if(MAP.reg==="low"&&!lowOpen())toast("🔒","Mala slova se otvaraju kad završiš sva velika slova!")});
 function renderMap(){
   renderTabs();
-  const r=REG(),c=CH(r),h=$("seain").clientHeight||460,Z=Math.max(.78,Math.min(1.35,h/320)),lay=mapLayout(r),nodes=lay.nodes.map(n=>({...n,x:Math.round(n.x*Z)})),w=Math.round(lay.w*Z),cur=curIsland(r),ci=r==="low"?1:0;
+  const r=REG(),c=CH(r),h=$("seain").clientHeight||460,Z=Math.max(.78,Math.min(1.35,h/320)),lay=mapLayout(r),fitY=n=>{const lo=(n.t==="castle"||n.t==="scastle"?80:63)*Z/h*100,hi=100-128*Z/h*100;return Math.max(lo,Math.min(Math.max(lo,hi),n.y))},nodes=lay.nodes.map(n=>({...n,y:fitY(n),x:Math.round(n.x*Z)})),w=Math.round(lay.w*Z),cur=curIsland(r),ci=r==="low"?1:0;
   const Y=y=>y/100*h;let path="",html="";
   nodes.filter(n=>n.t!=="bridge").forEach((n,j)=>{path+=(j?" L":"M")+n.x+","+Y(n.y)});
   html+=`<svg class="route" width="${w}" viewBox="0 0 ${w} ${h}"><path d="${path}" fill="none" stroke="#fff" stroke-opacity=".7" stroke-width="6" stroke-dasharray="2 14" stroke-linecap="round"/></svg>`;
@@ -2974,7 +3065,7 @@ function renderMap(){
       const ready=ORD().slice(n.g*5,n.g*5+5).every(i=>c.done[i]),pass=c.castle[n.g];
       html+=`<button class="isl castle${ready||pass?"":" lock"}${ready&&!pass?" cur":""}" data-castle="${n.g}" style="${st}" aria-label="Dvorac">${pass?"🏰":"🏯"}<small>${pass?"🚩":""}</small></button>`;
       if(ready&&!pass&&(cur<0||groupOf(cur)>n.g)&&!tokenAt)tokenAt=[n.x,Y(n.y)];
-    }else if(n.t==="bridge"){html+=`<span class="bridge" style="${st}">${(n.sy?MAP.sy.castle:c.castle)[n.g]?"🌉":"🚧"}</span>`}
+    }else if(n.t==="bridge"){}
     else if(n.t==="syl"){const s=sylState(n.k);
       if(!tokenAt&&s!=="done")tokenAt=[n.x,Y(n.y)];
       const stars=MAP.sy.done[n.i]?"⭐⭐⭐":(MAP.sy.st[n.i]||[]).map(x=>x?"⭐":"").join("");
@@ -2995,6 +3086,7 @@ function renderMap(){
       html+=`<button class="isl word ${s==="done"?"done":s==="open"?"open":"lock"}${curWord===n.k&&s==="open"?" cur":""}" data-word="${n.k}" style="${st}" aria-label="Riječ ${wd.w}"><b>${s==="open"||s==="done"?wd.w:"🔒 "+wd.w}</b><small>${stars}</small></button>`}
     else html+=`<button class="isl region" style="${st}" data-soon="1">📖<br>Još riječi<br><small style="position:static">uskoro</small></button>`;
   });
+  html+=`<svg class="bridges" width="${w}" height="${h}" viewBox="0 0 ${w} ${h}" aria-hidden="true">${nodes.map((n,j)=>n.t==="bridge"&&nodes[j+1]?bridgeArt(nodes[j-1],nodes[j+1],Y,Z,(n.sy?MAP.sy.castle:c.castle)[n.g]):"").join("")}</svg>`;
   if(!tokenAt){const n=nodes[nodes.length-1];tokenAt=[n.x,Y(n.y)]}
   html+=`<span class="token" style="left:${tokenAt[0]}px;top:${tokenAt[1]}px"><svg class="hullb" viewBox="0 0 92 46" aria-hidden="true"><path d="M5 14Q46 -4 87 14Q46 30 5 14Z" fill="#a83a34" stroke="#1d3557" stroke-width="3" stroke-linejoin="round"/></svg>${buddyHTML()}<svg class="hull" viewBox="0 0 92 46" aria-hidden="true"><path d="M5 14Q46 26 87 14Q82 42 62 42L30 42Q10 42 5 14Z" fill="#f2564d" stroke="#1d3557" stroke-width="3" stroke-linejoin="round"/><path d="M12 28Q46 38 80 28" fill="none" stroke="#fff" stroke-width="4"/></svg></span>`;
   $("seain").style.width=w+"px";$("seain").style.setProperty("--z",Z);$("seain").innerHTML=html;paintSea(nodes,w,h);
